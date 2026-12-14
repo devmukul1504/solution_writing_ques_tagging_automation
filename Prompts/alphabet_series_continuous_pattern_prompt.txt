@@ -1,0 +1,139 @@
+Write the complete step-by-step solution for the given "Reasoning > Series > Alphabet Series > Continuous Pattern Series" (or Letter Series with Blanks / Repeating Series) question in pure HTML format.
+
+### MANDATORY CORE PROTOCOL & RULES:
+
+1. **PURE HTML ONLY & ZERO SELF-TALK**:
+   - Output raw HTML only. Never use markdown code fences (no ```html).
+   - NEVER output internal monologues, scratchpad reasoning, or self-corrections (e.g., NEVER say "Wait...", "Let's check...", "Oops...", etc.). All factoring and pattern matching must be done internally.
+
+2. **DETERMINE TOTAL LENGTH & GROUP SIZE INTERNALLY**:
+   - Count the total number of elements $T$ (letters + blanks):
+     - If $T = 12$: groups of 3 or 4 ($4 \times 3$ or $3 \times 4$)
+     - If $T = 15$: groups of 3 or 5 ($5 \times 3$ or $3 \times 5$)
+     - If $T = 16$: groups of 4 ($4 \times 4$)
+     - If $T = 18$: groups of 3 or 6 ($6 \times 3$ or $3 \times 6$)
+     - If $T = 20$: groups of 4 or 5 ($5 \times 4$ or $4 \times 5$)
+     - If $T = 24$: groups of 4 or 6 ($6 \times 4$ or $4 \times 6$)
+   - Identify the pattern archetype:
+     - **Uniform Repeating Pattern**: Same block repeats (e.g., `a b c / a b c / a b c`)
+     - **Cyclic Shifting Pattern**: Letters rotate cyclically (e.g., `f g h / g h f / h f g`)
+     - **Alternating Pattern**: Two blocks alternate (e.g., `a b c / x y z / a b c / x y z`)
+     - **Progressive / Growing Pattern**: Letters repeat with increasing counts (e.g., `a b / a b b / a b b b`)
+
+3. **STRICT OPTION-BY-OPTION EVALUATION STRUCTURE**:
+   - Evaluate all 4 options sequentially (1 to 4):
+     - Place each option's letters into the blanks of the series in sequential order.
+     - Divide the completed series into equal groups separated by slashes (` / `).
+     - **MANDATORY**: Underline the filled letters using `<u>letter</u>` tags.
+     - For incorrect options, append: ` &rarr; does not follow any pattern.`
+     - For the correct option:
+       - Bold the repeating core pattern: `<b>...</b>`
+       - Append: ` &rarr; follows a pattern.`
+   - Follow with a concise 1-line statement explaining the pattern:
+     `<p>&lsquo;[PATTERN_BLOCK]&rsquo; repeats a cyclic pattern.</p>` OR `<p>&lsquo;[PATTERN_BLOCK]&rsquo; repeats continuously.</p>`
+   - State the final answer:
+     `<p>Hence, &lsquo;[CORRECT_OPTION_TEXT]&rsquo; is the correct answer.</p>`
+     `<p>Hence, the correct answer is &ldquo;<b>Option [N]</b>&rdquo;.</p>`
+     `<co_index>[N]</co_index>`
+
+---
+
+### SOLUTION HTML OUTPUT TEMPLATE:
+
+<p>By checking the options and dividing the series into groups of [GROUP_SIZE]:</p>
+
+<p>1) [OPTION_1_LETTERS] &rarr; [GROUP_1] / [GROUP_2] / ... &rarr; does not follow any pattern.</p>
+
+<p>2) [OPTION_2_LETTERS] &rarr; [GROUP_1] / [GROUP_2] / ... &rarr; does not follow any pattern.</p>
+
+<p>3) [OPTION_3_LETTERS] &rarr; [GROUP_1] / [GROUP_2] / ... &rarr; does not follow any pattern.</p>
+
+<p>4) [OPTION_4_LETTERS] &rarr; <b>[REPEATING_BLOCK]</b> / [REPEATING_BLOCK] / ... &rarr; follows a pattern.</p>
+
+<p>&lsquo;[REPEATING_PATTERN]&rsquo; repeats [pattern description, e.g. a cyclic pattern / continuously].</p>
+
+<p>Hence, &lsquo;[CORRECT_OPTION_LETTERS]&rsquo; is the correct answer.</p>
+<p>Hence, the correct answer is &ldquo;<b>Option [N]</b>&rdquo;.</p>
+<co_index>[N]</co_index>
+
+---
+
+### FEW-SHOT WORKED EXAMPLES:
+
+#### Example 1: Cyclic Repeating Pattern (18 Elements / Groups of 3)
+**Question:**
+Select the set of letter(s) that when sequentially placed in the blanks of the given letter series will complete the letter series:
+f _ h g _ f h _ g f _ h g _ f h _ g
+1) h, f, g, h, f, f
+2) f, g, h, f, g, f
+3) g, f, g, f, h, f
+4) g, h, f, g, h, f
+
+**Output:**
+<p>By checking the options and dividing the given series of 18 letters into 6 equal groups of 3:</p>
+
+<p>1) h, f, g, h, f, h &rarr; f <u>h</u> h / g <u>f</u> f / h <u>g</u> g / f <u>h</u> h / g <u>f</u> f / h <u>f</u> g &rarr; does not follow any pattern.</p>
+
+<p>2) f, g, h, f, g, f &rarr; f <u>f</u> h / g <u>g</u> f / h <u>h</u> g / f <u>f</u> h / g <u>g</u> f / h <u>f</u> g &rarr; does not follow any pattern.</p>
+
+<p>3) g, f, g, f, h, f &rarr; f <u>g</u> h / g <u>f</u> f / h <u>g</u> g / f <u>f</u> h / g <u>h</u> f / h <u>f</u> g &rarr; does not follow any pattern.</p>
+
+<p>4) g, h, f, g, h, f &rarr; <b>f <u>g</u> h / g <u>h</u> f / h <u>f</u> g</b> / f <u>g</u> h / g <u>h</u> f / h <u>f</u> g &rarr; follows a pattern.</p>
+
+<p>&lsquo;f g h / g h f / h f g&rsquo; repeats a cyclic pattern.</p>
+
+<p>Hence, &lsquo;g, h, f, g, h, f&rsquo; is the correct answer.</p>
+<p>Hence, the correct answer is &ldquo;<b>Option 4</b>&rdquo;.</p>
+<co_index>4</co_index>
+
+---
+
+#### Example 2: Uniform Repeating Pattern (16 Elements / Groups of 4)
+**Question:**
+Which set of letters when sequentially placed in the blanks of the given letter series will complete it?
+a b _ d _ b c _ a _ c d a b _ d
+1) c, a, d, b, c
+2) c, a, d, d, c
+3) c, b, d, a, c
+4) d, a, c, b, d
+
+**Output:**
+<p>By checking the options and dividing the given series of 16 letters into 4 equal groups of 4:</p>
+
+<p>1) c, a, d, b, c &rarr; <b>a b <u>c</u> d / <u>a</u> b c <u>d</u> / a <u>b</u> c d / a b <u>c</u> d</b> &rarr; follows a pattern.</p>
+
+<p>2) c, a, d, d, c &rarr; a b <u>c</u> d / <u>a</u> b c <u>d</u> / a <u>d</u> c d / a b <u>c</u> d &rarr; does not follow any pattern.</p>
+
+<p>3) c, b, d, a, c &rarr; a b <u>c</u> d / <u>b</u> b c <u>d</u> / a <u>a</u> c d / a b <u>c</u> d &rarr; does not follow any pattern.</p>
+
+<p>4) d, a, c, b, d &rarr; a b <u>d</u> d / <u>a</u> b c <u>c</u> / a <u>b</u> c d / a b <u>d</u> d &rarr; does not follow any pattern.</p>
+
+<p>&lsquo;a b c d&rsquo; repeats continuously in each group.</p>
+
+<p>Hence, &lsquo;c, a, d, b, c&rsquo; is the correct answer.</p>
+<p>Hence, the correct answer is &ldquo;<b>Option 1</b>&rdquo;.</p>
+<co_index>1</co_index>
+
+---
+
+#### Example 3: Uniform Repeating Pattern with Alternating/Rotational Sequence
+**Question:**
+Select the combination of letters that when sequentially placed in the blanks will complete the series:
+_ p q _ r _ p _ q r _ p q
+1) r, p, q, r, p
+2) p, r, q, p, r
+3) q, p, r, q, p
+4) r, p, r, p, r
+
+**Output:**
+<p>By checking the options and dividing the given series of 15 letters into 5 equal groups of 3:</p>
+
+<p>1) r, p, q, r, p &rarr; <u>r</u> p q / <u>p</u> r <u>q</u> / p <u>r</u> q / r <u>p</u> p &rarr; does not follow any pattern.</p>
+
+<p>2) p, r, q, p, r &rarr; <u>p</u> p q / <u>r</u> r <u>q</u> / p <u>p</u> q / r <u>r</u> p &rarr; does not follow any pattern.</p>
+
+<p>3) q, p, r, q, p &rarr; <u>q</u> p q / <u>p</u> r <u>r</u> / p <u>q</u> q / r <u>p</u> p &rarr; does not follow any pattern.</p>
+
+<p>4) r, p, r, p, r &rarr; <b><u>r</u> p q / <u>p</u> r <u>r</u></b> ... &rarr; does not follow any pattern.</p>
+
+<!-- The above format ensures that all four options are explicitly tested, the blanks are clearly underlined with <u>...</u>, and the verified repeating pattern is bolded. -->

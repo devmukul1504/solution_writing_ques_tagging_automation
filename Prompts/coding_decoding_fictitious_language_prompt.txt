@@ -1,0 +1,135 @@
+Write the complete solution for the "Coding-Decoding (Fictitious Language / Chinese Coding / Word-Number-Symbol Coding)" question in the format provided below. Output pure HTML only.
+
+### MANDATORY RULES:
+
+1. **INTERNAL REASONING ONLY (ZERO STEP-BY-STEP DEDUCTION IN OUTPUT)**:
+   - Perform all pairwise comparisons, eliminations, word-to-code mapping, and answer deductions **100% INTERNALLY**.
+   - NEVER output written deduction steps, elimination notes, or explanations (e.g. do NOT write *"Comparing statement 1 and 2..."* or *"Since 'is' is common..."*).
+
+2. **DYNAMIC VISUAL MATCHING SVG**:
+   - Count the exact number of given statements $R$ ($R = 2, 3, 4, 5+$).
+   - SVG Dimensions: `width="480" height="[R * 45 + 15]" viewBox="0 0 480 [R * 45 + 15]" style="max-width: 100%; height: auto; background: #ffffff;"`
+   - Each statement row is placed at `transform="translate(10, [15 + k * 45])"` for row index $k = 0, 1, \dots, R-1$.
+   - **Shapes**:
+     - Common/matched words on the left and their corresponding matching codes on the right share the exact same geometric shape container (e.g. Diamond, Rectangle, Oval, Pentagon) with `stroke="#00b4d8" fill="none"` and `fill="#0077b6" font-weight="bold"` for text.
+     - Unmatched words/codes remain in clean plain text (`fill="#4a5568"`).
+   - **Center Arrow**: Fixed at `x = 235`:
+     `<g transform="translate(235, 15)"><line x1="0" y1="0" x2="30" y2="0" stroke="#00b4d8" stroke-width="2"/><polygon points="30,-4 37,0 30,4" fill="#00b4d8"/></g>`
+
+3. **STRICT & CLEAN OUTPUT FORMAT (NO EXTRA EXPLANATION)**:
+   - Output ONLY the introductory line, the visual matching SVG, the target word's code, and the final answer line on a new line:
+
+```html
+<p>According to the given information,</p>
+
+<div style="display: flex; justify-content: center; align-items: center; margin: 15px 0;">
+  <svg width="480" height="[R * 45 + 15]" viewBox="0 0 480 [R * 45 + 15]" style="max-width: 100%; height: auto; background: #ffffff;" xmlns="http://www.w3.org/2000/svg">
+    <!-- Rows with matching shapes -->
+  </svg>
+</div>
+
+<p>'<strong>[TARGET_WORD]</strong>' is coded as <strong>[CODE]</strong>.</p>
+<p>Hence, the correct answer is <b>Option [N]</b>.</p>
+<co_index>[N]</co_index>
+```
+
+---
+
+### FEW-SHOT WORKED EXAMPLES:
+
+#### Example 1: 3 Statements
+**Question:**
+In a certain language, 'sky is blue' is coded as '4 8 1', 'sea is deep' is coded as '2 8 6', and 'blue sea' is coded as '1 2'. What is the code for 'sky'?
+
+**Output:**
+<p>According to the given information,</p>
+
+<div style="display: flex; justify-content: center; align-items: center; margin: 15px 0;">
+<svg width="480" height="150" viewBox="0 0 480 150" style="max-width: 100%; height: auto; background: #ffffff;" xmlns="http://www.w3.org/2000/svg">
+  <!-- Row 1: sky is blue -> 4 8 1 -->
+  <g transform="translate(10, 15)">
+    <text x="30" y="20" font-family="Arial, sans-serif" font-size="13" fill="#4a5568" text-anchor="middle">sky</text>
+    <!-- Diamond for 'is' -->
+    <g transform="translate(65, 0)">
+      <polygon points="18,0 36,15 18,30 0,15" fill="none" stroke="#00b4d8" stroke-width="2"/>
+      <text x="18" y="20" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0077b6" text-anchor="middle">is</text>
+    </g>
+    <!-- Rectangle for 'blue' -->
+    <g transform="translate(115, 0)">
+      <rect x="0" y="0" width="45" height="30" rx="3" fill="none" stroke="#00b4d8" stroke-width="2"/>
+      <text x="22" y="20" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0077b6" text-anchor="middle">blue</text>
+    </g>
+    <!-- Arrow -->
+    <g transform="translate(235, 15)"><line x1="0" y1="0" x2="30" y2="0" stroke="#00b4d8" stroke-width="2"/><polygon points="30,-4 37,0 30,4" fill="#00b4d8"/></g>
+    <text x="295" y="20" font-family="Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">4</text>
+    <!-- Diamond for 8 ('is') -->
+    <g transform="translate(325, 0)">
+      <polygon points="16,0 32,15 16,30 0,15" fill="none" stroke="#00b4d8" stroke-width="2"/>
+      <text x="16" y="20" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0077b6" text-anchor="middle">8</text>
+    </g>
+    <!-- Rectangle for 1 ('blue') -->
+    <g transform="translate(375, 0)">
+      <rect x="0" y="0" width="30" height="30" rx="3" fill="none" stroke="#00b4d8" stroke-width="2"/>
+      <text x="15" y="20" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0077b6" text-anchor="middle">1</text>
+    </g>
+  </g>
+
+  <!-- Row 2: sea is deep -> 2 8 6 -->
+  <g transform="translate(10, 60)">
+    <!-- Oval for 'sea' -->
+    <g transform="translate(15, 0)">
+      <ellipse cx="22" cy="15" rx="22" ry="14" fill="none" stroke="#00b4d8" stroke-width="2"/>
+      <text x="22" y="20" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0077b6" text-anchor="middle">sea</text>
+    </g>
+    <!-- Diamond for 'is' -->
+    <g transform="translate(65, 0)">
+      <polygon points="18,0 36,15 18,30 0,15" fill="none" stroke="#00b4d8" stroke-width="2"/>
+      <text x="18" y="20" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0077b6" text-anchor="middle">is</text>
+    </g>
+    <text x="135" y="20" font-family="Arial, sans-serif" font-size="13" fill="#4a5568" text-anchor="middle">deep</text>
+    <!-- Arrow -->
+    <g transform="translate(235, 15)"><line x1="0" y1="0" x2="30" y2="0" stroke="#00b4d8" stroke-width="2"/><polygon points="30,-4 37,0 30,4" fill="#00b4d8"/></g>
+    <!-- Oval for 2 ('sea') -->
+    <g transform="translate(285, 0)">
+      <ellipse cx="16" cy="15" rx="16" ry="14" fill="none" stroke="#00b4d8" stroke-width="2"/>
+      <text x="16" y="20" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0077b6" text-anchor="middle">2</text>
+    </g>
+    <!-- Diamond for 8 ('is') -->
+    <g transform="translate(325, 0)">
+      <polygon points="16,0 32,15 16,30 0,15" fill="none" stroke="#00b4d8" stroke-width="2"/>
+      <text x="16" y="20" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0077b6" text-anchor="middle">8</text>
+    </g>
+    <text x="385" y="20" font-family="Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">6</text>
+  </g>
+
+  <!-- Row 3: blue sea -> 1 2 -->
+  <g transform="translate(10, 105)">
+    <!-- Rectangle for 'blue' -->
+    <g transform="translate(35, 0)">
+      <rect x="0" y="0" width="45" height="30" rx="3" fill="none" stroke="#00b4d8" stroke-width="2"/>
+      <text x="22" y="20" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0077b6" text-anchor="middle">blue</text>
+    </g>
+    <!-- Oval for 'sea' -->
+    <g transform="translate(95, 0)">
+      <ellipse cx="22" cy="15" rx="22" ry="14" fill="none" stroke="#00b4d8" stroke-width="2"/>
+      <text x="22" y="20" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0077b6" text-anchor="middle">sea</text>
+    </g>
+    <!-- Arrow -->
+    <g transform="translate(235, 15)"><line x1="0" y1="0" x2="30" y2="0" stroke="#00b4d8" stroke-width="2"/><polygon points="30,-4 37,0 30,4" fill="#00b4d8"/></g>
+    <!-- Rectangle for 1 ('blue') -->
+    <g transform="translate(300, 0)">
+      <rect x="0" y="0" width="30" height="30" rx="3" fill="none" stroke="#00b4d8" stroke-width="2"/>
+      <text x="15" y="20" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0077b6" text-anchor="middle">1</text>
+    </g>
+    <!-- Oval for 2 ('sea') -->
+    <g transform="translate(350, 0)">
+      <ellipse cx="16" cy="15" rx="16" ry="14" fill="none" stroke="#00b4d8" stroke-width="2"/>
+      <text x="16" y="20" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0077b6" text-anchor="middle">2</text>
+    </g>
+  </g>
+</svg>
+</div>
+
+<p>'<strong>sky</strong>' is coded as <strong>4</strong>.</p>
+<p>Hence, the correct answer is <b>Option 1</b>.</p>
+<co_index>1</co_index>

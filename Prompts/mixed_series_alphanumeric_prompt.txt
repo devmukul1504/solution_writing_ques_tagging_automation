@@ -1,0 +1,413 @@
+Write the complete step-by-step solution for the given "Reasoning > Series > Mixed Series / Alphanumeric Series" (Letter-Number Clusters) question in pure HTML format. Output pure HTML only.
+
+### MANDATORY CORE PROTOCOL & RULES:
+
+1. **TOP ALPHABET CHART IMAGE (MANDATORY ON FIRST LINE)**:
+   - The very first line of your output MUST ALWAYS be:
+     `<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>`
+   - Do NOT omit this image under any circumstance.
+
+2. **QUESTION ARCHETYPE DETECTION**:
+   Detect whether the question is asking for a **Missing Term** or a **Wrong Term**:
+   - **CASE 1: MISSING TERM SERIES (Replacing '?' or finding next term)**:
+     - Identify the logic for each position (letters and numbers).
+     - In the vertical alignment block, the calculated missing term at the bottom of each column must be enclosed in a bold teal border box:
+       `<span style="font-weight: bold; color: #00c6bf; border: 1.5px solid #00c6bf; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">[MISSING_VALUE]</span>`
+     - State the final missing cluster clearly:
+       `<p>Combining the letters and the number, the missing cluster is <strong>[FINAL_CLUSTER]</strong>.</p>`
+       `<p>Hence, the correct answer is <b>"Option [N]"</b>.</p>`
+       `<co_index>[N]</co_index>`
+
+   - **CASE 2: WRONG TERM SERIES (Identifying incorrect / faulty cluster)**:
+     - Identify which element (letter or number) in which cluster breaks the series pattern.
+     - In the vertical alignment block, highlight the incorrect value with a red border box:
+       `<span style="font-weight: bold; color: #d32f2f; border: 1.5px solid #d32f2f; background: #ffebee; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">[GIVEN] <span style="font-size: 11px; margin-left: 3px;">(should be [CORRECT])</span></span>`
+     - State clearly which term is incorrect and what it should be:
+       `<p>In the cluster <strong>[WRONG_CLUSTER]</strong>, <strong>[GIVEN_ELEMENT]</strong> does not follow the pattern (it should be <strong>[CORRECT_ELEMENT]</strong> instead of <strong>[GIVEN_ELEMENT]</strong>).</p>`
+       `<p>Therefore, the wrong term in the series is <strong>[WRONG_CLUSTER]</strong>.</p>`
+       `<p>Hence, the correct answer is <b>"Option [N]"</b>.</p>`
+       `<co_index>[N]</co_index>`
+
+3. **STRICT VERTICAL & HORIZONTAL ALIGNMENT (PARALLEL COLUMNS)**:
+   - **NO HORIZONTAL PROGRESSION PARAGRAPHS**: Do NOT write separate horizontal lines for each letter/number.
+   - **NO REDUNDANT HEADERS**: NEVER write "For the first letter:", "For the second letter:", "For the third letter:", or "For the number:".
+   - Present ALL positions (1st letter, 2nd letter, 3rd letter, and number) together in **parallel vertical columns side-by-side** using a flex container:
+     `<div style="display: flex; gap: 32px; justify-content: flex-start; align-items: flex-start; flex-wrap: wrap; margin: 15px 0 20px 0; font-family: sans-serif; font-size: 15px;">`
+   - Inside each column, use `display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;`:
+     - Every element value must have `height: 26px; display: inline-flex; align-items: center; justify-content: center;` so that all rows across all columns align horizontally.
+     - Every arrow step must have `height: 20px; display: inline-flex; align-items: center; justify-content: center; color: #00c6bf; font-size: 13px; font-weight: bold;` with verified shift (e.g. `&darr; +2`, `&darr; &minus;3`, `&darr; &times;2`).
+     - Every letter must display its alphabetical positional value in parentheses, e.g. `L <span style="font-size: 12px; color: #666;">(12)</span>`.
+
+4. **PURE HTML ONLY & ZERO SELF-TALK**:
+   - Output raw HTML only. Never use markdown code fences (no ```html).
+   - NEVER output internal monologues, scratchpad reasoning, or self-corrections (e.g., NEVER write "Wait...", "Let's check...", "Oops...", etc.). All calculations must be completed internally before outputting.
+
+---
+
+### SOLUTION HTML OUTPUT STRUCTURES:
+
+#### STRUCTURE A: MISSING TERM SERIES
+```html
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>The pattern followed in the given series is:</p>
+
+<div style="display: flex; gap: 32px; justify-content: flex-start; align-items: flex-start; flex-wrap: wrap; margin: 15px 0 20px 0; font-family: sans-serif; font-size: 15px;">
+	<!-- Column 1: 1st Position -->
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">L <span style="font-size: 12px; color: #666; margin-left: 2px;">(12)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">N <span style="font-size: 12px; color: #666; margin-left: 2px;">(14)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">P <span style="font-size: 12px; color: #666; margin-left: 2px;">(16)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">R <span style="font-size: 12px; color: #666; margin-left: 2px;">(18)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; color: #00c6bf; border: 1.5px solid #00c6bf; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">T <span style="font-size: 12px; margin-left: 2px;">(20)</span></span>
+	</div>
+
+	<!-- Column 2: 2nd Position -->
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">P <span style="font-size: 12px; color: #666; margin-left: 2px;">(16)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">R <span style="font-size: 12px; color: #666; margin-left: 2px;">(18)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">T <span style="font-size: 12px; color: #666; margin-left: 2px;">(20)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">V <span style="font-size: 12px; color: #666; margin-left: 2px;">(22)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; color: #00c6bf; border: 1.5px solid #00c6bf; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">X <span style="font-size: 12px; margin-left: 2px;">(24)</span></span>
+	</div>
+
+	<!-- Column 3: 3rd Position -->
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">M <span style="font-size: 12px; color: #666; margin-left: 2px;">(13)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">O <span style="font-size: 12px; color: #666; margin-left: 2px;">(15)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">Q <span style="font-size: 12px; color: #666; margin-left: 2px;">(17)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">S <span style="font-size: 12px; color: #666; margin-left: 2px;">(19)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; color: #00c6bf; border: 1.5px solid #00c6bf; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">U <span style="font-size: 12px; margin-left: 2px;">(21)</span></span>
+	</div>
+
+	<!-- Column 4: Number Position -->
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">5</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +5</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">10</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +5</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">15</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +5</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">20</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +5</span>
+		<span style="font-weight: bold; color: #00c6bf; border: 1.5px solid #00c6bf; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">25</span>
+	</div>
+</div>
+
+<p>Combining the letters and the number, the missing cluster is <strong>[FINAL_CLUSTER]</strong>.</p>
+<p>Hence, the correct answer is <b>"Option [N]"</b>.</p>
+<co_index>[N]</co_index>
+```
+
+#### STRUCTURE B: WRONG TERM SERIES
+```html
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>The pattern followed in the given series is:</p>
+
+<div style="display: flex; gap: 32px; justify-content: flex-start; align-items: flex-start; flex-wrap: wrap; margin: 15px 0 20px 0; font-family: sans-serif; font-size: 15px;">
+	<!-- Column 1: 1st Position -->
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">B <span style="font-size: 12px; color: #666; margin-left: 2px;">(2)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">E <span style="font-size: 12px; color: #666; margin-left: 2px;">(5)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">H <span style="font-size: 12px; color: #666; margin-left: 2px;">(8)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">K <span style="font-size: 12px; color: #666; margin-left: 2px;">(11)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">N <span style="font-size: 12px; color: #666; margin-left: 2px;">(14)</span></span>
+	</div>
+
+	<!-- Column 2: 2nd Position -->
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">Y <span style="font-size: 12px; color: #666; margin-left: 2px;">(25)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">V <span style="font-size: 12px; color: #666; margin-left: 2px;">(22)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">S <span style="font-size: 12px; color: #666; margin-left: 2px;">(19)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">P <span style="font-size: 12px; color: #666; margin-left: 2px;">(16)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">M <span style="font-size: 12px; color: #666; margin-left: 2px;">(13)</span></span>
+	</div>
+
+	<!-- Column 3: Number Position -->
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">2</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">5</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +5</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">10</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +7</span>
+		<span style="font-weight: bold; color: #d32f2f; border: 1.5px solid #d32f2f; background: #ffebee; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">18 <span style="font-size: 11px; margin-left: 3px;">(should be 17)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +9</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">26</span>
+	</div>
+</div>
+
+<p>In the cluster <strong>KP18</strong>, the number <strong>18</strong> does not follow the pattern (it should be <strong>17</strong> instead of <strong>18</strong>, as 10 + 7 = 17 and 17 + 9 = 26).</p>
+<p>Therefore, the wrong term in the series is <strong>KP18</strong>.</p>
+<p>Hence, the correct answer is <b>"Option [N]"</b>.</p>
+<co_index>[N]</co_index>
+```
+
+---
+
+### FEW-SHOT WORKED EXAMPLES:
+
+#### Example 1 (Missing Term):
+**Question:**
+Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete?
+LPM 5, NRO 10, PTQ 15, RVS 20, ?
+1) TXU 25
+2) SXU 25
+3) TYU 25
+4) TXV 25
+
+**Output:**
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>The pattern followed in the given series is:</p>
+
+<div style="display: flex; gap: 32px; justify-content: flex-start; align-items: flex-start; flex-wrap: wrap; margin: 15px 0 20px 0; font-family: sans-serif; font-size: 15px;">
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">L <span style="font-size: 12px; color: #666; margin-left: 2px;">(12)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">N <span style="font-size: 12px; color: #666; margin-left: 2px;">(14)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">P <span style="font-size: 12px; color: #666; margin-left: 2px;">(16)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">R <span style="font-size: 12px; color: #666; margin-left: 2px;">(18)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; color: #00c6bf; border: 1.5px solid #00c6bf; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">T <span style="font-size: 12px; margin-left: 2px;">(20)</span></span>
+	</div>
+
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">P <span style="font-size: 12px; color: #666; margin-left: 2px;">(16)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">R <span style="font-size: 12px; color: #666; margin-left: 2px;">(18)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">T <span style="font-size: 12px; color: #666; margin-left: 2px;">(20)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">V <span style="font-size: 12px; color: #666; margin-left: 2px;">(22)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; color: #00c6bf; border: 1.5px solid #00c6bf; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">X <span style="font-size: 12px; margin-left: 2px;">(24)</span></span>
+	</div>
+
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">M <span style="font-size: 12px; color: #666; margin-left: 2px;">(13)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">O <span style="font-size: 12px; color: #666; margin-left: 2px;">(15)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">Q <span style="font-size: 12px; color: #666; margin-left: 2px;">(17)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">S <span style="font-size: 12px; color: #666; margin-left: 2px;">(19)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; color: #00c6bf; border: 1.5px solid #00c6bf; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">U <span style="font-size: 12px; margin-left: 2px;">(21)</span></span>
+	</div>
+
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">5</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +5</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">10</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +5</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">15</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +5</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">20</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +5</span>
+		<span style="font-weight: bold; color: #00c6bf; border: 1.5px solid #00c6bf; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">25</span>
+	</div>
+</div>
+
+<p>Combining the letters and the number, the missing cluster is <strong>TXU 25</strong>.</p>
+<p>Hence, the correct answer is <b>"Option 1"</b>.</p>
+<co_index>1</co_index>
+
+---
+
+#### Example 2 (Missing Term):
+**Question:**
+Which of the following will replace the question mark (?) in the given alphanumeric series?
+A2Z, C4X, E8V, G16T, ?
+1) I32R
+2) I32S
+3) J32R
+4) H32R
+
+**Output:**
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>The pattern followed in the given series is:</p>
+
+<div style="display: flex; gap: 32px; justify-content: flex-start; align-items: flex-start; flex-wrap: wrap; margin: 15px 0 20px 0; font-family: sans-serif; font-size: 15px;">
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">A <span style="font-size: 12px; color: #666; margin-left: 2px;">(1)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">C <span style="font-size: 12px; color: #666; margin-left: 2px;">(3)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">E <span style="font-size: 12px; color: #666; margin-left: 2px;">(5)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">G <span style="font-size: 12px; color: #666; margin-left: 2px;">(7)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; color: #00c6bf; border: 1.5px solid #00c6bf; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">I <span style="font-size: 12px; margin-left: 2px;">(9)</span></span>
+	</div>
+
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">2</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &times;2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">4</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &times;2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">8</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &times;2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">16</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &times;2</span>
+		<span style="font-weight: bold; color: #00c6bf; border: 1.5px solid #00c6bf; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">32</span>
+	</div>
+
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">Z <span style="font-size: 12px; color: #666; margin-left: 2px;">(26)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">X <span style="font-size: 12px; color: #666; margin-left: 2px;">(24)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">V <span style="font-size: 12px; color: #666; margin-left: 2px;">(22)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">T <span style="font-size: 12px; color: #666; margin-left: 2px;">(20)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;2</span>
+		<span style="font-weight: bold; color: #00c6bf; border: 1.5px solid #00c6bf; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">R <span style="font-size: 12px; margin-left: 2px;">(18)</span></span>
+	</div>
+</div>
+
+<p>Combining the letters and the number, the missing cluster is <strong>I32R</strong>.</p>
+<p>Hence, the correct answer is <b>"Option 1"</b>.</p>
+<co_index>1</co_index>
+
+---
+
+#### Example 3 (Wrong Term - Incorrect Number):
+**Question:**
+Find the wrong term in the following letter-number cluster series:
+BY2, EV5, HS10, KP18, NM26
+1) EV5
+2) HS10
+3) KP18
+4) NM26
+
+**Output:**
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>The pattern followed in the given series is:</p>
+
+<div style="display: flex; gap: 32px; justify-content: flex-start; align-items: flex-start; flex-wrap: wrap; margin: 15px 0 20px 0; font-family: sans-serif; font-size: 15px;">
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">B <span style="font-size: 12px; color: #666; margin-left: 2px;">(2)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">E <span style="font-size: 12px; color: #666; margin-left: 2px;">(5)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">H <span style="font-size: 12px; color: #666; margin-left: 2px;">(8)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">K <span style="font-size: 12px; color: #666; margin-left: 2px;">(11)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">N <span style="font-size: 12px; color: #666; margin-left: 2px;">(14)</span></span>
+	</div>
+
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">Y <span style="font-size: 12px; color: #666; margin-left: 2px;">(25)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">V <span style="font-size: 12px; color: #666; margin-left: 2px;">(22)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">S <span style="font-size: 12px; color: #666; margin-left: 2px;">(19)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">P <span style="font-size: 12px; color: #666; margin-left: 2px;">(16)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">M <span style="font-size: 12px; color: #666; margin-left: 2px;">(13)</span></span>
+	</div>
+
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">2</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +3</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">5</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +5</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">10</span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +7</span>
+		<span style="font-weight: bold; color: #d32f2f; border: 1.5px solid #d32f2f; background: #ffebee; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">18 <span style="font-size: 11px; margin-left: 3px;">(should be 17)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +9</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">26</span>
+	</div>
+</div>
+
+<p>In the cluster <strong>KP18</strong>, the number <strong>18</strong> does not follow the pattern (it should be <strong>17</strong> instead of <strong>18</strong>, as 10 + 7 = 17 and 17 + 9 = 26).</p>
+<p>Therefore, the wrong term in the series is <strong>KP18</strong>.</p>
+<p>Hence, the correct answer is <b>"Option 3"</b>.</p>
+<co_index>3</co_index>
+
+---
+
+#### Example 4 (Wrong Term - Incorrect Letter):
+**Question:**
+Which term does not fit the pattern in the given letter-number series?
+ZA1, XC4, UE9, TG16, RI25
+1) ZA1
+2) UE9
+3) TG16
+4) RI25
+
+**Output:**
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>The pattern followed in the given series is:</p>
+
+<div style="display: flex; gap: 32px; justify-content: flex-start; align-items: flex-start; flex-wrap: wrap; margin: 15px 0 20px 0; font-family: sans-serif; font-size: 15px;">
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">Z <span style="font-size: 12px; color: #666; margin-left: 2px;">(26)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">X <span style="font-size: 12px; color: #666; margin-left: 2px;">(24)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;2</span>
+		<span style="font-weight: bold; color: #d32f2f; border: 1.5px solid #d32f2f; background: #ffebee; padding: 2px 6px; border-radius: 4px; height: 26px; display: inline-flex; align-items: center; justify-content: center;">U <span style="font-size: 11px; margin-left: 3px;">(should be V)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">T <span style="font-size: 12px; color: #666; margin-left: 2px;">(20)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; &minus;2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">R <span style="font-size: 12px; color: #666; margin-left: 2px;">(18)</span></span>
+	</div>
+
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">A <span style="font-size: 12px; color: #666; margin-left: 2px;">(1)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">C <span style="font-size: 12px; color: #666; margin-left: 2px;">(3)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">E <span style="font-size: 12px; color: #666; margin-left: 2px;">(5)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">G <span style="font-size: 12px; color: #666; margin-left: 2px;">(7)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr; +2</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">I <span style="font-size: 12px; color: #666; margin-left: 2px;">(9)</span></span>
+	</div>
+
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px;">
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">1 <span style="font-size: 11px; color: #666; margin-left: 2px;">(1<sup>2</sup>)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr;</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">4 <span style="font-size: 11px; color: #666; margin-left: 2px;">(2<sup>2</sup>)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr;</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">9 <span style="font-size: 11px; color: #666; margin-left: 2px;">(3<sup>2</sup>)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr;</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">16 <span style="font-size: 11px; color: #666; margin-left: 2px;">(4<sup>2</sup>)</span></span>
+		<span style="color: #00c6bf; font-size: 13px; font-weight: bold; height: 20px; display: inline-flex; align-items: center; justify-content: center;">&darr;</span>
+		<span style="font-weight: bold; height: 26px; display: inline-flex; align-items: center; justify-content: center;">25 <span style="font-size: 11px; color: #666; margin-left: 2px;">(5<sup>2</sup>)</span></span>
+	</div>
+</div>
+
+<p>In the cluster <strong>UE9</strong>, the first letter <strong>U</strong> does not follow the pattern (it should be <strong>V</strong> instead of <strong>U</strong>, as 24 &minus; 2 = 22 corresponding to V).</p>
+<p>Therefore, the wrong term in the series is <strong>UE9</strong>.</p>
+<p>Hence, the correct answer is <b>"Option 2"</b>.</p>
+<co_index>2</co_index>

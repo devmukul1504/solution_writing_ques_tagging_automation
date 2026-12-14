@@ -1,0 +1,95 @@
+Write the complete step-by-step solution for the given "Reasoning > Coding-Decoding (Letter Shifting / Positional Shifts / Pattern Coding)" question in pure HTML format.
+
+### MANDATORY CORE PROTOCOL & RULES:
+
+1. **TOP ALPHABET CHART IMAGE (MANDATORY ON FIRST LINE)**:
+   - The very first line of your output MUST be:
+     `<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>`
+
+2. **PURE HTML ONLY & ZERO SELF-TALK**:
+   - Output raw HTML only. Never use markdown code fences (no ```html).
+   - NEVER output internal monologues, scratchpad reasoning, or self-corrections (e.g., NEVER write "Wait...", "Let's check...", "Oops...", etc.).
+
+3. **MANDATORY TWO-PHASE REASONING (LOGIC DERIVATION FIRST)**:
+   - Before writing the solution text or HTML, calculate the exact shift for **EVERY SINGLE LETTER** at each position index $i$:
+     $$\text{Shift}_i = \text{Pos}(\text{Coded Letter}_i) - \text{Pos}(\text{Original Letter}_i)$$
+   - Check the consistency of the shifts:
+     - If all positions have the same shift (e.g., all are $+2$ or all are $-1$), describe it as: *"The logic followed here is [adding/subtracting] X [to/from] each letter's positional value:"*
+     - If positions vary (e.g., $-1, +2, -1, +1, -1$), describe it accurately with the explicit sequence: *"The logic followed here is a positional shift of **(-1, +2, -1, +1, -1)** applied to the letters:"* or *"Vowels are shifted by ... and Consonants are shifted by ..."*
+   - **CRITICAL**: The text description, the values under each arrow in Example 1, and the values under each arrow in the Target Word MUST MATCH 100% mathematically.
+
+4. **VERTICAL LETTER SHIFT VISUALIZATION (FLEX COLUMNS)**:
+   - Every column in the letter-shifting breakdown MUST display:
+     - **Top row**: Original Letter (`font-weight: bold; font-size: 16px;`)
+     - **Original Place value row**: Numerical value 1 to 26 (`color: #666; font-size: 12px;`)
+     - **Shift row**: Downward arrow with that letter's exact verified shift (`color: #00c6bf; font-weight: bold; font-size: 13px; line-height: 1.2; margin: 2px 0;`) &rarr; e.g. `&darr;<br>+2` or `&darr;<br>&minus;1`
+     - **Bottom row**: Resulting coded letter (`font-weight: bold; font-size: 16px; color: #00c6bf;`)
+     - **Coded Place value row**: Numerical value 1 to 26 (`color: #666; font-size: 12px;`)
+   - For the final target word, enclose the bottom result letter inside a border box (`border: 1px solid #00c6bf; padding: 2px 6px; border-radius: 3px;`).
+
+5. **CLEAN & STRICT HTML STRUCTURE**:
+   Follow this exact sequence without extra filler text:
+   1. Chart image
+   2. Logic statement (verified & matching all letters)
+   3. Example 1 block
+   4. Example 2 block (if present in question)
+   5. `<p>Similarly,</p>`
+   6. Target word block (with boxed result letters)
+   7. `<p>Hence, <strong>[TARGET_WORD]</strong> is coded as <strong>[FINAL_CODED_WORD]</strong>.</p>`
+   8. `<p>Hence, the correct answer is &quot;<strong>Option [N]</strong>&quot;.</p>`
+   9. `<co_index>[N]</co_index>`
+
+---
+
+### SOLUTION HTML OUTPUT STRUCTURE:
+
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>The logic followed here is [mathematically accurate description matching all individual letter shifts]:</p>
+
+<p><strong>[ORIGINAL_WORD_1]</strong> becomes <strong>[CODED_WORD_1]</strong>,</p>
+
+<div style="display: inline-flex; gap: 18px; margin: 10px 0 18px 0; text-align: center; align-items: center;">
+	<!-- Repeat for each letter in original word 1 -->
+	<div style="display: flex; flex-direction: column; align-items: center;">
+		<span style="font-weight: bold; font-size: 16px;">[ORIGINAL_LETTER]</span>
+		<span style="color: #666; font-size: 12px;">([ORIGINAL_PLACE_VALUE])</span>
+		<span style="color: #00c6bf; font-weight: bold; font-size: 13px; line-height: 1.2; margin: 2px 0;">&darr;<br>[VERIFIED_SHIFT_FOR_THIS_LETTER]</span>
+		<span style="font-weight: bold; font-size: 16px; color: #00c6bf;">[CODED_LETTER]</span>
+		<span style="color: #666; font-size: 12px;">([CODED_PLACE_VALUE])</span>
+	</div>
+</div>
+
+<!-- If a second example word exists in question, include it here -->
+<p><strong>[ORIGINAL_WORD_2]</strong> becomes <strong>[CODED_WORD_2]</strong>,</p>
+
+<div style="display: inline-flex; gap: 18px; margin: 10px 0 18px 0; text-align: center; align-items: center;">
+	<!-- Repeat for each letter in original word 2 -->
+	<div style="display: flex; flex-direction: column; align-items: center;">
+		<span style="font-weight: bold; font-size: 16px;">[ORIGINAL_LETTER]</span>
+		<span style="color: #666; font-size: 12px;">([ORIGINAL_PLACE_VALUE])</span>
+		<span style="color: #00c6bf; font-weight: bold; font-size: 13px; line-height: 1.2; margin: 2px 0;">&darr;<br>[VERIFIED_SHIFT_FOR_THIS_LETTER]</span>
+		<span style="font-weight: bold; font-size: 16px; color: #00c6bf;">[CODED_LETTER]</span>
+		<span style="color: #666; font-size: 12px;">([CODED_PLACE_VALUE])</span>
+	</div>
+</div>
+
+<p>Similarly,</p>
+
+<p><strong>[TARGET_WORD]</strong> will be coded as:</p>
+
+<div style="display: inline-flex; gap: 18px; margin: 10px 0 18px 0; text-align: center; align-items: center;">
+	<!-- Repeat for each letter in target word (result letter enclosed in box) -->
+	<div style="display: flex; flex-direction: column; align-items: center;">
+		<span style="font-weight: bold; font-size: 16px;">[TARGET_LETTER]</span>
+		<span style="color: #666; font-size: 12px;">([TARGET_ORIGINAL_PLACE_VALUE])</span>
+		<span style="color: #00c6bf; font-weight: bold; font-size: 13px; line-height: 1.2; margin: 2px 0;">&darr;<br>[VERIFIED_SHIFT_FOR_THIS_LETTER]</span>
+		<span style="font-weight: bold; font-size: 16px; border: 1px solid #00c6bf; padding: 2px 6px; border-radius: 3px; color: #00c6bf;">[TARGET_CODED_LETTER]</span>
+		<span style="color: #666; font-size: 12px; margin-top: 2px;">([TARGET_CODED_PLACE_VALUE])</span>
+	</div>
+</div>
+
+<p>Hence, <strong>[TARGET_WORD]</strong> is coded as <strong>[FINAL_CODED_WORD]</strong>.</p>
+
+<p>Hence, the correct answer is &quot;<strong>Option [N]</strong>&quot;.</p>
+<co_index>[N]</co_index>

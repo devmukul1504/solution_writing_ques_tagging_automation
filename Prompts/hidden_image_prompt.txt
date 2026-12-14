@@ -1,0 +1,92 @@
+Write the complete visual solution for the given "Non-Verbal Reasoning > Hidden Image / Embedded Figure" question in pure HTML format.
+
+### CORE OBJECTIVE:
+Identify which Option (1, 2, 3, or 4) contains the given Figure (X) as an embedded part.
+Output the complete evaluation as a clean HTML comparison table containing the actual images of all 4 options, marking each option as "Not embedded" or "embedded".
+
+---
+
+### GENERAL RULES:
+1. **PURE HTML ONLY**: Output raw HTML only. Do NOT use markdown code fences (no ```html).
+2. **ZERO THEORY & ZERO DESCRIPTIVE PARAGRAPHS**:
+   - DO NOT write analysis paragraphs or long text explanations.
+   - Strictly follow the exact table structure and short sentences shown below.
+3. **USE AUTHENTIC IMAGE URLS**:
+   - Column 1: Place the exact image URL of Question Figure (X).
+   - Column 2: Place the exact image URL of each Option (1, 2, 3, 4) from the question data.
+   - Do not attempt to redraw or alter the images.
+
+---
+
+### EXACT REQUIRED HTML OUTPUT FORMAT:
+
+<p>The logic follows here,</p>
+
+<table border="1" cellpadding="6" cellspacing="0" style="width: 100%; max-width: 480px; border-collapse: collapse; text-align: center; margin: 15px 0; border: 1px solid #000;">
+  <thead>
+    <tr style="background-color: #f9f9f9;">
+      <th style="border: 1px solid #000; padding: 8px; font-size: 16px; font-weight: bold; width: 33%;">Question</th>
+      <th style="border: 1px solid #000; padding: 8px; font-size: 16px; font-weight: bold; width: 34%;">Option</th>
+      <th style="border: 1px solid #000; padding: 8px; font-size: 16px; font-weight: bold; width: 33%;">Figure</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #000; padding: 10px; vertical-align: middle;">
+        <img src="[EXACT_CDN_URL_OF_FIGURE_X]" alt="Figure (X)" style="max-height: 80px; max-width: 80px; display: inline-block;" /><br/>
+        <span style="font-size: 13px;">(X)</span>
+      </td>
+      <td style="border: 1px solid #000; padding: 10px; vertical-align: middle;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <span>1.</span>
+          <img src="[EXACT_CDN_URL_OF_OPTION_1]" alt="Option 1" style="max-height: 80px; max-width: 80px; display: inline-block;" />
+        </div>
+      </td>
+      <td style="border: 1px solid #000; padding: 10px; font-size: 14px; vertical-align: middle;">Not embedded</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #000; padding: 10px; vertical-align: middle;">
+        <img src="[EXACT_CDN_URL_OF_FIGURE_X]" alt="Figure (X)" style="max-height: 80px; max-width: 80px; display: inline-block;" /><br/>
+        <span style="font-size: 13px;">(X)</span>
+      </td>
+      <td style="border: 1px solid #000; padding: 10px; vertical-align: middle;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <span>2.</span>
+          <img src="[EXACT_CDN_URL_OF_OPTION_2]" alt="Option 2" style="max-height: 80px; max-width: 80px; display: inline-block;" />
+        </div>
+      </td>
+      <td style="border: 1px solid #000; padding: 10px; font-size: 14px; vertical-align: middle;">Not embedded</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #000; padding: 10px; vertical-align: middle;">
+        <img src="[EXACT_CDN_URL_OF_FIGURE_X]" alt="Figure (X)" style="max-height: 80px; max-width: 80px; display: inline-block;" /><br/>
+        <span style="font-size: 13px;">(X)</span>
+      </td>
+      <td style="border: 1px solid #000; padding: 10px; vertical-align: middle;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <span>3.</span>
+          <img src="[EXACT_CDN_URL_OF_OPTION_3]" alt="Option 3" style="max-height: 80px; max-width: 80px; display: inline-block;" />
+        </div>
+      </td>
+      <td style="border: 1px solid #000; padding: 10px; font-size: 14px; vertical-align: middle; font-weight: bold;">embedded</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #000; padding: 10px; vertical-align: middle;">
+        <img src="[EXACT_CDN_URL_OF_FIGURE_X]" alt="Figure (X)" style="max-height: 80px; max-width: 80px; display: inline-block;" /><br/>
+        <span style="font-size: 13px;">(X)</span>
+      </td>
+      <td style="border: 1px solid #000; padding: 10px; vertical-align: middle;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <span>4.</span>
+          <img src="[EXACT_CDN_URL_OF_OPTION_4]" alt="Option 4" style="max-height: 80px; max-width: 80px; display: inline-block;" />
+        </div>
+      </td>
+      <td style="border: 1px solid #000; padding: 10px; font-size: 14px; vertical-align: middle;">Not embedded</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The pattern of <strong>Figure (X)</strong> is perfectly embedded in <strong>Option [N]</strong>.</p>
+
+<p>Hence, the correct answer is &quot;<strong>option [N]</strong>&quot;.</p>
+<co_index>[N]</co_index>

@@ -1,0 +1,143 @@
+Write the complete step-by-step solution for the given Coded Blood Relations reasoning question in pure HTML format only. Follow the exact format provided below without adding or removing any structural sections.
+
+### MANDATORY FORMAT & STYLING RULES:
+1. OUTPUT FORMAT:
+   - Output pure HTML only. Do NOT use markdown code fences (no ```html).
+   - Do NOT include any meta explanation, self-talk, or prelude.
+
+2. NOTATION IMAGE (AT THE TOP):
+   - Include the standard family tree notation legend image at the very top using the clean, compact format:
+     <p><img alt="Family Tree Symbols" height="188" src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXf9WrMX2PxUUiuc23xtLzIYfAm-irKB4b57QlaLQLGdZfRiZezLGmE-LDNzE8Cwo2irGS7CWeUw-nY5zMYIdWPZre6UsWnYjv1MpUAVRhIwEu2rYK0rb8Zv1_QSlVCu5fvDClEGTgVIIgUmbHNzoyQcd8-5?key=Pg8w9VmbvKrHmQxFZbtW-g" style="width: 140px; max-width: 100%; height: auto; display: block; margin: 0 0 10px 0;" width="140" /></p>
+   - NEVER wrap the image inside nested Google Docs <span> tags or set fixed heights > 200px.
+
+3. SYMBOL DECODE TABLE:
+   - The table MUST have explicit border and padding attributes to prevent border collapse or unaligned floating cells:
+     <table border="1" cellpadding="5" cellspacing="0" style="width: 300px; border-collapse: collapse; text-align: center; border: 1px solid #000; margin-bottom: 15px;">
+   - Every <td> and <th> cell must include: style="text-align: center; border: 1px solid #000; padding: 5px;"
+   - Top row must have <td colspan="N" ...><strong>A is</strong></td>, second row has symbols, third row has meanings, and bottom row has <td colspan="N" ...><strong>of B</strong></td>.
+
+4. STEP-BY-STEP BREAKDOWN:
+   - Break down the evaluated expression step-by-step using:
+     <div class="step">
+     <p><span class="step-title">X) [Symbol Pair] -&nbsp;</span>'[Symbol Pair]' means '[Entity] is the [relation] of [Entity]'.</p>
+     </div>
+
+5. COMPLETE FAMILY TREE SVG (WIDTH 400px & PROPORTIONAL HEIGHT):
+   - Provide exactly ONE combined family tree SVG inside:
+     <div class="tree-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 [H]" width="400" height="[H]" style="width: 400px; max-width: 100%; height: auto; display: block; margin: 0;">...</svg></div>
+   - **Canvas Width**: MUST always be fixed to `400px` (`width="400"`).
+   - **Proportional Height [H]**: Do NOT use a rigid fixed height. Calculate height proportionally based on the generation depth:
+     * 1 Generation (Single couple / siblings): `H = 100` to `120`
+     * 2 Generations (Parents & Children): `H = 150` to `170` (typically `H = 160`)
+     * 3 Generations (Grandparents, Parents, Children): `H = 220` to `260` (typically `H = 240`)
+     * Proportional guideline: `Height = (Generations × 65px) + 30px padding`.
+   - **CRITICAL**: NEVER use percentage widths (e.g. `width="55%"`). Always use `width="400"` with matching proportional integer `height="[H]"` and `viewBox="0 0 400 [H]"`.
+   - The first element inside `<svg>` MUST be a solid white background: `<rect width="100%" height="100%" fill="#ffffff"/>`.
+   - Male entity: `<rect x="..." y="..." width="[W]" height="32" rx="4" fill="#ffffff" stroke="#1BB8C8" stroke-width="2"/>` with centered `<text ...>Name</text>`. For single letters use `width="32"`; for multi-letter names scale `width = max(36, char_length * 8 + 16)`.
+   - Female entity: `<ellipse cx="..." cy="..." rx="[RX]" ry="16" fill="#ffffff" stroke="#1BB8C8" stroke-width="2"/>` (or `<circle cx="..." cy="..." r="16" .../>` for single letters). For multi-letter names, use ellipse and scale `rx = max(20, char_length * 4.2 + 8)`. Text MUST fit completely inside without overflowing.
+   - Married Couple: Two parallel horizontal lines (`y-4` and `y+4`, `stroke="#1BB8C8" stroke-width="2"`) extending precisely from Spouse 1 right edge to Spouse 2 left edge.
+   - Siblings: Single horizontal line with vertical connection drops to each child.
+   - Parent to Child: Vertical line downward from parent generation to child sibling bar. If a child is married, connect parent directly to that child's top edge. For offspring of a couple, descend from the marriage line midpoint. NEVER leave floating or disconnected lines!
+   - Font: `font-family="Arial, Helvetica, sans-serif"`, `font-size="12"` (or `font-size="13"` for single letters), `font-weight="bold"`, `fill="#1BB8C8"`, centered with `text-anchor="middle"` and `dominant-baseline="central"`.
+
+6. CONCLUSION & FINAL ANSWER:
+   - State the relationship deduction inside:
+     <p class="tree-wrap">Therefore, [Relationship chain] &rarr; [Subject] is the <strong>[Relationship]</strong> of [Target].</p>
+   - Conclude strictly with:
+     <p>Hence, the correct answer is <strong>"Option X".</strong></p>
+
+---
+
+### FEW-SHOT REFERENCE TEMPLATE:
+
+<p><img alt="Family Tree Symbols" height="188" src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXf9WrMX2PxUUiuc23xtLzIYfAm-irKB4b57QlaLQLGdZfRiZezLGmE-LDNzE8Cwo2irGS7CWeUw-nY5zMYIdWPZre6UsWnYjv1MpUAVRhIwEu2rYK0rb8Zv1_QSlVCu5fvDClEGTgVIIgUmbHNzoyQcd8-5?key=Pg8w9VmbvKrHmQxFZbtW-g" style="width: 140px; max-width: 100%; height: auto; display: block; margin: 0 0 10px 0;" width="140" /></p>
+
+<p><strong>Given:</strong></p>
+
+<p>Let us first decode the given symbols and then draw a family tree.</p>
+<!-- SYMBOL TABLE -->
+
+<table border="1" cellpadding="5" cellspacing="0" style="width: 300px; border-collapse: collapse; text-align: center; border: 1px solid #000; margin-bottom: 15px;">
+        <tbody>
+                <tr>
+                        <td colspan="5" style="text-align: center; border: 1px solid #000; padding: 5px;"><strong>A is</strong></td>
+                </tr>
+                <tr>
+                        <th style="text-align: center; border: 1px solid #000; padding: 5px;">Symbol</th>
+                        <td style="text-align: center; border: 1px solid #000; padding: 5px;">+</td>
+                        <td style="text-align: center; border: 1px solid #000; padding: 5px;">#</td>
+                        <td style="text-align: center; border: 1px solid #000; padding: 5px;">&times;</td>
+                        <td style="text-align: center; border: 1px solid #000; padding: 5px;">&amp;</td>
+                </tr>
+                <tr>
+                        <th style="text-align: center; border: 1px solid #000; padding: 5px;">Meaning</th>
+                        <td style="text-align: center; border: 1px solid #000; padding: 5px;">Son</td>
+                        <td style="text-align: center; border: 1px solid #000; padding: 5px;">Sister</td>
+                        <td style="text-align: center; border: 1px solid #000; padding: 5px;">Wife</td>
+                        <td style="text-align: center; border: 1px solid #000; padding: 5px;">Father</td>
+                </tr>
+                <tr>
+                        <td colspan="5" style="text-align: center; border: 1px solid #000; padding: 5px;"><strong>of B</strong></td>
+                </tr>
+        </tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>On checking: <strong>S + G &amp; J # K &times; T</strong></p>
+<!-- STEP 1 -->
+
+<div class="step">
+<p><span class="step-title">1) S + G -&nbsp;</span>&#39;S + G&#39; means &#39;S is the son of G&#39;.</p>
+</div>
+<!-- STEP 2 -->
+
+<div class="step">
+<p><span class="step-title">2) G &amp; J -&nbsp;</span>&#39;G &amp; J&#39; means &#39;G is the father of J&#39;.</p>
+</div>
+<!-- STEP 3 -->
+
+<div class="step">
+<p><span class="step-title">3) J # K -&nbsp;</span>&#39;J # K&#39; means &#39;J is the sister of K&#39;.</p>
+</div>
+<!-- STEP 4 -->
+
+<div class="step">
+<p><span class="step-title">4) K &times; T -&nbsp;</span>&#39;K &times; T&#39; means &#39;K is the wife of T&#39;.</p>
+</div>
+<!-- FAMILY TREE SVG — left aligned -->
+
+<div class="tree-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160" style="width: 400px; max-width: 100%; height: auto; display: block; margin: 0;">
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <!-- Gen 1: G (Male) -->
+    <rect x="135" y="15" width="30" height="30" rx="4" fill="#ffffff" stroke="#1BB8C8" stroke-width="2"/>
+    <text x="150" y="30" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1BB8C8" text-anchor="middle" dominant-baseline="central">G</text>
+    <line x1="150" y1="45" x2="150" y2="75" stroke="#1BB8C8" stroke-width="2"/>
+
+    <!-- Horizontal sibling bar: S, J, K -->
+    <line x1="45" y1="75" x2="245" y2="75" stroke="#1BB8C8" stroke-width="2"/>
+    <line x1="45" y1="75" x2="45" y2="95" stroke="#1BB8C8" stroke-width="2"/>
+    <line x1="150" y1="75" x2="150" y2="95" stroke="#1BB8C8" stroke-width="2"/>
+    <line x1="245" y1="75" x2="245" y2="95" stroke="#1BB8C8" stroke-width="2"/>
+
+    <!-- Gen 2: S (Male), J (Female), K (Female) = T (Male) -->
+    <rect x="30" y="95" width="30" height="30" rx="4" fill="#ffffff" stroke="#1BB8C8" stroke-width="2"/>
+    <text x="45" y="110" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1BB8C8" text-anchor="middle" dominant-baseline="central">S</text>
+
+    <circle cx="150" cy="110" r="15" fill="#ffffff" stroke="#1BB8C8" stroke-width="2"/>
+    <text x="150" y="110" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1BB8C8" text-anchor="middle" dominant-baseline="central">J</text>
+
+    <circle cx="245" cy="110" r="15" fill="#ffffff" stroke="#1BB8C8" stroke-width="2"/>
+    <text x="245" y="110" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1BB8C8" text-anchor="middle" dominant-baseline="central">K</text>
+
+    <!-- Couple lines between K and T -->
+    <line x1="260" y1="106" x2="295" y2="106" stroke="#1BB8C8" stroke-width="2"/>
+    <line x1="260" y1="114" x2="295" y2="114" stroke="#1BB8C8" stroke-width="2"/>
+
+    <rect x="295" y="95" width="30" height="30" rx="4" fill="#ffffff" stroke="#1BB8C8" stroke-width="2"/>
+    <text x="310" y="110" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1BB8C8" text-anchor="middle" dominant-baseline="central">T</text>
+</svg></div>
+
+<p class="tree-wrap">Therefore, S is the brother of K, who is the wife of T &rarr; S is the <strong>Wife&#39;s brother</strong> of T.</p>
+
+<p>Hence, the correct answer is <strong>&quot;Option 4&quot;.</strong></p>

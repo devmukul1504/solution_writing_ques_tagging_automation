@@ -1,0 +1,389 @@
+Write the complete solution of the Circular Arrangement question in the format provided below. Do not add or remove anything from the format and output pure HTML only.
+
+### MANDATORY REASONING & STRUCTURE RULES:
+
+1. **MANDATORY CONCISE SCRATCHPAD & GIVEN STATEMENTS**:
+   - **Concise Internal Mapping Scratchpad (Auto-Stripped by System)**:
+     * If including a `<scratchpad>...</scratchpad>` block, it MUST be strictly concise (under 5 lines / under 50 tokens, containing ONLY the final clockwise seat mapping array). Immediately close it with `</scratchpad>`.
+     * DO NOT write lengthy case-by-case trials, multiple branching checks, or verbose monologues in `<scratchpad>`, as this will exhaust the model token limit.
+     * The system automatically strips `<scratchpad>...</scratchpad>` before publishing, so students will never see it.
+   - **Student-Facing Given Statements**:
+     * Output the introductory context describing total people (N) and facing direction.
+     * Follow with a clean, numbered list (`<ol><li>...</li></ol>`) of all given statements / conditions verbatim from the question.
+     * Do NOT write any intermediate deduction text in the student-facing HTML.
+
+2. **DYNAMIC NUMBER OF PERSONS (N = 4 to 12+)**:
+   - **Do NOT assume a fixed number of persons.** Dynamically detect $N$ (the total number of people) directly from the problem statement.
+   - Distribute all $N$ positions uniformly along the circle of radius $R = 140$ centered at `(cx, cy) = (200, 200)`.
+   - **Geometric formulas for any $N$ persons** (for index $i = 0, 1, \dots, N-1$ starting from Top at angle $\theta_i = -90^\circ + i \times \frac{360^\circ}{N}$ in clockwise order):
+     - **Circle Point**: $(x_c, y_c) = (200 + 140\cos\theta_i, 200 + 140\sin\theta_i)$
+     - **Text Label**: $(x_{\text{text}}, y_{\text{text}}) = (200 + 175\cos\theta_i, 200 + 175\sin\theta_i + 8)$ with `text-anchor="middle"`
+     - **Inward Facing Arrow (Points toward Center)**:
+       - Line from $(200 + 155\cos\theta_i, 200 + 155\sin\theta_i)$ to $(200 + 115\cos\theta_i, 200 + 115\sin\theta_i)$ with `marker-end="url(#ar1)"`
+     - **Outward Facing Arrow (Points outward away from Center)**:
+       - Line from $(200 + 115\cos\theta_i, 200 + 115\sin\theta_i)$ to $(200 + 155\cos\theta_i, 200 + 155\sin\theta_i)$ with `marker-end="url(#ar1)"`
+
+3. **MANDATORY ARROWS & PROMINENT TEXT IN SVG**:
+   - **CRITICAL**: In the SVG diagram, **EVERY PERSON MUST HAVE AN ARROW** showing their facing direction:
+     - If the person faces **CENTER (Inward)**: The arrow MUST point inward crossing the circle towards the center point `(200, 200)`.
+     - If the person faces **OUTSIDE (Outward)**: The arrow MUST point radially outward away from the center `(200, 200)`.
+     - In **Mixed arrangements** (some facing inside, some outside): Each person must have their own arrow pointing inward or outward corresponding strictly to their individual facing direction.
+   - **Text Size**: MUST use `font-size="24"` and `font-weight="bold"` so all letters are clearly legible when rendered at 200px width.
+
+4. **MANDATORY DIRECTION CONVENTIONS & MOVEMENT RULES**:
+   - **CRITICAL MENTAL ANCHOR (CLOCK-FACE RULES)**:
+     * **WHEN A PERSON FACES INWARD (Towards Center)**:
+       - **LEFT = CLOCKWISE (↻)**
+       - **RIGHT = ANTI-CLOCKWISE (↺)**
+       - *Top person (12 o'clock)* looking down into center: Left hand points to 1-2 o'clock (**Clockwise ↻**), Right hand points to 10-11 o'clock (**Anti-Clockwise ↺**).
+       - *Bottom person (6 o'clock)* looking up into center: Left hand points to 7-8 o'clock (**Clockwise ↻**), Right hand points to 4-5 o'clock (**Anti-Clockwise ↺**).
+       - *Movement Rule*: Moving "$K$ positions to the LEFT of $X$" = Start at $X$ and move $K$ steps **Clockwise (↻)**.
+       - *Movement Rule*: Moving "$K$ positions to the RIGHT of $X$" = Start at $X$ and move $K$ steps **Anti-Clockwise (↺)**.
+     * **WHEN A PERSON FACES OUTWARD (Away from Center)**:
+       - **LEFT = ANTI-CLOCKWISE (↺)**
+       - **RIGHT = CLOCKWISE (↻)**
+       - *Top person (12 o'clock)* looking up away from center: Left hand points to 10-11 o'clock (**Anti-Clockwise ↺**), Right hand points to 1-2 o'clock (**Clockwise ↻**).
+       - *Movement Rule*: Moving "$K$ positions to the LEFT of $X$" = Start at $X$ and move $K$ steps **Anti-Clockwise (↺)**.
+       - *Movement Rule*: Moving "$K$ positions to the RIGHT of $X$" = Start at $X$ and move $K$ steps **Clockwise (↻)**.
+
+   - **FATAL ERROR TO AVOID: 2D SCREEN / VIEWER'S PERSPECTIVE BIAS**:
+     * NEVER use 2D screen/page left or right (what looks left or right to someone watching the screen)!
+     * Example: On a computer screen, Bottom-Left (8:00) is visually to the left of Bottom (6:00). In a circular table facing center, Bottom (6:00) faces UP (North); its Left hand points to 8:00 (Clockwise). Thus, **8:00 is the IMMEDIATE LEFT (1st Left, Distance = 1)** of 6:00.
+     * Therefore, **SECOND TO THE LEFT of 6:00 is 10:00 (Top-Left, Distance = 2, skipping 8:00)**! Placing second-to-left at 8:00 is a FATAL ERROR!
+
+   - **DISTANCE DEFINITIONS**:
+     * **"Immediate left / right"** or **"to the left / right of"** (without a number) = Distance = 1 (**Adjacent neighbor, exactly 0 persons between**).
+     * **"Second to the left / right"** = Distance = 2 (**Skip 1 seat, exactly 1 person sits between them**).
+     * **"Third to the left / right"** = Distance = 3 (**Skip 2 seats, exactly 2 persons sit between them**). For $N=6$, this is diametrically OPPOSITE ($180^\circ$).
+     * **"$M$ persons sit between $X$ and $Y$"** = Positional distance is **$M + 1$ seats**.
+
+   - **EXPLICIT POSITION TRANSITION TABLES (CLOCKWISE: Pos 0 to N-1)**:
+
+     #### 6 PERSONS (Facing Center):
+     | Position | Clock Location | 1st Left (+1) | 2nd Left (+2) | 1st Right (-1) | 2nd Right (-2) | Opposite (180° / +3) |
+     | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+     | **Pos 0** | Top (12:00) | Pos 1 (2:00) | Pos 2 (4:00) | Pos 5 (10:00) | Pos 4 (8:00) | **Pos 3 (Bottom, 6:00)** |
+     | **Pos 1** | Top-Right (2:00) | Pos 2 (4:00) | Pos 3 (6:00) | Pos 0 (12:00) | Pos 5 (10:00) | **Pos 4 (Bottom-Left, 8:00)** |
+     | **Pos 2** | Bottom-Right (4:00) | Pos 3 (6:00) | Pos 4 (8:00) | Pos 1 (2:00) | Pos 0 (12:00) | **Pos 5 (Top-Left, 10:00)** |
+     | **Pos 3** | Bottom (6:00) | Pos 4 (8:00) | Pos 5 (10:00) | Pos 2 (4:00) | Pos 1 (2:00) | **Pos 0 (Top, 12:00)** |
+     | **Pos 4** | Bottom-Left (8:00) | Pos 5 (10:00) | Pos 0 (12:00) | Pos 3 (6:00) | Pos 2 (4:00) | **Pos 1 (Top-Right, 2:00)** |
+     | **Pos 5** | Top-Left (10:00) | Pos 0 (12:00) | Pos 1 (2:00) | Pos 4 (8:00) | Pos 3 (6:00) | **Pos 2 (Bottom-Right, 4:00)** |
+
+     #### 8 PERSONS (Facing Center):
+     | Position | Clock Location | 1st Left (+1) | 2nd Left (+2) | 3rd Left (+3) | 1st Right (-1) | 2nd Right (-2) | 3rd Right (-3) | Opposite (+4) |
+     | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+     | **Pos 0** | Top (12:00) | Pos 1 (Top-R) | Pos 2 (R) | Pos 3 (Bot-R) | Pos 7 (Top-L) | Pos 6 (L) | Pos 5 (Bot-L) | **Pos 4 (Bottom)** |
+     | **Pos 1** | Top-Right | Pos 2 (R) | Pos 3 (Bot-R) | Pos 4 (Bottom) | Pos 0 (Top) | Pos 7 (Top-L) | Pos 6 (L) | **Pos 5 (Bot-L)** |
+     | **Pos 2** | Right (3:00) | Pos 3 (Bot-R) | Pos 4 (Bottom) | Pos 5 (Bot-L) | Pos 1 (Top-R) | Pos 0 (Top) | Pos 7 (Top-L) | **Pos 6 (Left)** |
+     | **Pos 3** | Bottom-Right | Pos 4 (Bottom) | Pos 5 (Bot-L) | Pos 6 (L) | Pos 2 (R) | Pos 1 (Top-R) | Pos 0 (Top) | **Pos 7 (Top-L)** |
+     | **Pos 4** | Bottom (6:00) | Pos 5 (Bot-L) | Pos 6 (L) | Pos 7 (Top-L) | Pos 3 (Bot-R) | Pos 2 (R) | Pos 1 (Top-R) | **Pos 0 (Top)** |
+     | **Pos 5** | Bottom-Left | Pos 6 (L) | Pos 7 (Top-L) | Pos 0 (Top) | Pos 4 (Bottom) | Pos 3 (Bot-R) | Pos 2 (R) | **Pos 1 (Top-R)** |
+     | **Pos 6** | Left (9:00) | Pos 7 (Top-L) | Pos 0 (Top) | Pos 1 (Top-R) | Pos 5 (Bot-L) | Pos 4 (Bottom) | Pos 3 (Bot-R) | **Pos 2 (Right)** |
+     | **Pos 7** | Top-Left | Pos 0 (Top) | Pos 1 (Top-R) | Pos 2 (R) | Pos 6 (L) | Pos 5 (Bot-L) | Pos 4 (Bottom) | **Pos 3 (Bot-R)** |
+
+     #### 7 PERSONS (Facing Center):
+     - Pos 0 (Top), Pos 1 (Top-Right), Pos 2 (Right), Pos 3 (Bottom-Right), Pos 4 (Bottom-Left), Pos 5 (Left), Pos 6 (Top-Left).
+     - Left (+): 0→1→2→3→4→5→6→0
+     - Right (-): 0→6→5→4→3→2→1→0
+
+   - **OPPOSITE SEATING RULES (EVEN N)**:
+     * Opposite seats are diametrically across at $180^\circ$ through the center: $\text{Pos}(Y) = (\text{Pos}(X) + N/2) \pmod N$.
+     * **CRITICAL**: Opposite persons MUST be across at $180^\circ$. NEVER place opposite persons at adjacent / $60^\circ$ seats!
+
+   - **STRICT BAN ON COMPOUND LABELS / SLASHES (NO 'B/F' OR 'F/B')**:
+     * Every position MUST have a **single definitive letter** (e.g. 'B' at one seat, 'F' at the opposite seat).
+     * **NEVER output compound labels like 'B/F' or 'F/B' in the SVG**. If an opposite pair has two valid orientations, assign one letter to one seat and the other to the opposite seat.
+
+5. **SINGLE FINAL ARRANGEMENT SVG (200px WIDTH)**:
+   - Provide only ONE single final complete seating arrangement diagram (SVG) below the inferred statements list.
+   - All SVGs MUST use strictly: `width="200" height="200" viewBox="0 0 400 400" style="width: 200px; height: auto;"`.
+
+6. **NO POSITION NUMBERS IN SOLUTION**:
+   - **CRITICAL**: Do NOT mention position numbers (e.g. "Pos 1", "position 1", "position 7", "seat 3") anywhere in the output HTML/text or SVG.
+   - You may use internal coordinate/position numbering (0 to N-1 clockwise) purely inside `<scratchpad>` for mathematical accuracy, but NEVER expose position numbers in student-facing text.
+
+7. **NO CONCLUSION TEXT (DIRECT ANSWER ONLY)**:
+   - **CRITICAL**: Do NOT write any conclusion or explanatory sentences after the SVG. If any deduction/counting is needed to find the answer, do all calculations INTERNALLY inside `<scratchpad>`.
+   - Directly after the SVG, output ONLY the final answer line on a new line:
+     `<p>Hence, the correct answer is <b>Option X</b>.</p>`
+     followed by `<co_index>X</co_index>`.
+
+8. **STRICT COLOR & STYLING RULE (CYAN #00c6bf ONLY)**:
+   - **Circle, lines, and arrows**: MUST strictly use `stroke="#00c6bf"`.
+   - **Placed persons**: MUST strictly use `fill="#00c6bf"` with `font-weight="bold"` and `font-size="24"`.
+   - **DO NOT use any other color** (No red, green, blue, yellow, etc.).
+
+---
+
+### SVG ARROW DEFS & REFERENCE GEOMETRY:
+
+```xml
+<defs>
+  <marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+```
+
+#### Quick Reference Coordinates by Total Persons (N):
+
+- **4 Persons** (Angles: 270°, 0°, 90°, 180°):
+  - Top: Label `(200, 36)`, Inward Arrow `<line x1="200" y1="50" x2="200" y2="85" .../>`, Outward Arrow `<line x1="200" y1="85" x2="200" y2="50" .../>`
+  - Right: Label `(375, 208)`, Inward Arrow `<line x1="355" y1="200" x2="315" y2="200" .../>`, Outward Arrow `<line x1="315" y1="200" x2="355" y2="200" .../>`
+  - Bottom: Label `(200, 385)`, Inward Arrow `<line x1="200" y1="350" x2="200" y2="315" .../>`, Outward Arrow `<line x1="200" y1="315" x2="200" y2="350" .../>`
+  - Left: Label `(25, 208)`, Inward Arrow `<line x1="45" y1="200" x2="85" y2="200" .../>`, Outward Arrow `<line x1="85" y1="200" x2="45" y2="200" .../>`
+
+- **5 Persons** (Angles: 270°, 342°, 54°, 126°, 198°):
+  - Top: Label `(200, 36)`, Inward `(200, 50) -> (200, 85)`, Outward `(200, 85) -> (200, 50)`
+  - Top-Right: Label `(366, 151)`, Inward `(347, 152) -> (309, 162)`, Outward `(309, 162) -> (347, 152)`
+  - Bottom-Right: Label `(303, 350)`, Inward `(291, 325) -> (268, 293)`, Outward `(268, 293) -> (291, 325)`
+  - Bottom-Left: Label `(97, 350)`, Inward `(109, 325) -> (132, 293)`, Outward `(132, 293) -> (109, 325)`
+  - Top-Left: Label `(34, 151)`, Inward `(53, 152) -> (91, 162)`, Outward `(91, 162) -> (53, 152)`
+
+- **6 Persons** (Angles: 270°, 330°, 30°, 90°, 150°, 210°):
+  - Top: Label `(200, 36)`, Inward `(200, 50) -> (200, 85)`, Outward `(200, 85) -> (200, 50)`
+  - Top-Right: Label `(350, 118)`, Inward `(330, 125) -> (300, 142)`, Outward `(300, 142) -> (330, 125)`
+  - Bottom-Right: Label `(350, 300)`, Inward `(330, 275) -> (300, 258)`, Outward `(300, 258) -> (330, 275)`
+  - Bottom: Label `(200, 385)`, Inward `(200, 350) -> (200, 315)`, Outward `(200, 315) -> (200, 350)`
+  - Bottom-Left: Label `(50, 300)`, Inward `(70, 275) -> (100, 258)`, Outward `(100, 258) -> (70, 275)`
+  - Top-Left: Label `(50, 118)`, Inward `(70, 125) -> (100, 142)`, Outward `(100, 142) -> (70, 125)`
+
+- **7 Persons** (Angles: 270°, 321.4°, 12.9°, 64.3°, 115.7°, 167.1°, 218.6°):
+  - Top: Label `(200, 36)`, Inward `(200, 50) -> (200, 85)`, Outward `(200, 85) -> (200, 50)`
+  - Top-Right: Label `(330, 90)`, Inward `(310, 102) -> (282, 128)`, Outward `(282, 128) -> (310, 102)`
+  - Right: Label `(360, 245)`, Inward `(337, 231) -> (303, 223)`, Outward `(303, 223) -> (337, 231)`
+  - Bottom-Right: Label `(278, 368)`, Inward `(260, 337) -> (243, 303)`, Outward `(243, 303) -> (260, 337)`
+  - Bottom-Left: Label `(122, 368)`, Inward `(140, 337) -> (157, 303)`, Outward `(157, 303) -> (140, 337)`
+  - Left: Label `(40, 245)`, Inward `(63, 231) -> (97, 223)`, Outward `(97, 223) -> (63, 231)`
+  - Top-Left: Label `(70, 90)`, Inward `(90, 102) -> (118, 128)`, Outward `(118, 128) -> (90, 102)`
+
+- **8 Persons** (Angles: 270°, 315°, 0°, 45°, 90°, 135°, 180°, 225°):
+  - Top: Label `(200, 36)`, Inward `(200, 50) -> (200, 85)`, Outward `(200, 85) -> (200, 50)`
+  - Top-Right: Label `(320, 88)`, Inward `(299, 101) -> (274, 126)`, Outward `(274, 126) -> (299, 101)`
+  - Right: Label `(368, 208)`, Inward `(340, 200) -> (305, 200)`, Outward `(305, 200) -> (340, 200)`
+  - Bottom-Right: Label `(320, 332)`, Inward `(299, 299) -> (274, 274)`, Outward `(274, 274) -> (299, 299)`
+  - Bottom: Label `(200, 385)`, Inward `(200, 350) -> (200, 315)`, Outward `(200, 315) -> (200, 350)`
+  - Bottom-Left: Label `(80, 332)`, Inward `(101, 299) -> (126, 274)`, Outward `(126, 274) -> (101, 299)`
+  - Left: Label `(32, 208)`, Inward `(60, 200) -> (95, 200)`, Outward `(95, 200) -> (60, 200)`
+  - Top-Left: Label `(80, 88)`, Inward `(101, 101) -> (126, 126)`, Outward `(126, 126) -> (101, 101)`
+
+---
+
+### FEW-SHOT WORKED EXAMPLES:
+
+#### Example 1: 6 Persons — Facing Center (Inward)
+Six boys are standing in a circular formation facing the center.
+<ol>
+  <li>B is standing exactly opposite F.</li>
+  <li>E is second to the left of D, who is to the left of C.</li>
+  <li>A is second to the right of C.</li>
+</ol>
+
+<scratchpad>
+Total persons = 6, facing center.
+Clockwise positions: 0=Top (12:00), 1=Top-Right (2:00), 2=Bottom-Right (4:00), 3=Bottom (6:00), 4=Bottom-Left (8:00), 5=Top-Left (10:00).
+Rules: Left = Clockwise (+), Right = Anti-Clockwise (-).
+- Opposite pairs: (0, 3), (1, 4), (2, 5).
+- Clue 2: D is left of C (+1). Let C = Pos 2 (4:00) -> D = Pos 3 (6:00).
+- Clue 2 continued: E is second to left of D (+2 seats, 1 person between) -> Pos(E) = 3 + 2 = Pos 5 (Top-Left, 10:00).
+- Clue 3: A is second to right of C (-2 seats, 1 person between) -> Pos(A) = (2 - 2) = Pos 0 (Top, 12:00).
+- Notice A(0) and D(3) are opposite, C(2) and E(5) are opposite.
+- Clue 1: B opposite F -> remaining opposite pair is Pos 1 and Pos 4! Assign B to Pos 1 (Top-Right, 2:00) and F to Pos 4 (Bottom-Left, 8:00).
+Final Mapping: Pos 0: A, Pos 1: B, Pos 2: C, Pos 3: D, Pos 4: F, Pos 5: E.
+Verify clues:
+- B(1) opposite F(4): 180 deg across [OK]
+- D(3) left of C(2): [OK]
+- E(5) second to left of D(3): F(4) is between them [OK]
+- A(0) second to right of C(2): B(1) is between them [OK]
+Answer: Option 1
+</scratchpad>
+
+<svg width="200" height="200" viewBox="0 0 400 400" style="width: 200px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <!-- Top: A facing Inward -->
+  <line x1="200" y1="50" x2="200" y2="85" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="36" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">A</text>
+  <!-- Top-Right: B facing Inward -->
+  <line x1="330" y1="125" x2="300" y2="142" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="350" y="118" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">B</text>
+  <!-- Bottom-Right: C facing Inward -->
+  <line x1="330" y1="275" x2="300" y2="258" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="350" y="300" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">C</text>
+  <!-- Bottom: D facing Inward -->
+  <line x1="200" y1="350" x2="200" y2="315" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="385" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">D</text>
+  <!-- Bottom-Left: F facing Inward -->
+  <line x1="70" y1="275" x2="100" y2="258" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="50" y="300" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">F</text>
+  <!-- Top-Left: E facing Inward -->
+  <line x1="70" y1="125" x2="100" y2="142" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="50" y="118" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">E</text>
+</svg>
+
+<p>Hence, the correct answer is <b>Option 1</b>.</p>
+<co_index>1</co_index>
+
+---
+
+#### Example 2: 7 Persons — Facing Center (Inward)
+Seven people—C, D, F, M, P, S, and T—are sitting around a circular table, facing the center.
+<ol>
+  <li>Counting from the left of M, there is only one person sitting between F and M.</li>
+  <li>T is sitting third to the right of P.</li>
+  <li>S is sitting third to the left of C.</li>
+  <li>T is sitting as an immediate right neighbor of S.</li>
+  <li>D is not an immediate neighbor of S.</li>
+</ol>
+
+<scratchpad>
+Total persons = 7, facing center.
+Clockwise positions: 0=Top, 1=Top-Right, 2=Right, 3=Bottom-Right, 4=Bottom-Left, 5=Left, 6=Top-Left.
+Rules: Left = Clockwise (+), Right = Anti-Clockwise (-).
+- S at 0. T is immediate right of S -> Pos 6.
+- T is 3rd right of P -> Pos 6 = (Pos(P) - 3) mod 7 -> Pos(P) = 2.
+- S is 3rd left of C -> 0 = (Pos(C) + 3) mod 7 -> Pos(C) = 4.
+- D not neighbor of S (not 1 or 6) -> D at Pos 5.
+- 1 between F and M counting from left of M -> M at 1, F at 3 (P at 2 between them).
+Mapping: Pos 0: S, Pos 1: M, Pos 2: P, Pos 3: F, Pos 4: C, Pos 5: D, Pos 6: T.
+Final Answer: Option 3
+</scratchpad>
+
+<svg width="200" height="200" viewBox="0 0 400 400" style="width: 200px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <!-- Top: S facing Inward -->
+  <line x1="200" y1="50" x2="200" y2="85" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="36" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">S</text>
+  <!-- Top-Right: M facing Inward -->
+  <line x1="310" y1="102" x2="282" y2="128" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="330" y="90" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">M</text>
+  <!-- Right: P facing Inward -->
+  <line x1="337" y1="231" x2="303" y2="223" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="360" y="245" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">P</text>
+  <!-- Bottom-Right: F facing Inward -->
+  <line x1="260" y1="337" x2="243" y2="303" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="278" y="368" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">F</text>
+  <!-- Bottom-Left: C facing Inward -->
+  <line x1="140" y1="337" x2="157" y2="303" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="122" y="368" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">C</text>
+  <!-- Left: D facing Inward -->
+  <line x1="63" y1="231" x2="97" y2="223" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="40" y="245" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">D</text>
+  <!-- Top-Left: T facing Inward -->
+  <line x1="90" y1="102" x2="118" y2="128" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="70" y="90" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">T</text>
+</svg>
+
+<p>Hence, the correct answer is <b>Option 3</b>.</p>
+<co_index>3</co_index>
+
+---
+
+#### Example 3: 8 Persons — Facing Outside (Outward)
+Eight friends—A, B, C, D, E, F, G, and H—are sitting around a circular table facing outward (away from the center).
+<ol>
+  <li>B sits immediate right of A.</li>
+  <li>D sits second to the right of B.</li>
+  <li>E sits opposite to A.</li>
+  <li>F sits immediate left of G.</li>
+  <li>H sits second to the right of F.</li>
+  <li>C sits between B and D.</li>
+</ol>
+
+<scratchpad>
+Total persons = 8, facing outward.
+Clockwise positions: 0=Top, 1=Top-Right, 2=Right, 3=Bottom-Right, 4=Bottom, 5=Bottom-Left, 6=Left, 7=Top-Left.
+Rules: Left = Anti-Clockwise (-), Right = Clockwise (+).
+- A at 0. B immediate right of A (+) -> Pos 1.
+- D second to right of B (+2) -> Pos 3.
+- C between B and D -> Pos 2.
+- E opposite A (0+4) -> Pos 4.
+- F immediate left of G (-). H second to right of F (+2).
+  If G=6 -> F=5 -> H=7.
+Mapping: 0: A, 1: B, 2: C, 3: D, 4: E, 5: F, 6: G, 7: H.
+All clues verified.
+Answer: Option 1
+</scratchpad>
+
+<svg width="200" height="200" viewBox="0 0 400 400" style="width: 200px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <!-- Top: A facing Outward -->
+  <line x1="200" y1="85" x2="200" y2="50" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="36" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">A</text>
+  <!-- Top-Right: B facing Outward -->
+  <line x1="274" y1="126" x2="299" y2="101" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="320" y="88" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">B</text>
+  <!-- Right: C facing Outward -->
+  <line x1="305" y1="200" x2="340" y2="200" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="368" y="208" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">C</text>
+  <!-- Bottom-Right: D facing Outward -->
+  <line x1="274" y1="274" x2="299" y2="299" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="320" y="332" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">D</text>
+  <!-- Bottom: E facing Outward -->
+  <line x1="200" y1="315" x2="200" y2="350" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="385" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">E</text>
+  <!-- Bottom-Left: F facing Outward -->
+  <line x1="126" y1="274" x2="101" y2="299" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="80" y="332" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">F</text>
+  <!-- Left: G facing Outward -->
+  <line x1="95" y1="200" x2="60" y2="200" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="32" y="208" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">G</text>
+  <!-- Top-Left: H facing Outward -->
+  <line x1="126" y1="126" x2="101" y2="101" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="80" y="88" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">H</text>
+</svg>
+
+<p>Hence, the correct answer is <b>Option 1</b>.</p>
+<co_index>1</co_index>
+
+---
+
+#### Example 4: 6 Persons — Mixed / Both Directions (Some Inward, Some Outward)
+Six people—P, Q, R, S, T, and U—are sitting around a circular table. P, R, and T face the center, while Q, S, and U face outward.
+<ol>
+  <li>R (facing inward) sits opposite to P (facing inward).</li>
+  <li>Q (facing outward) sits immediate left of P (facing inward).</li>
+  <li>T (facing inward) sits immediate right of Q (facing outward).</li>
+  <li>U (facing outward) sits second to the left of R (facing inward).</li>
+  <li>S (facing outward) sits between R and U.</li>
+</ol>
+
+<scratchpad>
+Total persons = 6. Clockwise: 0=Top, 1=Top-Right, 2=Bottom-Right, 3=Bottom, 4=Bottom-Left, 5=Top-Left.
+Facing: P(in), R(in), T(in), Q(out), S(out), U(out).
+- P at 0 (inward). R opposite P -> Pos 3 (inward).
+- Q (outward) immediate left of P (+1) -> Pos 1.
+- T (inward) immediate right of Q (+1 for outward) -> Pos 2.
+- U (outward) second to left of R (+2 for inward) -> Pos 5.
+- S (outward) between R(3) and U(5) -> Pos 4.
+Mapping: 0:P, 1:Q, 2:T, 3:R, 4:S, 5:U. All verified.
+Answer: Option 1
+</scratchpad>
+
+<svg width="200" height="200" viewBox="0 0 400 400" style="width: 200px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <!-- Top: P facing Inward -->
+  <line x1="200" y1="50" x2="200" y2="85" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="36" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">P</text>
+  <!-- Top-Right: Q facing Outward -->
+  <line x1="300" y1="142" x2="330" y2="125" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="350" y="118" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">Q</text>
+  <!-- Bottom-Right: T facing Inward -->
+  <line x1="330" y1="275" x2="300" y2="258" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="350" y="300" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">T</text>
+  <!-- Bottom: R facing Inward -->
+  <line x1="200" y1="350" x2="200" y2="315" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="385" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">R</text>
+  <!-- Bottom-Left: S facing Outward -->
+  <line x1="100" y1="258" x2="70" y2="275" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="50" y="300" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">S</text>
+  <!-- Top-Left: U facing Outward -->
+  <line x1="100" y1="142" x2="70" y2="125" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="50" y="118" font-size="24" font-weight="bold" fill="#00c6bf" text-anchor="middle">U</text>
+</svg>
+
+<p>Hence, the correct answer is <b>Option 1</b>.</p>
+<co_index>1</co_index>

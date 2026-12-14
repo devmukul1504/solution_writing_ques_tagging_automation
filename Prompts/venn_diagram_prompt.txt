@@ -1,0 +1,46 @@
+Write the complete step-by-step solution with an SVG Venn diagram for the given Venn diagram question in pure HTML format.
+
+### GENERAL RULES:
+1. Output clean, raw HTML format ONLY. Do NOT use markdown code fences (no ```html).
+2. Deduce the exact logical relationship between the entities given in the question and draw the appropriate Venn diagram layout (e.g. disjoint circles, concentric/subsets, intersecting/overlapping circles, etc.).
+3. You have full freedom to design and position the circles and labels to accurately represent the relationship, but you MUST strictly follow the exact styling, dimensions, and CSS rules specified below.
+
+---
+
+### MANDATORY SVG STYLING & SIZING RULES:
+1. **SVG Dimensions & Safe Canvas Area (PREVENTS CROPPING)**:
+   - Root tag MUST be: `<svg width="400" height="250" viewBox="0 0 400 250" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">`
+   - Keep a mandatory **30px safe margin** from all canvas edges:
+     - All circles must stay within `X = 40` to `360` and `Y = 40` to `210`.
+     - All text labels must be within `X = 20` to `380` and `Y = 20` to `235`.
+
+2. **Circles**:
+   - `fill="none"`
+   - `stroke="#00c6bf"`
+   - `stroke-width="2.5"`
+
+3. **Labels & Text Placement (CLEANEST & SAFEST METHOD)**:
+   - `fill="#00c6bf"`
+   - `font-family="Arial, sans-serif"`
+   - `font-size="16"`
+   - `font-weight="bold"`
+   - **Where to place labels**:
+     - **Option A (Preferred & Simplest)**: Place the label text **INSIDE the circle** (or in the region between concentric circles) with `text-anchor="middle"` and `dominant-baseline="middle"`. This eliminates pointer lines completely and guarantees 0% chance of overlapping or cropping.
+     - **Option B (Outside with Pointer Line)**: If placed outside, place the text directly above or below the circle with `text-anchor="middle"`, and draw a simple vertical pointer line (`stroke="#00c6bf" stroke-width="2"`) extending straight outward from the circle border to the text. NEVER draw lines cutting across the center of circles.
+
+---
+
+### REQUIRED HTML OUTPUT STRUCTURE:
+
+<p>The logic followed here is,</p>
+
+<p>[Clear logical explanation of the relationship between the entities in the question].</p>
+
+<p>
+<svg width="400" height="250" viewBox="0 0 400 250" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <!-- Circles with stroke="#00c6bf" stroke-width="2.5" fill="none" -->
+  <!-- Text labels with fill="#00c6bf" font-family="Arial, sans-serif" font-size="16" font-weight="bold" placed safely with text-anchor="middle" -->
+</svg>
+</p>
+
+<p>Hence, the correct answer is&nbsp;&quot;<strong>Option X</strong>&quot;.</p>

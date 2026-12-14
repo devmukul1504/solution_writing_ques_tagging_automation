@@ -1,0 +1,32 @@
+# Environment & Secrets (NEVER commit these to GitHub)
+.env
+.env.*
+!.env.example
+oauth_client.json
+credentials.json
+token.json
+lms_auth.json
+*_token.json
+*_secret*.json
+
+# Logs & Runtime Artifacts
+logs/
+enhanced_images/
+*.log
+*.jsonl
+reasoning_reviewer/scratch/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

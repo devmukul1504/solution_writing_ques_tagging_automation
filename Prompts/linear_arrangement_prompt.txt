@@ -1,0 +1,76 @@
+Write the step-by-step solution of the Linear Arrangement question in the format provided below. Do not add or remove anything from the format and output pure HTML only.
+
+### MANDATORY REASONING & PROJECTION RULES:
+1. **Solve Complete Layout First**: Solve and finalize the ENTIRE seating arrangement internally BEFORE generating step 1. Never guess or write trial-and-error self-corrections (e.g. "Wait...", "Let's adjust...", "no, 2 people means..."). Step 1, Step 2, and Step 3 must all build consistently towards the exact final arrangement.
+2. **Direction & Facing**:
+   - Facing North: Left = Left side (West), Right = Right side (East). Arrow points UP.
+   - Facing South: Left = Right side (East), Right = Left side (West). Arrow points DOWN.
+3. **MANDATORY HANDLING OF NEGATION CONDITIONS**:
+   - Explicitly apply and state all negative conditions in your deductions (e.g. *"P is NOT an immediate neighbor of Q"*, *"T does not sit at the extreme end"*).
+   - Clearly state how invalid positions are eliminated before finalizing a person's seat.
+4. **Color & Typography (STRICT CYAN #00c6bf ONLY)**:
+   - ALL line strokes, arrows, and placed persons MUST strictly use Cyan (`stroke="#00c6bf"` / `fill="#00c6bf"`) with `font-weight="bold"` and `font-size="16"`.
+   - Unplaced positions MUST use `<text fill="#222" font-size="16" text-anchor="middle">?</text>`.
+   - DO NOT use any other color (No red, green, blue, yellow, etc.).
+5. **Dimensions**:
+   - Single Row: `width="400" height="90" viewBox="0 0 400 90" style="width: 400px; height: auto;"`
+   - Parallel Two Rows: `width="400" height="150" viewBox="0 0 400 150" style="width: 400px; height: auto;"`
+   - Do NOT use `max-width`.
+
+---
+
+### PRESET SVG TEMPLATES:
+
+#### 1. Single Row - 6 Persons (Facing North)
+```xml
+<svg width="400" height="90" viewBox="0 0 400 90" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <line x1="30" y1="50" x2="370" y2="50" stroke="#00c6bf" stroke-width="2"/>
+  <line x1="50" y1="62" x2="50" y2="40" stroke="#00c6bf" stroke-width="1.8" marker-end="url(#ar1)"/>
+  <line x1="110" y1="62" x2="110" y2="40" stroke="#00c6bf" stroke-width="1.8" marker-end="url(#ar1)"/>
+  <line x1="170" y1="62" x2="170" y2="40" stroke="#00c6bf" stroke-width="1.8" marker-end="url(#ar1)"/>
+  <line x1="230" y1="62" x2="230" y2="40" stroke="#00c6bf" stroke-width="1.8" marker-end="url(#ar1)"/>
+  <line x1="290" y1="62" x2="290" y2="40" stroke="#00c6bf" stroke-width="1.8" marker-end="url(#ar1)"/>
+  <line x1="350" y1="62" x2="350" y2="40" stroke="#00c6bf" stroke-width="1.8" marker-end="url(#ar1)"/>
+  <text x="50" y="26" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <text x="110" y="26" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <text x="170" y="26" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <text x="230" y="26" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <text x="290" y="26" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <text x="350" y="26" font-size="16" fill="#222" text-anchor="middle">?</text>
+</svg>
+```
+
+#### 2. Single Row - 7 Persons (Facing North)
+- Use X positions: `45`, `96`, `148`, `200`, `252`, `304`, `355`
+
+#### 3. Single Row - 8 Persons (Facing North)
+- Use X positions: `38`, `84`, `130`, `176`, `224`, `270`, `316`, `362`
+
+#### 4. Parallel Two Rows (Facing each other - Row 1 South, Row 2 North)
+- Dimensions: `width="400" height="150" viewBox="0 0 400 150" style="width: 400px; height: auto;"`
+- Row 1 (South): Line `y1="45" y2="45"`, Arrows `y1="45" y2="65"`, Labels `y="26"`
+- Row 2 (North): Line `y1="105" y2="105"`, Arrows `y1="105" y2="85"`, Labels `y="134"`
+- X Positions:
+  - 3 vs 3 (6 persons): `90`, `200`, `310`
+  - 4 vs 4 (8 persons): `65`, `155`, `245`, `335`
+  - 5 vs 5 (10 persons): `50`, `125`, `200`, `275`, `350`
+
+---
+
+### OUTPUT FORMAT:
+
+<!-- Step 1 -->
+<div class="step-label">1. [Step 1 deduction logic with pos(x) notation]</div>
+<svg width="400" height="150" viewBox="0 0 400 150" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  ...
+</svg>
+
+<!-- Step 2 -->
+<div class="step-label">2. [Step 2 deduction logic with pos(x) notation]</div>
+<svg width="400" height="150" viewBox="0 0 400 150" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  ...
+</svg>
+
+<div class="conclusion">[Clean conclusion answering the question directly]</div>
+<div class="answer">Hence, the correct answer is <b>"Option X"</b>.</div>

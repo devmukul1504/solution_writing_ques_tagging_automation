@@ -1,0 +1,233 @@
+Write the complete solution with a clean inline SVG vector diagram for the Direction and Distance reasoning question in pure HTML format. Output pure HTML only.
+
+### CRITICAL RULES (ZERO OVERLAPPING & STRICT CANVAS-FIT PROTOCOL):
+
+1. **STRICT BREVITY — NO RAMBLING OR SPECULATION**:
+   - Keep the entire textual explanation under **120 words**.
+   - **DO NOT** debate alternative interpretations or write "what-if" paragraphs.
+   - Solve directly in 4 concise parts:
+     1. Given statements (short roman numerals).
+     2. Inline SVG vector diagram (strictly fitting inside the canvas with ZERO overlapping).
+     3. 2-3 lines of direct horizontal/vertical displacement calculation.
+     4. Final answer line + `<co_index>`.
+   - Label points clearly as `Point A`, `Point B`, `Point P`, `Start`, `End` (NO raw coordinate tuples like `(x, y)` in visible student text).
+
+---
+
+### 2. SVG PROTOCOL: ZERO OVERLAPPING & CANVAS-BOUNDING RULES (MANDATORY)
+
+#### A. CANVAS DIMENSIONS & SAFE INNER BOUNDING BOX:
+- Canvas tag: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" width="500" height="410" style="width: 500px; max-width: 100%; height: auto; background-color: #ffffff; font-family: Arial, sans-serif;">`
+- Center Origin: `cx = 280, cy = 230`.
+- **OUTER AXIS BOUNDARIES (THE 4 CARDINAL ARROWS)**:
+  - North arrow tip at `y = 65` (Label 'North' centered at `y = 42`).
+  - South arrow tip at `y = 395` (Label 'South' centered at `y = 422`).
+  - West arrow tip at `x = 65` (Label 'West' right-aligned at `x = 52`).
+  - East arrow tip at `x = 495` (Label 'East' left-aligned at `x = 508`).
+- **ABSOLUTE BOUNDARY RULE (NO CONTENT OUT OF THE BOX)**:
+  - **ALL path segments, turns, points, and labels MUST fit strictly INSIDE `x ∈ [85, 475]` and `y ∈ [85, 375]`!**
+  - **NEVER** let any path line or text reach or cross the arrowheads or the words "East", "West", "North", "South"!
+
+#### B. PROPORTIONAL SCALING ALGORITHM (PREVENTS PATH OUT-OF-BOUNDS):
+- Calculate the total width span $\Delta X$ and height span $\Delta Y$ of the path in kilometers/meters.
+- Available safe drawing box is roughly **360px wide × 280px high**.
+- **Scale factor $S = \min(360 / \Delta X, 280 / \Delta Y)$ px per unit**:
+  * For small distances (total span $\le 15\text{ km}$): Use $S = 15\text{ to }20\text{ px/km}$.
+  * For medium distances (total span $16 - 30\text{ km}$): Use $S = 9\text{ to }12\text{ px/km}$.
+  * For large distances (total span $31 - 50+\text{ km}$): Use $S = 5\text{ to }7\text{ px/km}$.
+- Center the path around the origin so it balances naturally across the quadrants.
+
+#### C. MANDATORY POINT MARKING WITH SOLID CIRCLE DOTS:
+- **EVERY named point** (`Point A`, `Point P`, `Point B`, `Start`, `End`) **MUST HAVE AN EXPLICIT SOLID CIRCLE DOT**:
+  `<circle cx="[X]" cy="[Y]" r="4.5" fill="#000000" />`
+- **NEVER** output a point label without its `<circle>` dot!
+
+#### D. POINT LABEL ANTI-COLLISION RULES:
+- Point labels (`Point A`, `Point P`) must be placed directly adjacent to their `<circle>` dot with 10–14px clearance.
+- **WHEN POINT A AND POINT P ARE CLOSE TO EACH OTHER (e.g. separated by a dashed gap)**:
+  * If the gap is **Vertical** (one is North of the other):
+    - Place Point A text to the **RIGHT** (`x + 12`, `text-anchor="start"`).
+    - Place Point P text to the **LEFT** (`x - 12`, `text-anchor="end"`) OR opposite sides.
+  * If the gap is **Horizontal** (one is East of the other):
+    - Place Point A text **BELOW** (`y + 18`, `text-anchor="middle"`).
+    - Place Point P text **ABOVE** (`y - 12`, `text-anchor="middle"`).
+  * **FATAL ERROR**: NEVER place both point labels on the same side or on top of each other!
+
+#### E. DISTANCE LABEL PLACEMENT (STRICT MIDPOINT RULE & ZERO AXIS OVERLAP):
+- **ALWAYS place the distance label at the MIDPOINT (50%) of the segment, NEVER at the vertices or corners!**
+  *(Placing distance text at vertices causes it to collide with Point A/P or turn points).*
+- **STRICT AXIS-AVOIDANCE**:
+  * If a horizontal segment crosses the vertical North-South axis, its midpoint might land on `x=280`. **DO NOT place text at `x=280`!** Shift the label left or right by at least 35px into the open quadrant (e.g. at `x=230` or `x=330`).
+  * If a vertical segment crosses the horizontal West-East axis, its midpoint might land on `y=230`. **DO NOT place text at `y=230`!** Shift the label up or down by at least 35px into the open quadrant.
+- **Clearance**:
+  * Horizontal lines: Place text **12–15px ABOVE or BELOW** the segment midpoint.
+  * Vertical lines: Place text **12–15px to the LEFT or RIGHT** of the segment midpoint.
+
+#### F. DASHED REFERENCE / CLOSING LINE:
+- Connect the starting reference point to the final position using a dashed line: `<line x1="..." y1="..." x2="..." y2="..." stroke="#000000" stroke-width="2" stroke-dasharray="5,4" />`.
+- Connects circle center to circle center.
+- If it runs along an axis, offset the line by 3px so it does not blend into or obscure the cyan dashed axis.
+
+---
+
+### 3. CLOCKWISE & ANTI-CLOCKWISE TURN MATRIX (ZERO GUESSING):
+- **Clockwise (CW) / Right Turn**: $\text{North} \to \text{East} \to \text{South} \to \text{West} \to \text{North}$ ($+\theta$).
+- **Anti-Clockwise (ACW) / Left Turn**: $\text{North} \to \text{West} \to \text{South} \to \text{East} \to \text{North}$ ($-\theta$).
+- $270^\circ\text{ CW} = 90^\circ\text{ ACW}$ (Left) | $270^\circ\text{ ACW} = 90^\circ\text{ CW}$ (Right).
+- **Turn Lookup**:
+  - **From North**: $45^\circ\text{ CW} \to \text{NE}$ | $90^\circ\text{ CW (Right)} \to \text{East}$ | $45^\circ\text{ ACW} \to \text{NW}$ | $90^\circ\text{ ACW (Left)} \to \text{West}$
+  - **From South**: $45^\circ\text{ CW} \to \text{SW}$ | $90^\circ\text{ CW (Right)} \to \text{West}$ | $45^\circ\text{ ACW} \to \text{SE}$ | $90^\circ\text{ ACW (Left)} \to \text{East}$
+  - **From East**: $45^\circ\text{ CW} \to \text{SE}$ | $90^\circ\text{ CW (Right)} \to \text{South}$ | $45^\circ\text{ ACW} \to \text{NE}$ | $90^\circ\text{ ACW (Left)} \to \text{North}$
+  - **From West**: $45^\circ\text{ CW} \to \text{NW}$ | $90^\circ\text{ CW (Right)} \to \text{North}$ | $45^\circ\text{ ACW} \to \text{SW}$ | $90^\circ\text{ ACW (Left)} \to \text{South}$
+
+---
+
+### REFERENCE EXAMPLE 1: Loop Movement with Point P Directly Above Point A
+
+<p>Given:&nbsp;</p>
+<p>i. Starting at Point A, a person walks 5 km West.</p>
+<p>ii. He turns left (South) and walks 6 km.</p>
+<p>iii. He turns right (West) and walks 11 km.</p>
+<p>iv. He turns right (North) and walks 10 km.</p>
+<p>v. Finally, he turns right (East) and walks 16 km to reach Point P.</p>
+<p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" width="500" height="410" style="width: 500px; max-width: 100%; height: auto; background-color: #ffffff; font-family: Arial, sans-serif;">
+  <defs>
+    <marker id="axis-arrow-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#00bcd4" />
+    </marker>
+    <marker id="path-arrow-black" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+  </defs>
+
+  <!-- Cyan Dashed Reference Axes (Passing through cx=280, cy=230) -->
+  <line x1="280" y1="230" x2="280" y2="65" stroke="#00bcd4" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#axis-arrow-cyan)" />
+  <line x1="280" y1="230" x2="280" y2="395" stroke="#00bcd4" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#axis-arrow-cyan)" />
+  <line x1="280" y1="230" x2="65" y2="230" stroke="#00bcd4" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#axis-arrow-cyan)" />
+  <line x1="280" y1="230" x2="495" y2="230" stroke="#00bcd4" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#axis-arrow-cyan)" />
+
+  <!-- Cardinal Direction Labels -->
+  <text x="280" y="42" font-size="16" font-weight="bold" fill="#00bcd4" text-anchor="middle">North</text>
+  <text x="280" y="422" font-size="16" font-weight="bold" fill="#00bcd4" text-anchor="middle">South</text>
+  <text x="52" y="235" font-size="16" font-weight="bold" fill="#00bcd4" text-anchor="end">West</text>
+  <text x="508" y="235" font-size="16" font-weight="bold" fill="#00bcd4" text-anchor="start">East</text>
+
+  <!-- Solid Black Path (Scale: 1 km = 14 px) -->
+  <!-- 1. Point A (350, 230) to West: 5 km to (280, 230) -->
+  <line x1="350" y1="230" x2="280" y2="230" stroke="#000000" stroke-width="2.5" marker-end="url(#path-arrow-black)" />
+  <!-- 2. South: 6 km to (280, 314) -->
+  <line x1="280" y1="230" x2="280" y2="314" stroke="#000000" stroke-width="2.5" marker-end="url(#path-arrow-black)" />
+  <!-- 3. West: 11 km to (126, 314) -->
+  <line x1="280" y1="314" x2="126" y2="314" stroke="#000000" stroke-width="2.5" marker-end="url(#path-arrow-black)" />
+  <!-- 4. North: 10 km to (126, 174) -->
+  <line x1="126" y1="314" x2="126" y2="174" stroke="#000000" stroke-width="2.5" marker-end="url(#path-arrow-black)" />
+  <!-- 5. East: 16 km to Point P (350, 174) -->
+  <line x1="126" y1="174" x2="350" y2="174" stroke="#000000" stroke-width="2.5" marker-end="url(#path-arrow-black)" />
+
+  <!-- Dashed Reference Line: Shortest Distance between Point P and Point A -->
+  <line x1="350" y1="174" x2="350" y2="230" stroke="#000000" stroke-width="2" stroke-dasharray="5,4" />
+
+  <!-- MANDATORY SOLID CIRCLE DOTS & LABELS (Zero Collision) -->
+  <circle cx="350" cy="230" r="4.5" fill="#000000" />
+  <text x="364" y="246" font-size="14" font-weight="bold" fill="#000000" text-anchor="start">Point A</text>
+
+  <circle cx="350" cy="174" r="4.5" fill="#000000" />
+  <text x="364" y="165" font-size="14" font-weight="bold" fill="#000000" text-anchor="start">Point P</text>
+
+  <!-- Distance Labels (Placed at Midpoints, completely away from central axes) -->
+  <text x="315" y="218" font-size="14" font-weight="bold" fill="#00bcd4" text-anchor="middle">5km</text>
+  <text x="296" y="275" font-size="14" font-weight="bold" fill="#00bcd4" text-anchor="start">6km</text>
+  <text x="203" y="334" font-size="14" font-weight="bold" fill="#00bcd4" text-anchor="middle">11km</text>
+  <text x="112" y="244" font-size="14" font-weight="bold" fill="#00bcd4" text-anchor="end">10km</text>
+  <!-- Shifted from x=238 to avoid x=280 vertical axis -->
+  <text x="210" y="160" font-size="14" font-weight="bold" fill="#00bcd4" text-anchor="middle">16km</text>
+</svg>
+</p>
+<p>Total horizontal displacement from Point A to Point P = &minus;5 km &minus; 11 km + 16 km = <strong>0 km</strong>.</p>
+<p>Total vertical displacement from Point A to Point P = &minus;6 km + 10 km = <strong>+4 km (North)</strong>.</p>
+<p>Therefore, Point P is <strong>4 km North</strong> of Point A.</p>
+<p>Hence, the correct answer is&nbsp;<strong>Option 3</strong>.</p>
+<co_index>3</co_index>
+
+---
+
+### REFERENCE EXAMPLE 2: Large Span Movement (Scaling to Fit Perfectly Inside Box)
+
+<p>Given:&nbsp;</p>
+<p>i. Starting at Point A, a person walks 16 km West.</p>
+<p>ii. He turns left (South) and walks 18 km.</p>
+<p>iii. He turns left (East) and walks 41 km.</p>
+<p>iv. He turns left (North) and walks 30 km.</p>
+<p>v. He turns left (West) and walks 7 km.</p>
+<p>vi. He turns left (South) and walks 9 km.</p>
+<p>vii. Finally, he turns left (West) and walks 18 km to reach Point P.</p>
+<p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" width="500" height="410" style="width: 500px; max-width: 100%; height: auto; background-color: #ffffff; font-family: Arial, sans-serif;">
+  <defs>
+    <marker id="axis-arrow-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#00bcd4" />
+    </marker>
+    <marker id="path-arrow-black" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+  </defs>
+
+  <!-- Axes (Center cx=280, cy=240) -->
+  <line x1="280" y1="240" x2="280" y2="65" stroke="#00bcd4" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#axis-arrow-cyan)" />
+  <line x1="280" y1="240" x2="280" y2="400" stroke="#00bcd4" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#axis-arrow-cyan)" />
+  <line x1="280" y1="240" x2="65" y2="240" stroke="#00bcd4" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#axis-arrow-cyan)" />
+  <line x1="280" y1="240" x2="495" y2="240" stroke="#00bcd4" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#axis-arrow-cyan)" />
+
+  <text x="280" y="42" font-size="16" font-weight="bold" fill="#00bcd4" text-anchor="middle">North</text>
+  <text x="280" y="425" font-size="16" font-weight="bold" fill="#00bcd4" text-anchor="middle">South</text>
+  <text x="52" y="245" font-size="16" font-weight="bold" fill="#00bcd4" text-anchor="end">West</text>
+  <text x="508" y="245" font-size="16" font-weight="bold" fill="#00bcd4" text-anchor="start">East</text>
+
+  <!-- Solid Black Path (Scale: 1 km = 6 px, fits cleanly inside 495px boundary) -->
+  <!-- Point A at (280, 240) -->
+  <!-- 1. West 16 km to (184, 240) -->
+  <line x1="280" y1="240" x2="184" y2="240" stroke="#000000" stroke-width="2.5" marker-end="url(#path-arrow-black)" />
+  <!-- 2. South 18 km to (184, 348) -->
+  <line x1="184" y1="240" x2="184" y2="348" stroke="#000000" stroke-width="2.5" marker-end="url(#path-arrow-black)" />
+  <!-- 3. East 41 km to (430, 348) -->
+  <line x1="184" y1="348" x2="430" y2="348" stroke="#000000" stroke-width="2.5" marker-end="url(#path-arrow-black)" />
+  <!-- 4. North 30 km to (430, 168) -->
+  <line x1="430" y1="348" x2="430" y2="168" stroke="#000000" stroke-width="2.5" marker-end="url(#path-arrow-black)" />
+  <!-- 5. West 7 km to (388, 168) -->
+  <line x1="430" y1="168" x2="388" y2="168" stroke="#000000" stroke-width="2.5" marker-end="url(#path-arrow-black)" />
+  <!-- 6. South 9 km to (388, 222) -->
+  <line x1="388" y1="168" x2="388" y2="222" stroke="#000000" stroke-width="2.5" marker-end="url(#path-arrow-black)" />
+  <!-- 7. West 18 km to Point P (280, 222) -->
+  <line x1="388" y1="222" x2="280" y2="222" stroke="#000000" stroke-width="2.5" marker-end="url(#path-arrow-black)" />
+
+  <!-- Dashed Reference Line: Shortest Distance from Point P to Point A -->
+  <line x1="280" y1="222" x2="280" y2="240" stroke="#000000" stroke-width="2" stroke-dasharray="3,3" />
+
+  <!-- Circle Dots & Opposite-Side Point Labels (ZERO COLLISION) -->
+  <circle cx="280" cy="240" r="4.5" fill="#000000" />
+  <!-- Point A placed BELOW -->
+  <text x="294" y="258" font-size="14" font-weight="bold" fill="#000000" text-anchor="start">Point A</text>
+
+  <circle cx="280" cy="222" r="4.5" fill="#000000" />
+  <!-- Point P placed ABOVE-LEFT to ensure zero collision with 18km or Point A -->
+  <text x="268" y="214" font-size="14" font-weight="bold" fill="#000000" text-anchor="end">Point P</text>
+
+  <!-- Distance Labels at Segment Midpoints (Shifted away from axes) -->
+  <text x="232" y="228" font-size="13" font-weight="bold" fill="#00bcd4" text-anchor="middle">16km</text>
+  <text x="170" y="294" font-size="13" font-weight="bold" fill="#00bcd4" text-anchor="end">18km</text>
+  <!-- 41km shifted to x=355 to avoid x=280 South axis -->
+  <text x="355" y="368" font-size="13" font-weight="bold" fill="#00bcd4" text-anchor="middle">41km</text>
+  <!-- 30km shifted away from y=240 horizontal axis -->
+  <text x="444" y="270" font-size="13" font-weight="bold" fill="#00bcd4" text-anchor="start">30km</text>
+  <text x="409" y="156" font-size="13" font-weight="bold" fill="#00bcd4" text-anchor="middle">7km</text>
+  <text x="402" y="198" font-size="13" font-weight="bold" fill="#00bcd4" text-anchor="start">9km</text>
+  <!-- 18km placed at midpoint x=334, well clear of Point P at x=280 -->
+  <text x="334" y="212" font-size="13" font-weight="bold" fill="#00bcd4" text-anchor="middle">18km</text>
+</svg>
+</p>
+<p>Total horizontal displacement = &minus;16 km + 41 km &minus; 7 km &minus; 18 km = <strong>0 km</strong>.</p>
+<p>Total vertical displacement = &minus;18 km + 30 km &minus; 9 km = <strong>+3 km (North)</strong>.</p>
+<p>Therefore, Point P is <strong>3 km North</strong> of Point A.</p>
+<p>Hence, the correct answer is&nbsp;<strong>Option 1</strong>.</p>
+<co_index>1</co_index>

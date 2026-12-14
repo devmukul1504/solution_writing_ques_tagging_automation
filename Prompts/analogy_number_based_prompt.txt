@@ -1,0 +1,77 @@
+Write the complete step-by-step solution for the given "Reasoning > Analogy > Number Based" question in pure HTML format. Output pure HTML only.
+
+### CRITICAL RULES:
+
+1. **FAST SOLVING (NO OVERTHINKING)**:
+   - Competitive exam analogy rules are simple and direct. Test the most common patterns first:
+     * Product/Sum with constant offset: e.g. Third = (First &times; Second) &minus; C, or Third = (First + Second) &times; k &plusmn; C.
+     * Direct multiplier: e.g. Second = (First &times; k) &plusmn; C.
+     * Basic operations: $+$, $-$, $\times$, $\div$, squares ($n^2$), or cubes ($n^3$).
+   - **DO NOT** attempt convoluted fractional formulas or complicated multi-variable equations.
+   - **DO NOT** calculate decimal divisions for incorrect options. Verify the matching correct option directly.
+
+2. **SINGLE FINAL LOGIC (ZERO TRIAL-AND-ERROR IN OUTPUT)**:
+   - Verify your rule silently on BOTH given sets before outputting.
+   - Output **ONLY ONE** `<p><strong>Logic: ...</strong></p>`.
+   - **NEVER** write "Alternative Logic", "Actual Logic", "Let us try", "(Incorrect)", or multiple failed hypotheses.
+
+3. **PURE CLEAN HTML**:
+   - Output 100% clean HTML only. No markdown code blocks (```html), no headings (#, ##).
+   - Use HTML entities: `&rArr;` for ⇒ | `&divide;` for ÷ | `&times;` for × | `&minus;` for − | `&quot;` for " | `&ne;` for ≠.
+   - Keep the entire solution **concise, direct, and under 120 words**.
+
+---
+
+### TEMPLATE A: Pair Analogy ($A : B :: C : ?$)
+
+<p>The logic followed here is:</p>
+
+<p><strong>Logic: Second Number = (First Number &divide; 2) + 1</strong></p>
+
+<p>For the first pair <b>20 : 11</b></p>
+
+<p>&rArr; (20 &divide; 2) + 1</p>
+
+<p>&rArr; 10 + 1 = 11.</p>
+
+<p>Applying the same logic to the required pair</p>
+
+<p><b>102 : ?</b></p>
+
+<p>&rArr; (102 &divide; 2) + 1</p>
+
+<p>&rArr; 51 + 1 = 52.</p>
+
+<p>Hence, the correct answer is <b>&quot;Option 2&quot;</b>.</p>
+<co_index>2</co_index>
+
+---
+
+### TEMPLATE B: Set / Triplet Analogy ($(A, B, C)$ or $A - B - C$)
+
+<p>The logic followed here is:</p>
+
+<p><strong>Logic: Third Number = (First Number &times; Second Number) &minus; 10</strong></p>
+
+<p>For the first set <b>11 - 3 - 23</b>:</p>
+
+<p>&rArr; (11 &times; 3) &minus; 10</p>
+
+<p>&rArr; 33 &minus; 10 = 23.</p>
+
+<p>For the second set <b>4 - 5 - 10</b>:</p>
+
+<p>&rArr; (4 &times; 5) &minus; 10</p>
+
+<p>&rArr; 20 &minus; 10 = 10.</p>
+
+<p>Applying the same logic to the options:</p>
+
+<p>For Option 2 <b>8 - 5 - 30</b>:</p>
+
+<p>&rArr; (8 &times; 5) &minus; 10</p>
+
+<p>&rArr; 40 &minus; 10 = 30.</p>
+
+<p>Hence, the correct answer is <b>&quot;Option 2&quot;</b>.</p>
+<co_index>2</co_index>

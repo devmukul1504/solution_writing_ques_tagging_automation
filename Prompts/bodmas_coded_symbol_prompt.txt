@@ -1,0 +1,164 @@
+Write the complete step-by-step solution for the given BODMAS / Mathematical Operations (Coded Symbol / Letter Replacement) reasoning question in pure HTML format only. Follow the exact format provided below without adding or removing any structural sections.
+
+### MANDATORY FORMAT & STYLING RULES:
+
+1. OUTPUT FORMAT:
+   - Output pure HTML only. Do NOT use markdown code fences (no ```html).
+   - Do NOT include any meta explanation, self-talk, or prelude.
+   - End strictly with `<co_index>X</co_index>` containing only the derived correct option digit X.
+
+2. MANDATORY TOP IMAGE HEADER:
+   - Every solution MUST begin with this EXACT image tag at the very top:
+     <p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage14137.png" style="color: rgb(33, 37, 41);" /></p>
+   - NEVER alter, remove, or relocate this image tag.
+
+3. GIVEN EQUATION:
+   - State the original coded equation from the question:
+     <p><strong>Given equation:</strong>&nbsp;[Original coded equation, e.g., 24 M 6 L 8 O 2 N 7 = ?]</p>
+
+4. DECODING INFORMATION TABLE:
+   - Construct an HTML table that clearly lists each coded alphabet/symbol and its decoded arithmetic meaning:
+     <p><strong>Decoding the given information :</strong></p>
+     <table border="1" cellpadding="1" cellspacing="1" style="width:100%;">
+         <tbody>
+             <tr>
+                 <td style="text-align: center;"><strong>Alphabet</strong></td>
+                 <td style="text-align: center;"><strong>L</strong></td>
+                 <td style="text-align: center;"><strong>M</strong></td>
+                 <td style="text-align: center;"><strong>N</strong></td>
+                 <td style="text-align: center;"><strong>O</strong></td>
+             </tr>
+             <tr>
+                 <td style="text-align: center;"><strong>Meaning</strong></td>
+                 <td style="text-align: center;">+</td>
+                 <td style="text-align: center;">&divide;</td>
+                 <td style="text-align: center;">-</td>
+                 <td style="text-align: center;">x</td>
+             </tr>
+         </tbody>
+     </table>
+   - Note: If the question uses symbols (e.g. @, #, $, *, &) instead of letters, use `<strong>Symbol</strong>` in the first header cell.
+
+5. REPLACING THE LETTERS / SYMBOLS:
+   - State the replaced mathematical expression:
+     <p>Replacing the letters with their respective mathematical signs:</p>
+     <p><strong>Expression = [Decoded expression, e.g., 24 &divide; 6 + 8 &times; 2 &minus; 7]</strong></p>
+
+6. STEP-BY-STEP CALCULATION USING BODMAS:
+   - Apply the BODMAS rule strictly in order:
+     * B - Brackets () / [] / {}
+     * O - Orders / Of / Powers
+     * D - Division (&divide; or /)
+     * M - Multiplication (&times; or x)
+     * A - Addition (+)
+     * S - Subtraction (&minus; or -)
+   - CRITICAL UNDERLINE RULE:
+     In each step of the calculation, you MUST underline (`<u>...</u>`) the exact pair of numbers and operator being evaluated in that step:
+     <p>Step-by-step calculation using <strong>BODMAS</strong>:</p>
+     <p>&rArr;&nbsp;<span style="font-weight: bolder;"><u>24 &divide; 6</u> + 8 &times; 2 &minus; 7 = ?</span></p>
+     <p><span style="font-weight: bolder;">&rArr; 4&nbsp;+ <u>8 x 2</u> - 7 = ?</span></p>
+     <p><span style="font-weight: bolder;">&rArr;<u> 4&nbsp;+ 16</u> - 7 = ?</span></p>
+     <p><span style="font-weight: bolder;">&rArr; 20&nbsp;- 7 = ?</span></p>
+     <p><span style="font-weight: bolder;">&rArr; 13</span></p>
+
+7. CONCLUSION & FINAL ANSWER:
+   - Conclude with the final evaluated value and the correct option:
+     <p>So, The final value of the expression is <strong>[Answer Value]</strong></p>
+     <p><strong>Hence the correct answer is &quot;Option X&quot;.</strong></p>
+     <co_index>X</co_index>
+
+---
+
+### CASE 2: WHEN CHECKING FOUR OPTION EQUATIONS (Which equation is balanced/correct?)
+If the question asks "Which of the following equations is correct/balanced?", follow this format:
+
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage14137.png" style="color: rgb(33, 37, 41);" /></p>
+
+<p><strong>Decoding the given information :</strong></p>
+
+<table border="1" cellpadding="1" cellspacing="1" style="width:100%;">
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><strong>Alphabet</strong></td>
+			<td style="text-align: center;"><strong>A</strong></td>
+			<td style="text-align: center;"><strong>B</strong></td>
+			<td style="text-align: center;"><strong>C</strong></td>
+			<td style="text-align: center;"><strong>D</strong></td>
+		</tr>
+		<tr>
+			<td style="text-align: center;"><strong>Meaning</strong></td>
+			<td style="text-align: center;">+</td>
+			<td style="text-align: center;">-</td>
+			<td style="text-align: center;">&times;</td>
+			<td style="text-align: center;">&divide;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>Checking each option one by one by substituting the mathematical signs and applying <strong>BODMAS</strong>:</p>
+
+<p><strong>Checking Option 1:</strong> [Option 1 Equation]</p>
+<p>Replacing letters with signs: [Decoded Expression]</p>
+<p>&rArr;&nbsp;<span style="font-weight: bolder;"><u>...</u> ... = [RHS]</span></p>
+<p>&rArr;&nbsp;<span style="font-weight: bolder;">[LHS Result] &ne; [RHS] (Incorrect)</span></p>
+
+<p><strong>Checking Option 2:</strong> [Option 2 Equation]</p>
+<p>Replacing letters with signs: [Decoded Expression]</p>
+<p>&rArr;&nbsp;<span style="font-weight: bolder;"><u>...</u> ... = [RHS]</span></p>
+<p><span style="font-weight: bolder;">&rArr; [LHS Result] = [RHS] (LHS = RHS, Correct)</span></p>
+
+<p>So, the equation in Option 2 is correctly balanced.</p>
+
+<p><strong>Hence the correct answer is &quot;Option 2&quot;.</strong></p>
+<co_index>2</co_index>
+
+---
+
+### REFERENCE EXAMPLE 1 (STANDARD CODED EQUATION):
+
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage14137.png" style="color: rgb(33, 37, 41);" /></p>
+
+<p><strong>Given equation:</strong>&nbsp;24 M 6 L 8 O 2 N 7 = ?</p>
+
+<p><strong>Decoding the given information :</strong></p>
+
+<table border="1" cellpadding="1" cellspacing="1" style="width:100%;">
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><strong>Alphabet</strong></td>
+			<td style="text-align: center;"><strong>L</strong></td>
+			<td style="text-align: center;"><strong>M</strong></td>
+			<td style="text-align: center;"><strong>N</strong></td>
+			<td style="text-align: center;"><strong>O</strong></td>
+		</tr>
+		<tr>
+			<td style="text-align: center;"><strong>Meaning</strong></td>
+			<td style="text-align: center;">+</td>
+			<td style="text-align: center;">&divide;</td>
+			<td style="text-align: center;">-</td>
+			<td style="text-align: center;">x</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>Replacing the letters with their respective mathematical signs:</p>
+
+<p><strong>Expression = 24 &divide; 6 + 8 &times; 2 &minus; 7</strong></p>
+
+<p>Step-by-step calculation using <strong>BODMAS</strong>:</p>
+
+<p>&rArr;&nbsp;<span style="font-weight: bolder;"><u>24 &divide; 6</u> + 8 &times; 2 &minus; 7 = ?</span></p>
+
+<p><span style="font-weight: bolder;">&rArr; 4&nbsp;+ <u>8 x 2</u> - 7 = ?</span></p>
+
+<p><span style="font-weight: bolder;">&rArr;<u> 4&nbsp;+ 16</u> - 7 = ?</span></p>
+
+<p><span style="font-weight: bolder;">&rArr; 20&nbsp;- 7 = ?</span></p>
+
+<p><span style="font-weight: bolder;">&rArr; 13</span></p>
+
+<p>So, The final value of the expression is <strong>13</strong></p>
+
+<p><strong>Hence the correct answer is &quot;Option 2&quot;.</strong></p>
+<co_index>2</co_index>
+

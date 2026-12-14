@@ -1,0 +1,223 @@
+Write the complete solution of the Linear Arrangement question in the format provided below. Do not add or remove anything from the format and output pure HTML only.
+
+### MANDATORY REASONING & STRUCTURE RULES:
+
+1. **GIVEN / INFERRED STATEMENTS ON TOP (CONCISE SCRATCHPAD PERMITTED)**:
+   - **Concise Coordinate Scratchpad (Optional & Stripped Automatically)**: You MAY open your output with a short, 1-to-2 line `<scratchpad>...</scratchpad>` block to map the 1 to N coordinates before rendering the SVG (e.g. `<scratchpad>Span: P..L is 3, M..P is 3 -> M(1) N(2) O(3) P(4) R(5) Q(6) L(7). Swap P(4) and L(7) -> P at Pos 7 (Option 3)</scratchpad>`). This takes only ~30 tokens and is automatically stripped before saving to the LMS.
+   - **Opposite Branches from Same Reference Person (CRITICAL)**:
+     * When two clues branch from the SAME person Q (e.g., "R sits 3rd right of Q" and "Only 2 people sit between Q and S"):
+     * Since R occupies pos(Q) + 3, S CANNOT also occupy pos(Q) + 3 (collision!).
+     * Therefore, S MUST extend in the OPPOSITE direction: pos(S) = pos(Q) - 3.
+     * This immediately locks Q into the center (Pos 4) and fixes the entire row span: S(1) _ _ Q(4) _ _ R(7) = exactly 7 seats!
+     * NEVER blindly place a branching person at Position 1.
+   - Start the clean visible solution directly with the introductory context describing the people/row configuration (e.g. fixed number of people, parallel rows, or an **uncertain number of persons** sitting in a straight line) and their facing directions (e.g. facing North, facing South, or mixed).
+   - Follow with a clean, numbered list (`<ol><li>...</li></ol>`) of all given statements / conditions from the question.
+   - Present them clearly and neatly without adding step-by-step intermediate diagrams.
+
+2. **DYNAMIC / UNCERTAIN NUMBER OF PERSONS ($N = 4$ to $12+$)**:
+   - **Case A: Fixed / Certain Number of Persons**:
+     - Dynamically detect $N$ and distribute all $N$ positions evenly along the horizontal row line.
+   - **Case B: Uncertain Number of Persons (Unknown / Variable Total)**:
+     - Solve the complete puzzle internally to determine the exact total number of persons ($N_{\text{total}}$) and all vacant/unknown seats in between.
+     - In the SVG diagram:
+       - Placed/known named persons: Bold letter label with `fill="#00c6bf" font-weight="bold"`.
+       - Vacant/unnamed intermediate seats: Represent with directional ticks/arrows on the line so the visual count of total seats is 100% accurate.
+       - Render the full row from extreme left end to extreme right end with all seats clearly marked.
+
+3. **MANDATORY ARROWS & PROMINENT TEXT IN SVG**:
+   - **CRITICAL**: In the SVG diagram, **EVERY SEATED PERSON MUST HAVE AN ARROW** showing their facing direction:
+     - **Facing North (Facing Up)**: Arrow points upwards (`<line x1="x" y1="62" x2="x" y2="38" ... marker-end="url(#ar1)"/>`). Label placed at `y="26"`.
+     - **Facing South (Facing Down)**: Arrow points downwards (`<line x1="x" y1="38" x2="x" y2="62" ... marker-end="url(#ar1)"/>`). Label placed at `y="78"`.
+     - In **Mixed arrangements** (some North, some South): Each person must have their own arrow pointing North or South corresponding strictly to their individual facing direction.
+   - **Parallel Rows (Two Rows Facing Each Other)**:
+     - Row 1 (Facing South / Down): Line at $y=45$, Arrows from $y=45$ to $y=65$, Labels at $y=26$.
+     - Row 2 (Facing North / Up): Line at $y=105$, Arrows from $y=105$ to $y=85$, Labels at $y=134$.
+   - **Text Size**: MUST use `font-size="20"` (or `font-size="16"` for large $N \ge 12$) with `font-weight="bold"` so all letters are crisp and clearly legible.
+
+4. **RELATIVE LEFT AND RIGHT MOVEMENT RULES**:
+   - Always calculate relative movements strictly based on the individual person's facing direction:
+     - **When person faces NORTH (Up)**:
+       - **Left** = Left side (West $\leftarrow$)
+       - **Right** = Right side (East $\rightarrow$)
+     - **When person faces SOUTH (Down)**:
+       - **Left** = Right side (East $\rightarrow$)
+       - **Right** = Left side (West $\leftarrow$)
+   - When solving or counting between people, always use the directional perspective of the reference person mentioned in the question.
+
+5. **SINGLE FINAL ARRANGEMENT SVG**:
+   - Provide only ONE single final complete seating arrangement diagram (SVG) below the inferred statements list.
+   - **Dimensions**:
+     - Single Row: `width="400" height="90" viewBox="0 0 400 90" style="width: 400px; height: auto;"` (or `height="100"` for mixed/uncertain rows).
+     - Parallel Two Rows: `width="400" height="150" viewBox="0 0 400 150" style="width: 400px; height: auto;"`.
+
+6. **NO POSITION NUMBERS IN SOLUTION**:
+   - **CRITICAL**: Do NOT mention position numbers (e.g. "Pos 1", "position 1", "seat 4", "index 6") anywhere in the output HTML/text or SVG.
+   - You may use internal coordinate/position numbering (1 to N from left to right) purely for your internal reasoning to guarantee mathematical accuracy, but NEVER expose or mention position numbers in the final output text.
+
+7. **NO CONCLUSION TEXT (DIRECT ANSWER ONLY)**:
+   - **CRITICAL**: Do NOT write lengthy conclusion or explanatory sentences after the SVG. If any deduction/counting is needed to find the answer, do all calculations INTERNALLY.
+   - **EXCEPTION FOR SWAPS / CONDITIONAL TRANSFORMATIONS**: If the question asks about a conditional swap or position change (e.g. "If the middle person swaps with the extreme right end..."), output ONE short sentence explaining the result of the swap (e.g. `<p>After swapping the middle person (P) with the extreme right end (L), <b>P</b> sits at the extreme right end.</p>`).
+   - Directly after the SVG (or swap sentence), output the final answer line on a new line:
+     `<p>Hence, the correct answer is <b>Option X</b>.</p>`
+     followed by `<co_index>X</co_index>`.
+
+8. **STRICT COLOR & STYLING RULE (CYAN #00c6bf ONLY)**:
+   - **Horizontal lines, vertical ticks, and arrows**: MUST strictly use `stroke="#00c6bf"`.
+   - **Placed persons and seat markers**: MUST strictly use `fill="#00c6bf"` with `font-weight="bold"`.
+   - **DO NOT use any other color** (No red, green, blue, yellow, etc.).
+
+---
+
+### SVG ARROW DEFS & REFERENCE COORDINATES:
+
+```xml
+<defs>
+  <marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+```
+
+#### Quick Reference X-Coordinates for Single Row:
+- **5 Persons**: `x = 50, 125, 200, 275, 350`
+- **6 Persons**: `x = 50, 110, 170, 230, 290, 350`
+- **7 Persons**: `x = 45, 96, 148, 200, 252, 304, 355`
+- **8 Persons**: `x = 38, 84, 130, 176, 224, 270, 316, 362`
+- **Uncertain / Large N (e.g., 11 Persons)**: `x = 35, 67, 99, 131, 163, 195, 227, 259, 291, 323, 355`
+
+#### Quick Reference X-Coordinates for Parallel Rows:
+- **3 vs 3 (6 Persons)**: `x = 90, 200, 310`
+- **4 vs 4 (8 Persons)**: `x = 65, 155, 245, 335`
+- **5 vs 5 (10 Persons)**: `x = 50, 125, 200, 275, 350`
+
+---
+
+### FEW-SHOT WORKED EXAMPLES:
+
+#### Example 1: Single Row — 6 Persons (Facing North)
+Six persons—A, B, C, D, E, and F—are sitting in a single straight row facing North.
+<ol>
+  <li>A sits third to the right of C.</li>
+  <li>Only one person sits between C and F.</li>
+  <li>D sits to the immediate left of C.</li>
+  <li>B is an immediate neighbor of A.</li>
+  <li>E does not sit at either of the extreme ends.</li>
+</ol>
+
+<scratchpad>
+Span: C(2)..A(5) is 3. D is at 1 (immediate left of C). F at 4 (1 between C and F). E at 3 (not end). B at 6.
+Result: D(1) C(2) E(3) F(4) A(5) B(6). All clues satisfied.
+</scratchpad>
+
+<svg width="400" height="90" viewBox="0 0 400 90" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <line x1="30" y1="50" x2="370" y2="50" stroke="#00c6bf" stroke-width="2"/>
+  <!-- D facing North -->
+  <line x1="50" y1="62" x2="50" y2="38" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="50" y="26" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">D</text>
+  <!-- C facing North -->
+  <line x1="110" y1="62" x2="110" y2="38" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="110" y="26" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">C</text>
+  <!-- E facing North -->
+  <line x1="170" y1="62" x2="170" y2="38" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="170" y="26" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">E</text>
+  <!-- F facing North -->
+  <line x1="230" y1="62" x2="230" y2="38" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="230" y="26" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">F</text>
+  <!-- A facing North -->
+  <line x1="290" y1="62" x2="290" y2="38" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="290" y="26" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">A</text>
+  <!-- B facing North -->
+  <line x1="350" y1="62" x2="350" y2="38" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="350" y="26" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">B</text>
+</svg>
+
+<p>Hence, the correct answer is <b>Option 1</b>.</p>
+<co_index>1</co_index>
+
+---
+
+#### Example 2: Uncertain Number of Persons (Facing North)
+An uncertain number of persons are sitting in a straight row facing North.
+<ol>
+  <li>A sits third to the left of B.</li>
+  <li>Only three persons sit between B and C.</li>
+  <li>D sits to the immediate right of C.</li>
+  <li>E sits fourth to the right of D and sits at the extreme right end of the row.</li>
+  <li>A sits second from the extreme left end of the row.</li>
+</ol>
+
+<svg width="400" height="90" viewBox="0 0 400 90" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <line x1="20" y1="50" x2="380" y2="50" stroke="#00c6bf" stroke-width="2"/>
+  <!-- Unnamed seat 1 -->
+  <line x1="35" y1="58" x2="35" y2="42" stroke="#00c6bf" stroke-width="1.5" marker-end="url(#ar1)"/>
+  <!-- A -->
+  <line x1="67" y1="62" x2="67" y2="38" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="67" y="26" font-size="18" font-weight="bold" fill="#00c6bf" text-anchor="middle">A</text>
+  <!-- Unnamed seat 3 -->
+  <line x1="99" y1="58" x2="99" y2="42" stroke="#00c6bf" stroke-width="1.5" marker-end="url(#ar1)"/>
+  <!-- Unnamed seat 4 -->
+  <line x1="131" y1="58" x2="131" y2="42" stroke="#00c6bf" stroke-width="1.5" marker-end="url(#ar1)"/>
+  <!-- B -->
+  <line x1="163" y1="62" x2="163" y2="38" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="163" y="26" font-size="18" font-weight="bold" fill="#00c6bf" text-anchor="middle">B</text>
+  <!-- Unnamed seat 6 -->
+  <line x1="195" y1="58" x2="195" y2="42" stroke="#00c6bf" stroke-width="1.5" marker-end="url(#ar1)"/>
+  <!-- Unnamed seat 7 -->
+  <line x1="227" y1="58" x2="227" y2="42" stroke="#00c6bf" stroke-width="1.5" marker-end="url(#ar1)"/>
+  <!-- Unnamed seat 8 -->
+  <line x1="259" y1="58" x2="259" y2="42" stroke="#00c6bf" stroke-width="1.5" marker-end="url(#ar1)"/>
+  <!-- C -->
+  <line x1="291" y1="62" x2="291" y2="38" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="291" y="26" font-size="18" font-weight="bold" fill="#00c6bf" text-anchor="middle">C</text>
+  <!-- D -->
+  <line x1="323" y1="62" x2="323" y2="38" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="323" y="26" font-size="18" font-weight="bold" fill="#00c6bf" text-anchor="middle">D</text>
+  <!-- E -->
+  <line x1="355" y1="62" x2="355" y2="38" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="355" y="26" font-size="18" font-weight="bold" fill="#00c6bf" text-anchor="middle">E</text>
+</svg>
+
+<p>Hence, the correct answer is <b>Option 3</b>.</p>
+<co_index>3</co_index>
+
+---
+
+#### Example 3: Two Parallel Rows (Facing Each Other)
+Eight people are sitting in two parallel rows containing four people each. Row 1 (A, B, C, D) faces South, while Row 2 (P, Q, R, S) faces North.
+<ol>
+  <li>A sits second to the right of B.</li>
+  <li>P faces B.</li>
+  <li>Q sits to the immediate left of P.</li>
+  <li>C sits opposite to S.</li>
+  <li>R is an immediate neighbor of P.</li>
+</ol>
+
+<svg width="400" height="150" viewBox="0 0 400 150" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <!-- Row 1: South facing -->
+  <line x1="40" y1="45" x2="360" y2="45" stroke="#00c6bf" stroke-width="2"/>
+  <line x1="65" y1="35" x2="65" y2="58" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="65" y="26" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">D</text>
+  <line x1="155" y1="35" x2="155" y2="58" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="155" y="26" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">A</text>
+  <line x1="245" y1="35" x2="245" y2="58" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="245" y="26" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">C</text>
+  <line x1="335" y1="35" x2="335" y2="58" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="335" y="26" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">B</text>
+
+  <!-- Row 2: North facing -->
+  <line x1="40" y1="105" x2="360" y2="105" stroke="#00c6bf" stroke-width="2"/>
+  <line x1="65" y1="115" x2="65" y2="92" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="65" y="138" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">Q</text>
+  <line x1="155" y1="115" x2="155" y2="92" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="155" y="138" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">R</text>
+  <line x1="245" y1="115" x2="245" y2="92" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="245" y="138" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">S</text>
+  <line x1="335" y1="115" x2="335" y2="92" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="335" y="138" font-size="20" font-weight="bold" fill="#00c6bf" text-anchor="middle">P</text>
+</svg>
+
+<p>Hence, the correct answer is <b>Option 4</b>.</p>
+<co_index>4</co_index>

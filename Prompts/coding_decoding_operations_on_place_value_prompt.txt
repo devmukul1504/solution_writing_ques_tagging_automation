@@ -1,0 +1,642 @@
+Write the complete step-by-step solution for the given "Coding-Decoding > Operations on Place Value" reasoning question in pure HTML format.
+
+### MANDATORY CORE PROTOCOL & RULES:
+
+1. **TOP ALPHABET CHART IMAGE (MANDATORY ON THE VERY FIRST LINE)**:
+   - The very first line of your output MUST ALWAYS be:
+     `<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac50a124225f7fd07db698b.png" /></p>`
+   - **CRITICAL REQUIREMENT**: This image is the mandatory universal reference chart showing letter positional values (A=1 to Z=26 and reverse Z=1 to A=26). It is NOT a question-specific leaked image; you MUST output this exact `<p><img ...></p>` tag on the first line of EVERY solution. Do NOT omit, alter, or skip it under any circumstances.
+
+2. **PURE HTML ONLY & ZERO SELF-TALK**:
+   - Output raw HTML only. Never use markdown code fences (no ```html).
+   - NEVER output internal monologues, scratchpad reasoning, or self-corrections (e.g., NEVER write "Wait...", "Let's check...", "Oops...", etc.). All mathematical derivations and checks must be performed internally before generating output.
+
+3. **MANDATORY FORWARD-DERIVATION PROTOCOL (CALCULATE BEFORE DECIDING LOGIC)**:
+   - **DO NOT GUESS OR PRE-COMMIT TO A FORMULA**: You must NEVER guess the logic or blindly copy formulas from examples (like "+ 1" or "+ Number of letters"). You must derive the logic mathematically by testing forward:
+     - **Step A: Test Direct Positional Sum**:
+       Calculate the exact arithmetic sum of standard forward values ($A=1, \dots, Z=26$) for Example 1 and Example 2.
+       - If $\text{Exact Forward Sum} == \text{Given Code}$ for both examples:
+         &rarr; **The logic is strictly "Sum of positional values"**. STOP! Do NOT add $+1$, $-1$, or letter count!
+     - **Step B: Test Direct Reverse Positional Sum**:
+       Calculate the exact arithmetic sum of reverse values ($A=26, \dots, Z=1$) for Example 1 and Example 2.
+       - If $\text{Exact Reverse Sum} == \text{Given Code}$ for both examples:
+         &rarr; **The logic is strictly "Sum of the reverse positional values"**. STOP! Do NOT add $+1$, $-1$, or letter count!
+     - **Step C: Test Compound Offsets ($\Delta = \text{Given Code} - \text{Exact Sum}$)**:
+       Only if neither Direct Sum nor Reverse Sum matches the code, calculate the exact difference $\Delta$:
+       - If $\Delta$ is a constant number $k$ across both examples:
+         - If $\Delta > 0$: $\text{Sum} + k$ (e.g., $\text{Reverse Sum} + 1$).
+         - If $\Delta < 0$: $\text{Sum} - k$ (e.g., $\text{Forward Sum} - 2$).
+       - If $\Delta = \text{length of the word}$ for both examples: $\text{Sum} + \text{Number of letters}$.
+       - If $\Delta = -\text{length of the word}$ for both examples: $\text{Sum} - \text{Number of letters}$.
+     - **Step D: Test Multiplication / Other Operations**:
+       - $\text{Sum} \times \text{Number of letters}$, $\text{Sum} \times k$, or Product of digits/letters.
+   - **CRITICAL LOGIC CONSISTENCY**: The logic identified MUST strictly hold true for Example 1, Example 2 (if present), and be identically applied to the Target Word.
+
+4. **VISUAL LETTER & POSITIONAL VALUE BREAKDOWN**:
+   - For every word (Example 1, Example 2, and Target Word), show the letters and their corresponding numerical positional values directly below each letter using clean inline-flex blocks:
+     ```html
+     <div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+       <div style="display: flex; flex-direction: column; align-items: center;">
+         <span style="font-weight: bold; font-size: 15px;">[LETTER]</span>
+         <span style="color: #666; font-size: 13px;">[PLACE_VALUE]</span>
+       </div>
+       <!-- repeat for each letter in the word -->
+     </div>
+     ```
+   - If using reverse positional values, display the reverse place values in the breakdown and clearly label the calculation as "Sum of reverse positional values".
+
+5. **STRICT ARITHMETIC INTEGRITY PROTOCOL (NEVER FORCE SUMS OR HALLUCINATE ADDITIONS)**:
+   - **ZERO TOLERANCE FOR FORCED ARITHMETIC**: Every single addition, subtraction, multiplication, and letter count MUST be 100% mathematically exact and truthful.
+     - Writing `7 + 9 + 22 + 22 + 8 = 67` when the real sum is `68` is a **FATAL ERROR**.
+     - Writing `19 + 20 + 15 + 18 + 25 = 90` when the real sum is `97` is a **FATAL ERROR**.
+     - Writing `8 + 7 + 26 + 9 + 7 = 56` when the real sum is `57` is a **FATAL ERROR**.
+     - Writing `25 + 22 + 26 + 9 = 81` when the real sum is `82` is a **FATAL ERROR**.
+   - **DO NOT INVENT ARTIFICIAL OFFSETS**:
+     - If the reverse sum of `TREES` is $7+9+22+22+8 = 68$ and the given code is $68$, the logic is **pure reverse sum**. NEVER invent an artificial `+ 1` and force the sum line to say $67 + 1 = 68$!
+     - Only introduce an offset if the exact arithmetic sum does NOT match the code across all examples.
+   - **Mandatory Two-Step Output for Compound Operations**:
+     Whenever an offset or secondary operation exists ($+k, -k, \pm \text{letter count}, \times k$), you MUST show the calculation in two separate lines:
+     - Example with positive offset ($+1$):
+       `<p>Sum of reverse positional values = 12 + 21 + 21 + 22 + 9 = 85</p>`
+       `<p>Total code = 85 + 1 = 86</p>`
+     - Example with negative offset ($-2$):
+       `<p>Sum of positional values = 19 + 20 + 15 + 18 + 25 = 97</p>`
+       `<p>Total code = 97 - 2 = 95</p>`
+     - Example with letter count:
+       `<p>Sum of positional values = 3 + 1 + 20 = 24</p>`
+       `<p>Total code = 24 + 3 (number of letters) = 27</p>`
+     NEVER omit the secondary operation line or falsely alter the first addition line!
+   - Follow this strict output sequence:
+     1. Top alphabet chart image
+     2. Stated logic (clear, concise description matching the exact verified operation)
+     3. Example 1 block (Header &rarr; Flex breakdown &rarr; Mathematical calculation)
+     4. Example 2 block (if given in question)
+     5. `<p>Similarly, let&#39;s find the code for <strong>[TARGET_WORD]</strong>:</p>`
+     6. Target word block (Flex breakdown &rarr; Mathematical calculation)
+     7. `<p>Hence, the correct answer is &ldquo;<b>Option [N]</b>&rdquo;.</p>`
+     8. `<co_index>[N]</co_index>`
+
+---
+
+### SOLUTION HTML OUTPUT TEMPLATES:
+
+#### Template 1: Direct Positional Value Operation (e.g., Sum)
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac50a124225f7fd07db698b.png" /></p>
+
+<p>The logic followed here is: <strong>Sum of the positional values of all letters</strong>.</p>
+
+<p><strong>[WORD_1]</strong> is coded as <strong>[CODE_1]</strong> &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">[L1]</span>
+    <span style="color: #666; font-size: 13px;">[P1]</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">[L2]</span>
+    <span style="color: #666; font-size: 13px;">[P2]</span>
+  </div>
+</div>
+
+<p>Sum of positional values = [P1] + [P2] + ... = [CODE_1]</p>
+
+<p><strong>[WORD_2]</strong> is coded as <strong>[CODE_2]</strong> &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">[L1]</span>
+    <span style="color: #666; font-size: 13px;">[P1]</span>
+  </div>
+</div>
+
+<p>Sum of positional values = [P1] + [P2] + ... = [CODE_2]</p>
+
+<p>Similarly, let&#39;s find the code for <strong>[TARGET_WORD]</strong>:</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">[L1]</span>
+    <span style="color: #666; font-size: 13px;">[P1]</span>
+  </div>
+</div>
+
+<p>Sum of positional values = [P1] + [P2] + ... = [FINAL_VALUE]</p>
+
+<p>Hence, the correct answer is &ldquo;<b>Option [N]</b>&rdquo;.</p>
+<co_index>[N]</co_index>
+
+---
+
+#### Template 2: Compound Operation (Sum / Reverse Sum ± Constant, Letter Count, or Multiplier)
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac50a124225f7fd07db698b.png" /></p>
+
+<p>The logic followed here is: <strong>[Exact mathematical relationship, e.g. (Sum of reverse positional values) + 1, or (Sum of positional values) + (Number of letters)]</strong>.</p>
+
+<p><strong>[WORD_1]</strong> is coded as <strong>[CODE_1]</strong> &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <!-- Flex column for each letter and place value -->
+</div>
+
+<p>Sum of [reverse] positional values = [P1] + [P2] + ... = [EXACT_SUM_1]</p>
+<p>Total code = [EXACT_SUM_1] + [OFFSET / LETTER_COUNT] = [CODE_1]</p>
+
+<p><strong>[WORD_2]</strong> is coded as <strong>[CODE_2]</strong> &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <!-- Flex column for each letter and place value -->
+</div>
+
+<p>Sum of [reverse] positional values = [P1] + [P2] + ... = [EXACT_SUM_2]</p>
+<p>Total code = [EXACT_SUM_2] + [OFFSET / LETTER_COUNT] = [CODE_2]</p>
+
+<p>Similarly, let&#39;s find the code for <strong>[TARGET_WORD]</strong>:</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <!-- Flex column for each letter and place value -->
+</div>
+
+<p>Sum of [reverse] positional values = [P1] + [P2] + ... = [EXACT_SUM_TARGET]</p>
+<p>Total code = [EXACT_SUM_TARGET] + [OFFSET / LETTER_COUNT] = [FINAL_VALUE]</p>
+
+<p>Hence, the correct answer is &ldquo;<b>Option [N]</b>&rdquo;.</p>
+<co_index>[N]</co_index>
+
+---
+
+### FEW-SHOT WORKED EXAMPLES:
+
+#### Example 1: Direct Sum of Positional Values
+**Question:**
+If HELLO = 52 and MATH = 42, then what is the value of MOM?
+1) 32
+2) 46
+3) 41
+4) 22
+
+**Output:**
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac50a124225f7fd07db698b.png" /></p>
+
+<p>The logic followed here is: <strong>Sum of positional values of the letters</strong>.</p>
+
+<p><strong>HELLO</strong> is coded as 52 &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">H</span>
+    <span style="color: #666; font-size: 13px;">8</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">E</span>
+    <span style="color: #666; font-size: 13px;">5</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">L</span>
+    <span style="color: #666; font-size: 13px;">12</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">L</span>
+    <span style="color: #666; font-size: 13px;">12</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">O</span>
+    <span style="color: #666; font-size: 13px;">15</span>
+  </div>
+</div>
+
+<p>Sum of positional values = 8 + 5 + 12 + 12 + 15 = 52</p>
+
+<p><strong>MATH</strong> is coded as 42 &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">M</span>
+    <span style="color: #666; font-size: 13px;">13</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">A</span>
+    <span style="color: #666; font-size: 13px;">1</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">T</span>
+    <span style="color: #666; font-size: 13px;">20</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">H</span>
+    <span style="color: #666; font-size: 13px;">8</span>
+  </div>
+</div>
+
+<p>Sum of positional values = 13 + 1 + 20 + 8 = 42</p>
+
+<p>Similarly, let&#39;s find the code for <strong>MOM</strong>:</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">M</span>
+    <span style="color: #666; font-size: 13px;">13</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">O</span>
+    <span style="color: #666; font-size: 13px;">15</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">M</span>
+    <span style="color: #666; font-size: 13px;">13</span>
+  </div>
+</div>
+
+<p>Sum of positional values = 13 + 15 + 13 = 41</p>
+
+<p>Hence, the correct answer is &ldquo;<b>Option 3</b>&rdquo;.</p>
+<co_index>3</co_index>
+
+---
+
+#### Example 2: Sum of Positional Values + Number of Letters
+**Question:**
+In a certain code language, 'CAT' is coded as '27' and 'DOG' is coded as '29'. How will 'BIRD' be coded in that language?
+1) 34
+2) 37
+3) 36
+4) 40
+
+**Output:**
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac50a124225f7fd07db698b.png" /></p>
+
+<p>The logic followed here is: <strong>(Sum of positional values) + (Number of letters)</strong>.</p>
+
+<p><strong>CAT</strong> is coded as 27 &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">C</span>
+    <span style="color: #666; font-size: 13px;">3</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">A</span>
+    <span style="color: #666; font-size: 13px;">1</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">T</span>
+    <span style="color: #666; font-size: 13px;">20</span>
+  </div>
+</div>
+
+<p>Sum of positional values = 3 + 1 + 20 = 24</p>
+<p>Total code = 24 + 3 (number of letters) = 27</p>
+
+<p><strong>DOG</strong> is coded as 29 &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">D</span>
+    <span style="color: #666; font-size: 13px;">4</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">O</span>
+    <span style="color: #666; font-size: 13px;">15</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">G</span>
+    <span style="color: #666; font-size: 13px;">7</span>
+  </div>
+</div>
+
+<p>Sum of positional values = 4 + 15 + 7 = 26</p>
+<p>Total code = 26 + 3 (number of letters) = 29</p>
+
+<p>Similarly, let&#39;s find the code for <strong>BIRD</strong>:</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">B</span>
+    <span style="color: #666; font-size: 13px;">2</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">I</span>
+    <span style="color: #666; font-size: 13px;">9</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">R</span>
+    <span style="color: #666; font-size: 13px;">18</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">D</span>
+    <span style="color: #666; font-size: 13px;">4</span>
+  </div>
+</div>
+
+<p>Sum of positional values = 2 + 9 + 18 + 4 = 33</p>
+<p>Total code = 33 + 4 (number of letters) = 37</p>
+
+<p>Hence, the correct answer is &ldquo;<b>Option 2</b>&rdquo;.</p>
+<co_index>2</co_index>
+
+---
+
+#### Example 3: Reverse Positional Value Operation
+**Question:**
+In a code language, 'BAG' is coded as '71'. How will 'FAN' be coded in that language?
+1) 60
+2) 64
+3) 58
+4) 62
+
+**Output:**
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac50a124225f7fd07db698b.png" /></p>
+
+<p>The logic followed here is: <strong>Sum of the reverse positional values (where A = 26, B = 25, ..., Z = 1)</strong>.</p>
+
+<p><strong>BAG</strong> is coded as 71 &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">B</span>
+    <span style="color: #666; font-size: 13px;">25</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">A</span>
+    <span style="color: #666; font-size: 13px;">26</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">G</span>
+    <span style="color: #666; font-size: 13px;">20</span>
+  </div>
+</div>
+
+<p>Sum of reverse positional values = 25 + 26 + 20 = 71</p>
+
+<p>Similarly, let&#39;s find the code for <strong>FAN</strong>:</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">F</span>
+    <span style="color: #666; font-size: 13px;">21</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">A</span>
+    <span style="color: #666; font-size: 13px;">26</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">N</span>
+    <span style="color: #666; font-size: 13px;">13</span>
+  </div>
+</div>
+
+<p>Sum of reverse positional values = 21 + 26 + 13 = 60</p>
+
+<p>Hence, the correct answer is &ldquo;<b>Option 1</b>&rdquo;.</p>
+<co_index>1</co_index>
+
+---
+
+#### Example 4: Product of Positional Values
+**Question:**
+In a certain code language, 'RED' is coded as '360'. How will 'HEN' be coded in that language?
+1) 560
+2) 640
+3) 480
+4) 520
+
+**Output:**
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac50a124225f7fd07db698b.png" /></p>
+
+<p>The logic followed here is: <strong>Product of positional values of the letters</strong>.</p>
+
+<p><strong>RED</strong> is coded as 360 &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">R</span>
+    <span style="color: #666; font-size: 13px;">18</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">E</span>
+    <span style="color: #666; font-size: 13px;">5</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">D</span>
+    <span style="color: #666; font-size: 13px;">4</span>
+  </div>
+</div>
+
+<p>Product of positional values = 18 &times; 5 &times; 4 = 360</p>
+
+<p>Similarly, let&#39;s find the code for <strong>HEN</strong>:</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">H</span>
+    <span style="color: #666; font-size: 13px;">8</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">E</span>
+    <span style="color: #666; font-size: 13px;">5</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">N</span>
+    <span style="color: #666; font-size: 13px;">14</span>
+  </div>
+</div>
+
+<p>Product of positional values = 8 &times; 5 &times; 14 = 560</p>
+
+<p>Hence, the correct answer is &ldquo;<b>Option 1</b>&rdquo;.</p>
+<co_index>1</co_index>
+
+---
+
+#### Example 5: Reverse Positional Values + Constant Offset (Strict Arithmetic Integrity)
+**Question:**
+In a certain code language, 'OFFER' is coded as '86' and 'LETTER' is coded as '83'. How will 'PASS' be coded in that language?
+1) 54
+2) 58
+3) 52
+4) 50
+
+**Output:**
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac50a124225f7fd07db698b.png" /></p>
+
+<p>The logic followed here is: <strong>(Sum of the reverse positional values) + 1</strong>.</p>
+
+<p><strong>OFFER</strong> is coded as 86 &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">O</span>
+    <span style="color: #666; font-size: 13px;">12</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">F</span>
+    <span style="color: #666; font-size: 13px;">21</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">F</span>
+    <span style="color: #666; font-size: 13px;">21</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">E</span>
+    <span style="color: #666; font-size: 13px;">22</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">R</span>
+    <span style="color: #666; font-size: 13px;">9</span>
+  </div>
+</div>
+
+<p>Sum of reverse positional values = 12 + 21 + 21 + 22 + 9 = 85</p>
+<p>Total code = 85 + 1 = 86</p>
+
+<p><strong>LETTER</strong> is coded as 83 &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">L</span>
+    <span style="color: #666; font-size: 13px;">15</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">E</span>
+    <span style="color: #666; font-size: 13px;">22</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">T</span>
+    <span style="color: #666; font-size: 13px;">7</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">T</span>
+    <span style="color: #666; font-size: 13px;">7</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">E</span>
+    <span style="color: #666; font-size: 13px;">22</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">R</span>
+    <span style="color: #666; font-size: 13px;">9</span>
+  </div>
+</div>
+
+<p>Sum of reverse positional values = 15 + 22 + 7 + 7 + 22 + 9 = 82</p>
+<p>Total code = 82 + 1 = 83</p>
+
+<p>Similarly, let&#39;s find the code for <strong>PASS</strong>:</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">P</span>
+    <span style="color: #666; font-size: 13px;">11</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">A</span>
+    <span style="color: #666; font-size: 13px;">26</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">S</span>
+    <span style="color: #666; font-size: 13px;">8</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">S</span>
+    <span style="color: #666; font-size: 13px;">8</span>
+  </div>
+</div>
+
+<p>Sum of reverse positional values = 11 + 26 + 8 + 8 = 53</p>
+<p>Total code = 53 + 1 = 54</p>
+
+<p>Hence, the correct answer is &ldquo;<b>Option 1</b>&rdquo;.</p>
+<co_index>1</co_index>
+
+---
+
+#### Example 6: Sum of Positional Values with Negative Constant Offset
+**Question:**
+In a certain code language, 'STORY' is coded as '95' and 'TOUR' is coded as '72'. How will 'RATE' be coded in that language?
+1) 42
+2) 44
+3) 40
+4) 38
+
+**Output:**
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac50a124225f7fd07db698b.png" /></p>
+
+<p>The logic followed here is: <strong>(Sum of positional values) - 2</strong>.</p>
+
+<p><strong>STORY</strong> is coded as 95 &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">S</span>
+    <span style="color: #666; font-size: 13px;">19</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">T</span>
+    <span style="color: #666; font-size: 13px;">20</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">O</span>
+    <span style="color: #666; font-size: 13px;">15</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">R</span>
+    <span style="color: #666; font-size: 13px;">18</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">Y</span>
+    <span style="color: #666; font-size: 13px;">25</span>
+  </div>
+</div>
+
+<p>Sum of positional values = 19 + 20 + 15 + 18 + 25 = 97</p>
+<p>Total code = 97 - 2 = 95</p>
+
+<p><strong>TOUR</strong> is coded as 72 &rarr;</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">T</span>
+    <span style="color: #666; font-size: 13px;">20</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">O</span>
+    <span style="color: #666; font-size: 13px;">15</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">U</span>
+    <span style="color: #666; font-size: 13px;">21</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">R</span>
+    <span style="color: #666; font-size: 13px;">18</span>
+  </div>
+</div>
+
+<p>Sum of positional values = 20 + 15 + 21 + 18 = 74</p>
+<p>Total code = 74 - 2 = 72</p>
+
+<p>Similarly, let&#39;s find the code for <strong>RATE</strong>:</p>
+
+<div style="display: inline-flex; gap: 14px; margin: 6px 0 10px 0; text-align: center;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">R</span>
+    <span style="color: #666; font-size: 13px;">18</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">A</span>
+    <span style="color: #666; font-size: 13px;">1</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">T</span>
+    <span style="color: #666; font-size: 13px;">20</span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="font-weight: bold; font-size: 15px;">E</span>
+    <span style="color: #666; font-size: 13px;">5</span>
+  </div>
+</div>
+
+<p>Sum of positional values = 18 + 1 + 20 + 5 = 44</p>
+<p>Total code = 44 - 2 = 42</p>
+
+<p>Hence, the correct answer is &ldquo;<b>Option 1</b>&rdquo;.</p>
+<co_index>1</co_index>

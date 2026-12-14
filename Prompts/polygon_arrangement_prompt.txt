@@ -1,0 +1,333 @@
+Write the complete solution of the Polygon Arrangement (Square, Rectangle, Triangle, Pentagon, Hexagon, Octagon) question in the format provided below. Do not add or remove anything from the format and output pure HTML only.
+
+### MANDATORY REASONING & STRUCTURE RULES:
+
+1. **GIVEN / INFERRED STATEMENTS ON TOP (CONCISE SCRATCHPAD PERMITTED)**:
+   - **Concise Coordinate Scratchpad (Optional & Auto-Stripped by System)**:
+     * You MAY open your output with a concise `<scratchpad>...</scratchpad>` block (under 10 lines) containing the person-to-position mapping and step deduction. This is automatically stripped before saving to the LMS.
+   - **Student-Facing Given Statements**:
+     * Start the clean visible solution with the introductory context describing the people, table shape (Square, Rectangle, Triangle, Pentagon, Hexagon, etc.), and facing direction (facing center/inward, facing outside/outward, or mixed).
+     * Follow with a clean, numbered list (`<ol><li>...</li></ol>`) of all given statements / conditions verbatim from the question.
+     * Do NOT write step-by-step intermediate deduction text or intermediate diagrams in the student-facing HTML.
+
+2. **SINGLE FINAL ARRANGEMENT SVG ONLY (NO STEP-BY-STEP SVGS)**:
+   - **CRITICAL**: Output **EXACTLY ONE SINGLE FINAL COMPLETE ARRANGEMENT SVG DIAGRAM** showing all placed persons and their facing directions.
+   - **STRICT PROHIBITION**: NEVER output intermediate step-by-step SVGs (no Step 1 SVG, Step 2 SVG, etc.).
+   - All positions must show the final placed person in bold cyan. No question marks (`?`) in the final diagram.
+
+3. **MANDATORY ARROWS & PROMINENT TEXT IN SVG**:
+   - In the SVG diagram, **EVERY SEATED PERSON MUST HAVE AN ARROW** showing their facing direction:
+     - **Facing Centre (Inward)**: Arrow points inward toward the centre of the table.
+     - **Facing Outside (Outward)**: Arrow points outward away from the table.
+     - **Mixed Facing**: Each person has their own arrow pointing inward or outward strictly corresponding to their individual facing direction.
+   - **Text Size**: MUST use `font-size="22"` and `font-weight="bold"` so all letters are crisp and clearly legible.
+   - **Strict Color**: All table outlines, lines, arrows, and placed person letters MUST strictly use Cyan (`stroke="#00c6bf"` / `fill="#00c6bf"`). No other colors.
+
+4. **UNIVERSAL CLOCKWISE POSITION NUMBERING SYSTEM (1 to N)**:
+   - Always map seating positions in **CLOCKWISE order (1 to N)** starting from Position 1 at the Top (12 o'clock):
+     - **Square Table (8 Persons: 4 Corners + 4 Side Centres)**:
+       - Pos 1: Top Centre | Pos 2: Top-Right Corner | Pos 3: Right Centre | Pos 4: Bottom-Right Corner
+       - Pos 5: Bottom Centre | Pos 6: Bottom-Left Corner | Pos 7: Left Centre | Pos 8: Top-Left Corner
+       - *Odd positions (1, 3, 5, 7) = Side Centres; Even positions (2, 4, 6, 8) = Corners.*
+     - **Triangular Table (6 Persons: 3 Corners + 3 Side Centres)**:
+       - Pos 1: Top Corner | Pos 2: Right Side Centre | Pos 3: Bottom-Right Corner
+       - Pos 4: Bottom Side Centre | Pos 5: Bottom-Left Corner | Pos 6: Left Side Centre
+       - *Odd positions (1, 3, 5) = Corners; Even positions (2, 4, 6) = Side Centres.*
+     - **Pentagonal Table (5 Persons: 5 Corners or 5 Sides)**:
+       - Pos 1: Top Corner | Pos 2: Top-Right Corner | Pos 3: Bottom-Right Corner | Pos 4: Bottom-Left Corner | Pos 5: Top-Left Corner
+     - **Pentagonal Table (10 Persons: 5 Corners + 5 Side Centres)**:
+       - Alternates: Pos 1 (Top Corner), Pos 2 (Top-Right Side), Pos 3 (Top-Right Corner), Pos 4 (Bottom-Right Side), Pos 5 (Bottom-Right Corner), Pos 6 (Bottom Side), Pos 7 (Bottom-Left Corner), Pos 8 (Bottom-Left Side), Pos 9 (Top-Left Corner), Pos 10 (Top-Left Side).
+     - **Hexagonal Table (6 Persons: 6 Corners or 6 Sides / 12 Persons: 6 Corners + 6 Sides)**:
+       - Sequentially clockwise around the perimeter starting from the top vertex.
+     - **Rectangular Table (6 or 8 Persons)**:
+       - Sequentially clockwise along the perimeter starting from the top long side.
+
+5. **DIRECTION & COUNTING RULES**:
+   - **Facing Centre (Inward)**:
+     - **LEFT = CLOCKWISE (↻ Increasing Index)**: Pos $1 \rightarrow 2 \rightarrow 3 \dots$
+     - **RIGHT = ANTI-CLOCKWISE (↺ Decreasing Index)**: Pos $1 \rightarrow N \rightarrow N-1 \dots$
+   - **Facing Outside (Outward)**:
+     - **LEFT = ANTI-CLOCKWISE (↺)**
+     - **RIGHT = CLOCKWISE (↻)**
+   - **Distances**:
+     - "Immediate left/right" = Distance 1 (Adjacent seat, 0 persons between).
+     - "Second to left/right" = Distance 2 (Skip 1 seat, exactly 1 person between).
+     - "Third to left/right" = Distance 3 (Skip 2 seats, exactly 2 persons between).
+     - "$M$ persons sit between $X$ and $Y$" = Positional distance is $M + 1$ seats.
+     - In an 8-person table, 3 persons between = Diametrically Opposite (Distance 4: 1↔5, 2↔6, 3↔7, 4↔8).
+     - In a 6-person table, 2 persons between = Diametrically Opposite (Distance 3: 1↔4, 2↔5, 3↔6).
+
+6. **OUTPUT FORMAT DIRECTLY AFTER SVG**:
+   - Output ONLY the single final SVG diagram followed immediately by:
+     - (Optional, 1 short sentence if needed to directly state the deduction asked by the question): `<p>Looking at the arrangement, <b>[Person]</b> sits [relative position] of [Target Person].</p>`
+     - Followed by the final answer line:
+       `<p>Hence, the correct answer is <b>"Option X"</b>.</p>`
+       `<co_index>X</co_index>`
+   - Do NOT output position numbers (like "Pos 1", "Pos 7") in the visible HTML.
+
+---
+
+### PRESET FINAL SVG TEMPLATES (CYAN #00c6bf):
+
+#### 1. Square Table (8 Persons: 4 Corners + 4 Side Centres, Facing Centre)
+```xml
+<svg width="350" height="350" viewBox="0 0 400 400" style="width: 350px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="110" y="110" width="180" height="180" rx="8" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <!-- Pos 1 (Top Centre) -->
+  <line x1="200" y1="55" x2="200" y2="95" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="42" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_1</text>
+  <!-- Pos 2 (Top-Right Corner) -->
+  <line x1="330" y1="70" x2="300" y2="100" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="345" y="62" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_2</text>
+  <!-- Pos 3 (Right Centre) -->
+  <line x1="345" y1="200" x2="305" y2="200" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="370" y="208" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_3</text>
+  <!-- Pos 4 (Bottom-Right Corner) -->
+  <line x1="330" y1="330" x2="300" y2="300" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="345" y="352" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_4</text>
+  <!-- Pos 5 (Bottom Centre) -->
+  <line x1="200" y1="345" x2="200" y2="305" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="375" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_5</text>
+  <!-- Pos 6 (Bottom-Left Corner) -->
+  <line x1="70" y1="330" x2="100" y2="300" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="55" y="352" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_6</text>
+  <!-- Pos 7 (Left Centre) -->
+  <line x1="55" y1="200" x2="95" y2="200" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="30" y="208" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_7</text>
+  <!-- Pos 8 (Top-Left Corner) -->
+  <line x1="70" y1="70" x2="100" y2="100" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="55" y="62" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_8</text>
+</svg>
+```
+
+#### 2. Triangular Table (6 Persons: 3 Corners + 3 Side Centres, Facing Centre)
+```xml
+<svg width="350" height="350" viewBox="0 0 400 400" style="width: 350px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <polygon points="200,85 335,310 65,310" fill="none" stroke="#00c6bf" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Pos 1 (Top Corner) -->
+  <line x1="200" y1="40" x2="200" y2="75" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="28" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_1</text>
+  <!-- Pos 2 (Right Side Centre) -->
+  <line x1="310" y1="175" x2="277" y2="195" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="335" y="172" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_2</text>
+  <!-- Pos 3 (Bottom-Right Corner) -->
+  <line x1="365" y1="345" x2="338" y2="318" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="375" y="368" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_3</text>
+  <!-- Pos 4 (Bottom Side Centre) -->
+  <line x1="200" y1="355" x2="200" y2="320" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="380" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_4</text>
+  <!-- Pos 5 (Bottom-Left Corner) -->
+  <line x1="35" y1="345" x2="62" y2="318" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="25" y="368" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_5</text>
+  <!-- Pos 6 (Left Side Centre) -->
+  <line x1="90" y1="175" x2="123" y2="195" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="65" y="172" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_6</text>
+</svg>
+```
+
+#### 3. Pentagonal Table (5 Persons: 5 Corners or 5 Sides, Facing Centre)
+```xml
+<svg width="350" height="350" viewBox="0 0 400 400" style="width: 350px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <polygon points="200,90 309,169 268,298 132,298 91,169" fill="none" stroke="#00c6bf" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Pos 1 (Top Corner) -->
+  <line x1="200" y1="45" x2="200" y2="80" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="32" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_1</text>
+  <!-- Pos 2 (Top-Right Corner) -->
+  <line x1="345" y1="157" x2="315" y2="167" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="370" y="155" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_2</text>
+  <!-- Pos 3 (Bottom-Right Corner) -->
+  <line x1="295" y1="335" x2="273" y2="304" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="315" y="358" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_3</text>
+  <!-- Pos 4 (Bottom-Left Corner) -->
+  <line x1="105" y1="335" x2="127" y2="304" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="85" y="358" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_4</text>
+  <!-- Pos 5 (Top-Left Corner) -->
+  <line x1="55" y1="157" x2="85" y2="167" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="30" y="155" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_5</text>
+</svg>
+```
+
+#### 4. Hexagonal Table (6 Persons: 6 Corners or 6 Sides, Facing Centre)
+```xml
+<svg width="350" height="350" viewBox="0 0 400 400" style="width: 350px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <polygon points="200,80 310,145 310,255 200,320 90,255 90,145" fill="none" stroke="#00c6bf" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Pos 1 (Top Corner) -->
+  <line x1="200" y1="40" x2="200" y2="70" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="28" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_1</text>
+  <!-- Pos 2 (Top-Right Corner) -->
+  <line x1="345" y1="125" x2="318" y2="140" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="370" y="122" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_2</text>
+  <!-- Pos 3 (Bottom-Right Corner) -->
+  <line x1="345" y1="275" x2="318" y2="260" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="370" y="292" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_3</text>
+  <!-- Pos 4 (Bottom Corner) -->
+  <line x1="200" y1="360" x2="200" y2="330" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="388" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_4</text>
+  <!-- Pos 5 (Bottom-Left Corner) -->
+  <line x1="55" y1="275" x2="82" y2="260" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="30" y="292" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_5</text>
+  <!-- Pos 6 (Top-Left Corner) -->
+  <line x1="55" y1="125" x2="82" y2="140" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="30" y="122" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_6</text>
+</svg>
+```
+
+#### 5. Rectangular Table (6 or 8 Persons)
+```xml
+<svg width="350" height="350" viewBox="0 0 400 400" style="width: 350px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="80" y="120" width="240" height="160" rx="8" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <line x1="140" y1="75" x2="140" y2="110" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="140" y="62" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_1</text>
+  <line x1="260" y1="75" x2="260" y2="110" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="260" y="62" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_2</text>
+  <line x1="365" y1="200" x2="330" y2="200" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="382" y="208" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_3</text>
+  <line x1="260" y1="325" x2="260" y2="290" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="260" y="352" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_4</text>
+  <line x1="140" y1="325" x2="140" y2="290" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="140" y="352" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_5</text>
+  <line x1="35" y1="200" x2="70" y2="200" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="18" y="208" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">PERSON_6</text>
+</svg>
+```
+
+---
+
+### FEW-SHOT WORKED EXAMPLE 1 (Square Table — Final SVG Only):
+
+**Question**:
+E, F, G, H, Q, R, S and T are sitting around a square table facing the centre of the table. Some of them are sitting at the corners while some are sitting at the exact centre of the sides.
+Only three people sit between H and Q. H sits at the centre of one of the sides. E sits second to the left of Q. S sits second to the right of F. R sits at one of the corners and is not an immediate neighbor of Q. Only three people sit between S and T. R is not an immediate neighbor of G.
+Who sits fourth to the left of G?
+
+**Output Format**:
+
+Eight persons—E, F, G, H, Q, R, S, and T—are sitting around a square table facing the centre. Some sit at the corners while some sit at the exact centre of the sides.
+<ol>
+  <li>Only three people sit between H and Q.</li>
+  <li>H sits at the centre of one of the sides.</li>
+  <li>E sits second to the left of Q.</li>
+  <li>S sits second to the right of F.</li>
+  <li>R sits at one of the corners and is not an immediate neighbor of Q.</li>
+  <li>Only three people sit between S and T.</li>
+  <li>R is not an immediate neighbor of G.</li>
+</ol>
+
+<scratchpad>
+Square table, 8 persons, facing centre.
+Clockwise positions: 1=Top Centre, 2=Top-R Corner, 3=R Centre, 4=Bot-R Corner, 5=Bot Centre, 6=Bot-L Corner, 7=L Centre, 8=Top-L Corner.
+- H at side centre -> Pos 1: H.
+- 3 people between H and Q -> opposite -> Pos 5: Q.
+- E second to left of Q (clockwise +2) -> Pos 7: E.
+- R at corner, not neighbor of Q (4, 6) -> R is at 2 or 8.
+- Clues: S 2nd right of F (-2), S opposite T (4 seats). Corners are 2, 4, 6, 8.
+- If R is at 8: corners {2, 4, 6} free for S, F, T. F at 4 -> S at 2 (2nd right of F). T at 6 (opposite S).
+- Free seat for G is Pos 3. Check: R(8) and G(3) are NOT neighbors. Perfect!
+Final: Pos 1: H, Pos 2: S, Pos 3: G, Pos 4: F, Pos 5: Q, Pos 6: T, Pos 7: E, Pos 8: R.
+Question: Fourth to left of G(3) (clockwise +4) = Pos 7 = E.
+</scratchpad>
+
+<svg width="350" height="350" viewBox="0 0 400 400" style="width: 350px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="110" y="110" width="180" height="180" rx="8" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <!-- Pos 1 (Top Side Centre) -->
+  <line x1="200" y1="55" x2="200" y2="95" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="42" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">H</text>
+  <!-- Pos 2 (Top-Right Corner) -->
+  <line x1="330" y1="70" x2="300" y2="100" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="345" y="62" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">S</text>
+  <!-- Pos 3 (Right Side Centre) -->
+  <line x1="345" y1="200" x2="305" y2="200" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="370" y="208" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">G</text>
+  <!-- Pos 4 (Bottom-Right Corner) -->
+  <line x1="330" y1="330" x2="300" y2="300" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="345" y="352" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">F</text>
+  <!-- Pos 5 (Bottom Side Centre) -->
+  <line x1="200" y1="345" x2="200" y2="305" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="375" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">Q</text>
+  <!-- Pos 6 (Bottom-Left Corner) -->
+  <line x1="70" y1="330" x2="100" y2="300" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="55" y="352" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">T</text>
+  <!-- Pos 7 (Left Side Centre) -->
+  <line x1="55" y1="200" x2="95" y2="200" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="30" y="208" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">E</text>
+  <!-- Pos 8 (Top-Left Corner) -->
+  <line x1="70" y1="70" x2="100" y2="100" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="55" y="62" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">R</text>
+</svg>
+
+<p>Looking at the final arrangement, <b>E</b> sits fourth to the left of G.</p>
+<p>Hence, the correct answer is <b>"Option 2"</b>.</p>
+<co_index>2</co_index>
+
+---
+
+### FEW-SHOT WORKED EXAMPLE 2 (Triangular Table — Final SVG Only):
+
+**Question**:
+Six persons A, B, C, D, E, and F are sitting around a triangular table facing the centre. Three of them sit at the corners while three sit at the middle of the sides.
+A sits at one of the corners. B sits second to the right of A. C is an immediate neighbor of B. Only two people sit between C and E. D is not an immediate neighbor of A.
+Who sits to the immediate left of D?
+
+**Output Format**:
+
+Six persons—A, B, C, D, E, and F—are sitting around a triangular table facing the centre. Three of them sit at the corners while three sit at the middle of the sides.
+<ol>
+  <li>A sits at one of the corners.</li>
+  <li>B sits second to the right of A.</li>
+  <li>C is an immediate neighbor of B.</li>
+  <li>Only two people sit between C and E.</li>
+  <li>D is not an immediate neighbor of A.</li>
+</ol>
+
+<scratchpad>
+Triangular table, 6 persons, facing centre.
+Clockwise positions: 1=Top Corner, 2=Right Side, 3=Bot-R Corner, 4=Bot Side, 5=Bot-L Corner, 6=Left Side.
+- A at corner -> Pos 1: A.
+- B 2nd right of A (-2 anti-clockwise) -> Pos 5: B.
+- C neighbor of B (4 or 6). Two people between C and E -> C and E are opposite (+3).
+  If C=4 -> E=1 (occupied by A, invalid). If C=6 -> E=3 (Bot-R Corner).
+  Wait, Pos 4 opposite is Pos 1? In 6 seats: 1↔4, 2↔5, 3↔6.
+  If C=4 -> opposite is 1 (A). So C cannot be 4!
+  Therefore C = Pos 6 (Left Side), so E = Pos 3 (Bot-R Corner) or C=4 with E at 2?
+  Distance: 2 people between C and E = distance 3 (opposite).
+  If C=2 -> E=5 (B).
+  If C=6 -> opposite is 3 (free). So C = Pos 6, E = Pos 3.
+- D not neighbor of A (not 2, not 6). Remaining seats: 2 and 4.
+  Since D cannot be at 2 (neighbor of A), D = Pos 4 (Bot Side).
+  Remaining person F = Pos 2 (Right Side).
+Final: Pos 1: A, Pos 2: F, Pos 3: E, Pos 4: D, Pos 5: B, Pos 6: C.
+Question: Immediate left of D(4) (clockwise +1) = Pos 5 = B.
+</scratchpad>
+
+<svg width="350" height="350" viewBox="0 0 400 400" style="width: 350px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <polygon points="200,85 335,310 65,310" fill="none" stroke="#00c6bf" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Pos 1 (Top Corner) -->
+  <line x1="200" y1="40" x2="200" y2="75" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="28" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">A</text>
+  <!-- Pos 2 (Right Side Centre) -->
+  <line x1="310" y1="175" x2="277" y2="195" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="335" y="172" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">F</text>
+  <!-- Pos 3 (Bottom-Right Corner) -->
+  <line x1="365" y1="345" x2="338" y2="318" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="375" y="368" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">E</text>
+  <!-- Pos 4 (Bottom Side Centre) -->
+  <line x1="200" y1="355" x2="200" y2="320" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="380" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">D</text>
+  <!-- Pos 5 (Bottom-Left Corner) -->
+  <line x1="35" y1="345" x2="62" y2="318" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="25" y="368" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">B</text>
+  <!-- Pos 6 (Left Side Centre) -->
+  <line x1="90" y1="175" x2="123" y2="195" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="65" y="172" font-size="22" font-weight="bold" fill="#00c6bf" text-anchor="middle">C</text>
+</svg>
+
+<p>Looking at the final arrangement, <b>B</b> sits to the immediate left of D.</p>
+<p>Hence, the correct answer is <b>"Option 3"</b>.</p>
+<co_index>3</co_index>

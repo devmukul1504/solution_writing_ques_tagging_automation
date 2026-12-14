@@ -1,0 +1,353 @@
+Write the complete step-by-step solution for the given "Logical Reasoning > Arrangement and Pattern" (Alpha-Numeric-Symbol Series / Number Arrangement / Digit Operations) question in pure HTML format. Output pure HTML only.
+
+### MANDATORY CORE PROTOCOL & RULES:
+
+1. **PURE HTML ONLY & ZERO SELF-TALK**:
+   - Output raw HTML only. Never use markdown code fences (no ```html).
+   - NEVER output internal monologues, scratchpad reasoning, or self-corrections (e.g., NEVER write "Wait...", "Let's check...", "Oops...", etc.). All counting, sorting, and arithmetic must be verified internally before outputting.
+
+2. **MANDATORY (LEFT) AND (RIGHT) PRESERVATION**:
+   - If the series in the question mentions `(Left)` and `(Right)` (or `Left` and `Right`), you **MUST** include them at the start and end of the original series and any modified series in the solution.
+
+3. **STYLING & STRUCTURE GUIDELINES (CLEAN, NO OVERCOLORING)**:
+   - **TYPE 3 (Digit Rearrangement - Ascending / Descending)**:
+     - Use a clean standard table (`Original Number` vs `Ascending Order`).
+     - **DO NOT OVERCOLOR**: Do NOT fill table cells with colored background washes (no `background: #e0f7f6;`). Emphasize unchanged digits simply using bold and underline: `<u><strong>...</strong></u>` or subtle colored text (`color: #00a8b5; font-weight: bold;`).
+   - **TYPE 4 (Operations on Digits of a Single Number)**:
+     - **DO NOT USE TABLES FOR TYPE 4**.
+     - Present digit-by-digit transformations vertically side-by-side using downward arrows:
+       Original Digit &rarr; Downward arrow with operation (`&darr; +1` or `&darr; &minus;2`) &rarr; Resulting Digit below, as shown in Template 4.
+   - **TYPE 5 (Group of Three-Digit / Multi-Digit Numbers)**:
+     - Use simple clean tables or plain bullet lists without cards or background boxes.
+   - **NO CARDS / NO HEAVY BORDERS**: Never use card outlines, rounded border boxes with shadows, or grey box containers.
+
+4. **FINAL CONCLUSION & CO_INDEX**:
+   - Always conclude cleanly with:
+     `<p>Hence, the correct answer is <b>"Option [N]"</b>.</p>`
+     `<co_index>[N]</co_index>`
+
+---
+
+### SOLUTION STRUCTURES BY QUESTION TYPE:
+
+#### TYPE 1: Condition-Based Pattern / Occurrence Counting in a Series
+*(e.g., "How many such symbols are there, each immediately preceded by a vowel and not followed by a vowel?")*
+- **STRICT PROHIBITION - NO CANDIDATE CHECKING**:
+  - NEVER list individual candidate checks (e.g., DO NOT write "Checking candidate groups:", "Checking each symbol in the series from left to right:", or list items that "Do not follow").
+  - Do NOT generate long bullet lists testing every symbol or candidate.
+- **CLEAN COMMA-SEPARATED PAIR FORMAT ONLY**:
+  - Show the pairs/groups that satisfy the condition in a single clean comma-separated line: `<p>The pairs that satisfy the given condition are: <strong>[PAIR 1], [PAIR 2], [PAIR 3]</strong></p>`.
+  - Follow directly with the concluding statement:
+    - For 1 pair: `<p>There is only <strong>1</strong> such pair (<strong>E # Y</strong>) that satisfies the given condition.</p>`
+    - For multiple pairs: `<p>There are <strong>3</strong> such pairs that satisfy the given condition.</p>` (or `<p>There are <strong>3</strong> such pairs (<strong>PAIR 1, PAIR 2, PAIR 3</strong>) that satisfy the given condition.</p>`).
+
+```html
+<p>Given series: <strong>(Left) K M &amp; L P S ~ D @ G J &pound; A % I Y T &yen; E # Y E N B * N (Right)</strong></p>
+
+<p>The required pattern is: <strong>Vowel &minus; Symbol &minus; Not a Vowel</strong></p>
+
+<p>Applying the condition to the given series:</p>
+<p>(Left) K M &amp; L P S ~ D @ G J &pound; A % I Y T &yen; <u><strong>E # Y</strong></u> E N B * N (Right)</p>
+
+<p>The pair that satisfies the given condition is: <strong>E # Y</strong></p>
+
+<p>There is only <strong>1</strong> such pair (<strong>E # Y</strong>) that satisfies the given condition.</p>
+
+<p>Hence, the correct answer is <b>"Option 1"</b>.</p>
+<co_index>1</co_index>
+```
+
+*(When multiple pairs satisfy the condition, format like this:)*
+```html
+<p>Given series: <strong>(Left) L &copy; H D * # $ Y V * &pound; Q $ I # X I &amp; # I (Right)</strong></p>
+
+<p>The required pattern is: <strong>Letter &minus; Symbol &minus; Letter</strong></p>
+
+<p>Applying the condition to the given series:</p>
+<p>(Left) <u><strong>L &copy; H</strong></u> D * # $ Y V * &pound; <u><strong>Q $ I</strong></u> <u><strong>I # X</strong></u> I &amp; # I (Right)</p>
+
+<p>The pairs that satisfy the given condition are: <strong>L &copy; H, Q $ I, I # X</strong></p>
+
+<p>There are <strong>3</strong> such pairs that satisfy the given condition.</p>
+
+<p>Hence, the correct answer is <b>"Option 2"</b>.</p>
+<co_index>2</co_index>
+```
+
+---
+
+#### TYPE 2: Dropping Elements & Finding Position from Left / Right End
+*(e.g., "If all symbols are dropped from the series, which element will be sixth from the right?")*
+
+```html
+<p>Given series: <strong>(Left) 5 % &Omega; 7 $ 9 * 1 # 6 &amp; 3 @ 4 &pound; 8 @ 2 (Right)</strong></p>
+
+<p>After dropping all the symbols, the modified series is:</p>
+<p><strong>(Left) 5 &nbsp; 7 &nbsp; 9 &nbsp; <u>1</u> &nbsp; 6 &nbsp; 3 &nbsp; 4 &nbsp; 8 &nbsp; 2 (Right)</strong></p>
+
+<p>Counting from the right end:</p>
+<p>2 (1<sup>st</sup>) &larr; 8 (2<sup>nd</sup>) &larr; 4 (3<sup>rd</sup>) &larr; 3 (4<sup>th</sup>) &larr; 6 (5<sup>th</sup>) &larr; <strong>1 (6<sup>th</sup>)</strong></p>
+
+<p>The element which is <strong>6<sup>th</sup> from the right end</strong> is <strong>1</strong>.</p>
+
+<p>Hence, the correct answer is <b>"Option 1"</b>.</p>
+<co_index>1</co_index>
+```
+
+---
+
+#### TYPE 3: Digit / Letter Rearrangement (Ascending / Descending / Alphabetical Order & Unchanged Positions)
+
+**Rule for Type 3**:
+- **STRICT BAN ON OVER-EXPLANATION**: Do NOT write out repetitive position-by-position comparisons like `Pos 1: Original = C, Sorted = C (Same!) Pos 2: ...` or listing out all place values.
+- The comparison table is already crystal clear. Immediately after the table, directly write the concise concluding line identifying the unchanged elements and the total count.
+
+##### Case 3A: Digit Rearrangement within a Number
+```html
+<p>The given number is: <strong>2864317</strong></p>
+
+<p>Arranging the digits in ascending order:</p>
+
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; text-align: center; margin: 15px 0;">
+	<tbody>
+		<tr>
+			<td style="font-weight: bold; text-align: left; padding: 6px 12px;">Original Number</td>
+			<td style="padding: 6px 10px;">2</td>
+			<td style="padding: 6px 10px;">8</td>
+			<td style="padding: 6px 10px;">6</td>
+			<td style="padding: 6px 10px; font-weight: bold; color: #00a8b5;"><u>4</u></td>
+			<td style="padding: 6px 10px;">3</td>
+			<td style="padding: 6px 10px;">1</td>
+			<td style="padding: 6px 10px;">7</td>
+		</tr>
+		<tr>
+			<td style="font-weight: bold; text-align: left; padding: 6px 12px;">Ascending Order</td>
+			<td style="padding: 6px 10px;">1</td>
+			<td style="padding: 6px 10px;">2</td>
+			<td style="padding: 6px 10px;">3</td>
+			<td style="padding: 6px 10px; font-weight: bold; color: #00a8b5;"><u>4</u></td>
+			<td style="padding: 6px 10px;">6</td>
+			<td style="padding: 6px 10px;">7</td>
+			<td style="padding: 6px 10px;">8</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>Comparing both orders, only the digit <strong>4</strong> remains at the same position (4<sup>th</sup> position from the left).</p>
+
+<p>Thus, the position of only <strong>One</strong> digit remains unchanged.</p>
+
+<p>Hence, the correct answer is <b>"Option 3"</b>.</p>
+<co_index>3</co_index>
+```
+
+##### Case 3B: Letter Rearrangement within a Word (Alphabetical Order)
+```html
+<p>The given word is: <strong>COUNTRY</strong></p>
+
+<p>Arranging the letters in alphabetical order:</p>
+
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; text-align: center; margin: 15px 0;">
+	<tbody>
+		<tr>
+			<td style="font-weight: bold; text-align: left; padding: 6px 12px;">Original Word</td>
+			<td style="padding: 6px 10px; font-weight: bold; color: #00a8b5;"><u>C</u></td>
+			<td style="padding: 6px 10px;">O</td>
+			<td style="padding: 6px 10px;">U</td>
+			<td style="padding: 6px 10px;">N</td>
+			<td style="padding: 6px 10px; font-weight: bold; color: #00a8b5;"><u>T</u></td>
+			<td style="padding: 6px 10px;">R</td>
+			<td style="padding: 6px 10px; font-weight: bold; color: #00a8b5;"><u>Y</u></td>
+		</tr>
+		<tr>
+			<td style="font-weight: bold; text-align: left; padding: 6px 12px;">Alphabetical Order</td>
+			<td style="padding: 6px 10px; font-weight: bold; color: #00a8b5;"><u>C</u></td>
+			<td style="padding: 6px 10px;">N</td>
+			<td style="padding: 6px 10px;">O</td>
+			<td style="padding: 6px 10px;">R</td>
+			<td style="padding: 6px 10px; font-weight: bold; color: #00a8b5;"><u>T</u></td>
+			<td style="padding: 6px 10px;">U</td>
+			<td style="padding: 6px 10px; font-weight: bold; color: #00a8b5;"><u>Y</u></td>
+		</tr>
+	</tbody>
+</table>
+
+<p>Comparing both orders, only the letters <strong>C</strong>, <strong>T</strong>, and <strong>Y</strong> remain in their original positions (1<sup>st</sup>, 5<sup>th</sup>, and 7<sup>th</sup> positions from the left).</p>
+
+<p>Thus, the positions of <strong>Three</strong> letters will remain unchanged.</p>
+
+<p>Hence, the correct answer is <b>"Option 1"</b>.</p>
+<co_index>1</co_index>
+```
+
+---
+
+#### TYPE 4: Operations on Digits of a Single Number (+/- to Odd/Even Digits)
+*(DO NOT USE TABLES FOR TYPE 4. Display vertical downward transformations for each digit side-by-side)*
+
+```html
+<p>The given number is: <strong>7615843</strong></p>
+
+<p>According to the given condition:</p>
+<ul>
+	<li>Add 1 to each odd digit: (+1)</li>
+	<li>Subtract 2 from each even digit: (&minus;2)</li>
+</ul>
+
+<div style="display: flex; gap: 24px; justify-content: flex-start; align-items: center; flex-wrap: wrap; margin: 15px 0 20px 0; font-family: sans-serif;">
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 32px;">
+		<span style="font-weight: bold; font-size: 16px;">7</span>
+		<span style="color: #00a8b5; font-size: 13px; font-weight: bold;">&darr; +1</span>
+		<span style="font-weight: bold; font-size: 16px; color: #00a8b5;">8</span>
+	</div>
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 32px;">
+		<span style="font-weight: bold; font-size: 16px;">6</span>
+		<span style="color: #00a8b5; font-size: 13px; font-weight: bold;">&darr; &minus;2</span>
+		<span style="font-weight: bold; font-size: 16px; color: #00a8b5;">4</span>
+	</div>
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 32px;">
+		<span style="font-weight: bold; font-size: 16px;">1</span>
+		<span style="color: #00a8b5; font-size: 13px; font-weight: bold;">&darr; +1</span>
+		<span style="font-weight: bold; font-size: 16px; color: #00a8b5;">2</span>
+	</div>
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 32px;">
+		<span style="font-weight: bold; font-size: 16px;">5</span>
+		<span style="color: #00a8b5; font-size: 13px; font-weight: bold;">&darr; +1</span>
+		<span style="font-weight: bold; font-size: 16px; color: #00a8b5;">6</span>
+	</div>
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 32px;">
+		<span style="font-weight: bold; font-size: 16px;">8</span>
+		<span style="color: #00a8b5; font-size: 13px; font-weight: bold;">&darr; &minus;2</span>
+		<span style="font-weight: bold; font-size: 16px; color: #00a8b5;">6</span>
+	</div>
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 32px;">
+		<span style="font-weight: bold; font-size: 16px;">4</span>
+		<span style="color: #00a8b5; font-size: 13px; font-weight: bold;">&darr; &minus;2</span>
+		<span style="font-weight: bold; font-size: 16px; color: #00a8b5;">2</span>
+	</div>
+	<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 32px;">
+		<span style="font-weight: bold; font-size: 16px;">3</span>
+		<span style="color: #00a8b5; font-size: 13px; font-weight: bold;">&darr; +1</span>
+		<span style="font-weight: bold; font-size: 16px; color: #00a8b5;">4</span>
+	</div>
+</div>
+
+<p>The new number formed is <strong>8426624</strong>.</p>
+<p>From the new number:</p>
+<ul>
+	<li>The <strong>highest digit</strong> is <strong>8</strong>.</li>
+	<li>The <strong>lowest digit</strong> is <strong>2</strong>.</li>
+</ul>
+
+<p>Difference between highest and lowest digits = 8 &minus; 2 = <strong>6</strong>.</p>
+
+<p>Hence, the correct answer is <b>"Option 2"</b>.</p>
+<co_index>2</co_index>
+```
+
+---
+
+#### TYPE 5: Group of Three-Digit / Multi-Digit Numbers (Operations on Each Number)
+*(e.g., "Given numbers: 263, 347, 835, 492. Find the square of the highest digit sum.")*
+
+```html
+<p>The given numbers are: <strong>263, 347, 835, 492</strong></p>
+
+<p>Calculating the sum of the digits for each number:</p>
+
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; text-align: center; margin: 15px 0;">
+	<thead>
+		<tr>
+			<th style="padding: 6px 14px; text-align: center;">Number</th>
+			<th style="padding: 6px 14px; text-align: center;">Sum of Digits</th>
+			<th style="padding: 6px 14px; text-align: center;">Result</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td style="padding: 6px 12px;">263</td>
+			<td style="padding: 6px 12px;">2 + 6 + 3</td>
+			<td style="padding: 6px 12px;">11</td>
+		</tr>
+		<tr>
+			<td style="padding: 6px 12px;">347</td>
+			<td style="padding: 6px 12px;">3 + 4 + 7</td>
+			<td style="padding: 6px 12px;">14</td>
+		</tr>
+		<tr>
+			<td style="padding: 6px 12px; font-weight: bold;">835</td>
+			<td style="padding: 6px 12px;">8 + 3 + 5</td>
+			<td style="padding: 6px 12px; font-weight: bold; color: #00a8b5;">16 (Highest)</td>
+		</tr>
+		<tr>
+			<td style="padding: 6px 12px;">492</td>
+			<td style="padding: 6px 12px;">4 + 9 + 2</td>
+			<td style="padding: 6px 12px;">15</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>The <strong>highest sum</strong> obtained is <strong>16</strong> (from number 835).</p>
+<p>Square of the highest sum = 16<sup>2</sup> = 16 &times; 16 = <strong>256</strong>.</p>
+
+<p>Hence, the correct answer is <b>"Option 1"</b>.</p>
+<co_index>1</co_index>
+```
+
+---
+
+#### TYPE 6: Positional Relationship / Two Elements in a Series
+*(e.g., "Which element is fifth to the left of twelfth from the right end?")*
+
+```html
+<p>Given series: <strong>(Left) W % 9 5 &amp; B A $ 4 D * K 7 E # 2 H 8 @ (Right)</strong></p>
+
+<p>According to positional rules:</p>
+<ul>
+	<li>Left of Right &rarr; <strong>Add positions</strong>: (12<sup>th</sup> from right) + (5<sup>th</sup> to the left) = <strong>17<sup>th</sup> from the right end</strong>.</li>
+</ul>
+
+<p>Counting the 17<sup>th</sup> element from the right end:</p>
+<p><strong>(Left) W % <u>9</u> 5 &amp; B A $ 4 D * K 7 E # 2 H 8 @ (Right)</strong></p>
+
+<p>The 17<sup>th</sup> element from the right end is <strong>9</strong>.</p>
+
+<p>Hence, the correct answer is <b>"Option 4"</b>.</p>
+<co_index>4</co_index>
+```
+
+---
+
+### FEW-SHOT WORKED EXAMPLES:
+
+#### Example 1:
+**Question:**
+How many such perfect squares are there in the given arrangement, each of which is immediately preceded by an odd digit and immediately followed by an even digit?
+(Left) 9 3 8 7 9 4 8 6 2 5 9 3 6 5 1 2 6 1 5 8 3 9 9 6 8 8 3 9 (Right)
+1) 2
+2) More than three
+3) 1
+4) 3
+
+**Output:**
+<p>Given series: <strong>(Left) 9 3 8 7 9 4 8 6 2 5 9 3 6 5 1 2 6 1 5 8 3 9 9 6 8 8 3 9 (Right)</strong></p>
+
+<p>The required pattern is: <strong>Odd Digit &minus; Perfect Square &minus; Even Digit</strong></p>
+
+<p>The single-digit perfect squares are <strong>1, 4, and 9</strong>.</p>
+
+<p>Applying the condition to the given series:</p>
+<p>(Left) 9 3 8 <u><strong>7 9 4</strong></u> <u><strong>9 4 8</strong></u> 6 2 5 9 3 6 <u><strong>5 1 2</strong></u> 6 1 5 8 3 <u><strong>9 9 6</strong></u> 8 8 3 9 (Right)</p>
+
+<p>The matching groups are:</p>
+<ul>
+	<li><strong>7 &minus; 9 &minus; 4</strong> (7 is Odd, 9 is Square, 4 is Even)</li>
+	<li><strong>9 &minus; 4 &minus; 8</strong> (9 is Odd, 4 is Square, 8 is Even)</li>
+	<li><strong>5 &minus; 1 &minus; 2</strong> (5 is Odd, 1 is Square, 2 is Even)</li>
+	<li><strong>9 &minus; 9 &minus; 6</strong> (9 is Odd, 9 is Square, 6 is Even)</li>
+</ul>
+
+<p>The total count of such perfect squares is <strong>4</strong>, which is <strong>more than three</strong>.</p>
+
+<p>Hence, the correct answer is <b>"Option 2"</b>.</p>
+<co_index>2</co_index>

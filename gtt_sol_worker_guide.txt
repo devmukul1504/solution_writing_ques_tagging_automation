@@ -1,0 +1,43 @@
+================================================================================
+GTT SOLUTION & TAGGING WORKER (gtt_sol_worker.py)
+================================================================================
+
+1. OVERVIEW
+   This script automates the process of Global Target Tagging (GTT) and 
+   Solution Generation for questions fetched from the Testbook LMS. It operates
+   as a background worker that polls a specific Google Sheet, processes rows
+   marked as "pending", and pushes updates directly back to the LMS.
+
+2. CORE FEATURES
+   - GTT Classification: Classifies questions under appropriate GTT taxonomies 
+     (Subjects, Chapters, Topics, etc.) using Gemini.
+   - Solution Generation: Generates, verifies, and uploads detailed explanations 
+     for questions.
+   - Smart Reverse Translation Filtering: Detects non-English content in 
+     English subjects/targets (excluding regional language subjects) and flags 
+     them for reverse translation, preventing incorrect solution generations.
+   - Double-spelling Support: Correctly maps both Devanagari spelling variants 
+     ("हिन्दी" and "हिंदी") for Hindi language classification.
+   - Google Sheet Polling: Listens for "pending" task rows and writes execution
+     logs, API cost/token counts, and statuses back to the sheet.
+
+3. CONFIGURATION FILE (.env)
+   Before running the script, make sure a `.env` file exists in the directory:
+   -----------------------------------------------------------------------------
+   GOOGLE_API_KEYS=AIzaSy... , AIzaSy... (Comma-separated list of Gemini API Keys)
+   LMS_USERNAME=your_lms_email
+   LMS_PASSWORD=your_lms_password
+   -----------------------------------------------------------------------------
+
+4. HOW TO RUN THE SCRIPT
+   - Open terminal/command prompt.
+   - Navigate to the project directory:
+     cd "c:\Users\TESTBOOK\Desktop\GTT Sol Worker 2.0 - 20-07"
+   - Run the script:
+     python gtt_sol_worker.py
+
+5. SHEET CONFIGURATION (in gtt_sol_worker.py)
+   Inside the script, the sheet is identified by these two constants:
+   - SHEET_ID (Line 45): The unique Google Spreadsheet ID.
+   - SHEET_NAME_GTT (Line 46): The name of the tab sheet (e.g. "Sol & Gtt - July").
+================================================================================

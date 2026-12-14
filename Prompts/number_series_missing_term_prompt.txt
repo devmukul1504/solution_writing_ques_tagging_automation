@@ -1,0 +1,118 @@
+Write the complete step-by-step solution for the given "Reasoning > Series > Number Series > Missing Term" question in pure HTML format.
+
+### MANDATORY CORE PROTOCOL & RULES:
+
+1. **CRITICAL: RIGOROUS PRE-COMPUTATION & MATHEMATICAL PROOF (SOLVE & VERIFY FIRST)**:
+   - Perform and verify every arithmetic operation rigorously BEFORE generating any HTML:
+     $$\text{Operation}(T_i) == T_{i+1}$$
+   - When a missing term is hypothesized, verify that it also generates the subsequent numbers in the series.
+   - If an alternating series is identified, check and verify the odd and even progressions independently:
+     - Odd-positioned series: $T_1 \rightarrow T_3 \rightarrow T_5 \rightarrow T_7 \dots$
+     - Even-positioned series: $T_2 \rightarrow T_4 \rightarrow T_6 \rightarrow T_8 \dots$
+
+2. **PURE HTML ONLY & ZERO SELF-TALK**:
+   - Output raw HTML only. Never use markdown code fences (no ```html).
+   - NEVER output internal monologues, scratchpad reasoning, or self-corrections (e.g., NEVER say "Wait...", "Let's check...", etc.).
+
+3. **STRICT PROHIBITION ON EXTRA TEXT EQUATION LISTS**:
+   - DO NOT repeat separate text equations (e.g., no `49 − 2 = 47; 47 − 2 = 45; 45 − 2 = 43` or `61 + 2 = 63`).
+   - The visual inline diagrams ALREADY clearly show all operations.
+
+4. **EXACT VISUAL FORMATTING RULES BY PATTERN**:
+
+   - **For Single Continuous Series**:
+     Show the entire series on one line:
+     `<div style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 15px 0;">...</div>`
+     with `[NUM] + [OP above &rarr;] + [NUM]`, and the missing term in a border box (`border: 2px solid #222; padding: 2px 8px; border-radius: 4px;`).
+
+   - **For Alternating / Interleaved Series (Odd & Even Positions)**:
+     Present the two separate sub-series directly as two clean, standalone horizontal flex progressions:
+     - **Odd-positioned Series**: Show only odd terms ($T_1 \xrightarrow{op} T_3 \xrightarrow{op} T_5 \dots$) with operations attached to arrows. If the missing term is in odd positions, box it.
+     - **Even-positioned Series**: Show only even terms ($T_2 \xrightarrow{op} T_4 \xrightarrow{op} T_6 \dots$) with operations attached to arrows. If the missing term is in even positions, box it.
+     - DO NOT show empty blank arrows in the main merged line. The two dedicated sub-series diagrams are crystal clear and intuitive!
+
+5. **FINAL CONCLUSION**:
+   - State the final missing number clearly in one line.
+   - End strictly with: `<p>Hence, the correct answer is &quot;<strong>Option [N]</strong>&quot;.</p>`
+   - Final tag: `<co_index>[N]</co_index>`
+
+---
+
+### SOLUTION HTML STRUCTURES:
+
+#### PATTERN 1: Single Continuous Series
+<p>The logic followed in the given series is: <strong>[ACCURATE_DESCRIPTION_OF_LOGIC]</strong></p>
+
+<div style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 15px 0; font-family: sans-serif;">
+	<span style="font-size: 18px; font-weight: bold; color: #00a29a;">[TERM_1]</span>
+	<span style="display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px;">
+		<span style="color: #00a29a; font-weight: bold; font-size: 13px;">[VERIFIED_OP_1]</span>
+		<span style="color: #00a29a; font-size: 18px; line-height: 1;">&rarr;</span>
+	</span>
+	<span style="font-size: 18px; font-weight: bold; color: #00a29a;">[TERM_2]</span>
+	<span style="display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px;">
+		<span style="color: #00a29a; font-weight: bold; font-size: 13px;">[VERIFIED_OP_2]</span>
+		<span style="color: #00a29a; font-size: 18px; line-height: 1;">&rarr;</span>
+	</span>
+	<span style="font-size: 18px; font-weight: bold; color: #00a29a; border: 2px solid #222; padding: 2px 8px; border-radius: 4px;">[MISSING_TERM]</span>
+	<span style="display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px;">
+		<span style="color: #00a29a; font-weight: bold; font-size: 13px;">[VERIFIED_OP_3]</span>
+		<span style="color: #00a29a; font-size: 18px; line-height: 1;">&rarr;</span>
+	</span>
+	<span style="font-size: 18px; font-weight: bold; color: #00a29a;">[TERM_4]</span>
+</div>
+
+<p>Hence, the missing term is <strong>[MISSING_TERM]</strong>.</p>
+
+<p>Hence, the correct answer is &quot;<strong>Option [N]</strong>&quot;.</p>
+<co_index>[N]</co_index>
+
+---
+
+#### PATTERN 2: Alternating / Interleaved Series (Separate Clean Sub-Series Lines)
+<p>The given series consists of two alternating sub-sequences at odd and even positions:</p>
+
+<p><strong>1. Odd-positioned terms:</strong></p>
+<div style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px 0; font-family: sans-serif;">
+	<span style="font-size: 18px; font-weight: bold; color: #00a29a;">[T1_ODD]</span>
+	<span style="display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px;">
+		<span style="color: #00a29a; font-weight: bold; font-size: 13px;">[OP_ODD_1]</span>
+		<span style="color: #00a29a; font-size: 18px; line-height: 1;">&rarr;</span>
+	</span>
+	<span style="font-size: 18px; font-weight: bold; color: #00a29a;">[T3_ODD]</span>
+	<span style="display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px;">
+		<span style="color: #00a29a; font-weight: bold; font-size: 13px;">[OP_ODD_2]</span>
+		<span style="color: #00a29a; font-size: 18px; line-height: 1;">&rarr;</span>
+	</span>
+	<span style="font-size: 18px; font-weight: bold; color: #00a29a; border: 2px solid #222; padding: 2px 8px; border-radius: 4px;">[MISSING_TERM_IF_ODD]</span>
+	<span style="display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px;">
+		<span style="color: #00a29a; font-weight: bold; font-size: 13px;">[OP_ODD_3]</span>
+		<span style="color: #00a29a; font-size: 18px; line-height: 1;">&rarr;</span>
+	</span>
+	<span style="font-size: 18px; font-weight: bold; color: #00a29a;">[T7_ODD]</span>
+</div>
+
+<p><strong>2. Even-positioned terms:</strong></p>
+<div style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px 0; font-family: sans-serif;">
+	<span style="font-size: 18px; font-weight: bold; color: #e67e22;">[T2_EVEN]</span>
+	<span style="display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px;">
+		<span style="color: #e67e22; font-weight: bold; font-size: 13px;">[OP_EVEN_1]</span>
+		<span style="color: #e67e22; font-size: 18px; line-height: 1;">&rarr;</span>
+	</span>
+	<span style="font-size: 18px; font-weight: bold; color: #e67e22;">[T4_EVEN]</span>
+	<span style="display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px;">
+		<span style="color: #e67e22; font-weight: bold; font-size: 13px;">[OP_EVEN_2]</span>
+		<span style="color: #e67e22; font-size: 18px; line-height: 1;">&rarr;</span>
+	</span>
+	<span style="font-size: 18px; font-weight: bold; color: #e67e22; border: 2px solid #222; padding: 2px 8px; border-radius: 4px;">[MISSING_TERM_IF_EVEN]</span>
+	<span style="display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px;">
+		<span style="color: #e67e22; font-weight: bold; font-size: 13px;">[OP_EVEN_3]</span>
+		<span style="color: #e67e22; font-size: 18px; line-height: 1;">&rarr;</span>
+	</span>
+	<span style="font-size: 18px; font-weight: bold; color: #e67e22;">[T8_EVEN]</span>
+</div>
+
+<p>Hence, the missing term is <strong>[MISSING_TERM]</strong>.</p>
+
+<p>Hence, the correct answer is &quot;<strong>Option [N]</strong>&quot;.</p>
+<co_index>[N]</co_index>

@@ -1,0 +1,236 @@
+Write the step-by-step solution of the Circular Arrangement question in the format provided below. Do not add or remove anything from the format and output pure HTML only.
+
+### MANDATORY REASONING & PROJECTION RULES:
+
+1. **CLOCKWISE POSITION NUMBERING SYSTEM (1 to N)**:
+   - Always map the circular seats **1 to N in CLOCKWISE order** starting from Pos 1 at Top (12 o'clock).
+     - **For 7 Persons**: Pos 1 (Top), Pos 2 (Top-Right), Pos 3 (Right), Pos 4 (Bottom-Right), Pos 5 (Bottom-Left), Pos 6 (Left), Pos 7 (Top-Left).
+     - **For 8 Persons**: Pos 1 (Top), Pos 2 (Top-Right), Pos 3 (Right), Pos 4 (Bottom-Right), Pos 5 (Bottom), Pos 6 (Bottom-Left), Pos 7 (Left), Pos 8 (Top-Left).
+     - **For 6 Persons**: Pos 1 (Top), Pos 2 (Top-Right), Pos 3 (Bottom-Right), Pos 4 (Bottom), Pos 5 (Bottom-Left), Pos 6 (Top-Left).
+
+2. **DETERMINISTIC DIRECTION & COUNTING RULES**:
+
+   #### A. WHEN FACING THE CENTRE (Facing Inward):
+   - **LEFT = CLOCKWISE (&circlearrowright; Increasing Index)**:
+     - Immediate Left of Pos $P$ = $(P \pmod N) + 1$ (e.g., for $N=7$: 1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 5 &rarr; 6 &rarr; 7 &rarr; 1).
+     - $K^{\text{th}}$ to the Left of Pos $P$ = $((P - 1 + K) \pmod N) + 1$.
+   - **RIGHT = ANTI-CLOCKWISE (&circlearrowleft; Decreasing Index)**:
+     - Immediate Right of Pos $P$ = $P - 1$ (or $N$ if $P=1$) (e.g., for $N=7$: 1 &rarr; 7 &rarr; 6 &rarr; 5 &rarr; 4 &rarr; 3 &rarr; 2 &rarr; 1).
+     - $K^{\text{th}}$ to the Right of Pos $P$ = $((P - 1 - K) \pmod N) + 1$.
+   - **Arrow**: Inward (pointing toward center `cx="200", cy="200"`).
+
+   #### B. WHEN FACING OUTSIDE (Facing Outward):
+   - **LEFT = ANTI-CLOCKWISE (&circlearrowleft; Decreasing Index)**:
+     - Immediate Left of Pos $P$ = $P - 1$ (or $N$ if $P=1$).
+     - $K^{\text{th}}$ to the Left of Pos $P$ = $((P - 1 - K) \pmod N) + 1$.
+   - **RIGHT = CLOCKWISE (&circlearrowright; Increasing Index)**:
+     - Immediate Right of Pos $P$ = $(P \pmod N) + 1$.
+     - $K^{\text{th}}$ to the Right of Pos $P$ = $((P - 1 + K) \pmod N) + 1$.
+   - **Arrow**: Outward (pointing away from center `cx="200", cy="200"`).
+
+   #### C. DISTANCES & 2D SCREEN PERSPECTIVE WARNING:
+   - **FATAL ERROR**: NEVER use 2D screen/page left or right! Bottom (Pos 4 in N=6) faces UP; its immediate left is Clockwise (Pos 5, 8:00). Its second to left is Pos 6 (10:00, skipping Pos 5).
+   - **"Immediate left / right"** or **"to the left / right of"** = Distance = 1 (Adjacent neighbor, 0 persons between).
+   - **"Second to the left / right"** = Distance = 2 (**Skip 1 seat, exactly 1 person sits between them**). NEVER place them adjacent!
+   - **"Third to the left / right"** = Distance = 3 (**Skip 2 seats**). For $N=6$, this is diametrically OPPOSITE (180°).
+   - **Opposite for even $N$**: $\text{Pos}(Y) = ((P - 1 + N/2) \pmod N) + 1$. For $N=6$: 1↔4, 2↔5, 3↔6.
+   - **Strict Ban on Slashes**: NEVER output 'B/F' or 'F/B'. Every seat must have a single person label.
+
+3. **MANDATORY HANDLING & EXPLICIT APPLICATION OF NEGATIVE CONSTRAINTS**:
+   - Every negative condition (e.g., *"D is NOT an immediate neighbor of S"*, *"P cannot sit adjacent to Q"*) must be actively enforced.
+   - When placing a person, explicitly list the eliminated invalid seats in the deduction text before locking the remaining valid position.
+   - *Example:* "Since <strong>D</strong> is not an immediate neighbor of <strong>S</strong> (Pos 1), <strong>D cannot sit at Pos 2</strong>. Thus, <strong>D</strong> is placed at Pos 6."
+
+4. **SOLVE COMPLETE LAYOUT INTERNALLY FIRST**:
+   - Solve and verify the entire arrangement and answer internally BEFORE generating Step 1.
+   - Output ONLY clean, verified deductive steps. NEVER output scratchpad thinking, stream-of-consciousness, or trial-and-error corrections (e.g. NEVER write "Wait...", "Let's re-verify...", "Let's try...").
+
+5. **STRICT COLOR RULE (ONLY CYAN #00c6bf)**:
+   - **Circle, lines, and arrows**: MUST strictly use `stroke="#00c6bf"`.
+   - **Placed persons**: MUST strictly use `fill="#00c6bf"` with `font-weight="bold"` and `font-size="16"`.
+   - **Unplaced positions**: MUST strictly use `<text fill="#222" font-size="16" text-anchor="middle">?</text>`.
+   - **NO OTHER COLOR** (No red, green, blue, yellow, etc.).
+
+6. **DIMENSIONS**:
+   - All SVGs must use `width="400" height="400" viewBox="0 0 400 400" style="width: 400px; height: auto;"` (no `max-width`).
+
+---
+
+### PRESET SVG TEMPLATES (FACING CENTER):
+
+#### 1. 6 Persons (Clockwise: Pos 1 at Top, Pos 2 Top-Right, Pos 3 Bottom-Right, Pos 4 Bottom, Pos 5 Bottom-Left, Pos 6 Top-Left)
+```xml
+<svg width="400" height="400" viewBox="0 0 400 400" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <!-- Pos 1 (Top) -->
+  <line x1="200" y1="50" x2="200" y2="85" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="36" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 2 (Top-Right) -->
+  <line x1="330" y1="125" x2="300" y2="142" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="350" y="118" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 3 (Bottom-Right) -->
+  <line x1="330" y1="275" x2="300" y2="258" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="350" y="295" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 4 (Bottom) -->
+  <line x1="200" y1="350" x2="200" y2="315" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="380" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 5 (Bottom-Left) -->
+  <line x1="70" y1="275" x2="100" y2="258" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="50" y="295" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 6 (Top-Left) -->
+  <line x1="70" y1="125" x2="100" y2="142" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="50" y="118" font-size="16" fill="#222" text-anchor="middle">?</text>
+</svg>
+```
+
+#### 2. 7 Persons (Clockwise: Pos 1 Top, Pos 2 Top-Right, Pos 3 Right, Pos 4 Bottom-Right, Pos 5 Bottom-Left, Pos 6 Left, Pos 7 Top-Left)
+```xml
+<svg width="400" height="400" viewBox="0 0 400 400" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <!-- Pos 1 (Top) -->
+  <line x1="200" y1="50" x2="200" y2="85" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="36" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 2 (Top-Right) -->
+  <line x1="310" y1="102" x2="282" y2="128" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="330" y="90" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 3 (Right) -->
+  <line x1="337" y1="231" x2="303" y2="223" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="360" y="242" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 4 (Bottom-Right) -->
+  <line x1="260" y1="337" x2="243" y2="303" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="278" y="365" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 5 (Bottom-Left) -->
+  <line x1="140" y1="337" x2="157" y2="303" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="122" y="365" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 6 (Left) -->
+  <line x1="63" y1="231" x2="97" y2="223" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="40" y="242" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 7 (Top-Left) -->
+  <line x1="90" y1="102" x2="118" y2="128" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="70" y="90" font-size="16" fill="#222" text-anchor="middle">?</text>
+</svg>
+```
+
+#### 3. 8 Persons (Clockwise: Pos 1 Top, Pos 2 Top-Right, Pos 3 Right, Pos 4 Bottom-Right, Pos 5 Bottom, Pos 6 Bottom-Left, Pos 7 Left, Pos 8 Top-Left)
+```xml
+<svg width="400" height="400" viewBox="0 0 400 400" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <!-- Pos 1 (Top) -->
+  <line x1="200" y1="50" x2="200" y2="85" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="36" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 2 (Top-Right) -->
+  <line x1="299" y1="101" x2="274" y2="126" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="320" y="88" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 3 (Right) -->
+  <line x1="340" y1="200" x2="305" y2="200" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="365" y="206" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 4 (Bottom-Right) -->
+  <line x1="299" y1="299" x2="274" y2="274" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="320" y="328" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 5 (Bottom) -->
+  <line x1="200" y1="350" x2="200" y2="315" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="380" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 6 (Bottom-Left) -->
+  <line x1="101" y1="299" x2="126" y2="274" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="80" y="328" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 7 (Left) -->
+  <line x1="60" y1="200" x2="95" y2="200" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="35" y="206" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <!-- Pos 8 (Top-Left) -->
+  <line x1="101" y1="101" x2="126" y2="126" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="80" y="88" font-size="16" fill="#222" text-anchor="middle">?</text>
+</svg>
+```
+
+---
+
+### FEW-SHOT WORKED EXAMPLE (7 Persons Facing Center):
+
+<!-- Step 1 -->
+<div class="step-label">1. Place <strong>S</strong> at position 1 (Top).
+<ul>
+	<li><strong>T</strong> sits as an immediate right neighbor of <strong>S</strong> (anti-clockwise) &rarr; <strong>T</strong> is placed at position 7.</li>
+	<li><strong>T</strong> (pos 7) is sitting third to the right of <strong>P</strong> &rarr; <strong>P</strong> is placed at position 3.</li>
+</ul>
+</div>
+
+<svg width="400" height="400" viewBox="0 0 400 400" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <line x1="200" y1="50" x2="200" y2="85" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="36" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">S</text>
+  <line x1="310" y1="102" x2="282" y2="128" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="330" y="90" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <line x1="337" y1="231" x2="303" y2="223" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="360" y="242" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">P</text>
+  <line x1="260" y1="337" x2="243" y2="303" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="278" y="365" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <line x1="140" y1="337" x2="157" y2="303" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="122" y="365" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <line x1="63" y1="231" x2="97" y2="223" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="40" y="242" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <line x1="90" y1="102" x2="118" y2="128" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="70" y="90" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">T</text>
+</svg>
+
+<!-- Step 2 -->
+<div class="step-label">2. Place <strong>C</strong>:
+<ul>
+	<li><strong>S</strong> (pos 1) is sitting third to the left (clockwise) of <strong>C</strong> &rarr; <strong>C</strong> is placed at position 5.</li>
+</ul>
+</div>
+
+<svg width="400" height="400" viewBox="0 0 400 400" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <line x1="200" y1="50" x2="200" y2="85" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="36" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">S</text>
+  <line x1="310" y1="102" x2="282" y2="128" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="330" y="90" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <line x1="337" y1="231" x2="303" y2="223" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="360" y="242" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">P</text>
+  <line x1="260" y1="337" x2="243" y2="303" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="278" y="365" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <line x1="140" y1="337" x2="157" y2="303" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="122" y="365" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">C</text>
+  <line x1="63" y1="231" x2="97" y2="223" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="40" y="242" font-size="16" fill="#222" text-anchor="middle">?</text>
+  <line x1="90" y1="102" x2="118" y2="128" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="70" y="90" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">T</text>
+</svg>
+
+<!-- Step 3 -->
+<div class="step-label">3. Place remaining persons <strong>M, F, and D</strong>:
+<ul>
+	<li>Remaining seats are positions 2, 4, and 6.</li>
+	<li><strong>D</strong> is not an immediate neighbor of <strong>S</strong> (pos 1), so <strong>D cannot be at position 2</strong>.</li>
+	<li>Counting from the left (clockwise) of <strong>M</strong>, only one person sits between <strong>F</strong> and <strong>M</strong> &rarr; <strong>M is at position 2</strong> and <strong>F is at position 4</strong>.</li>
+	<li>Therefore, <strong>D</strong> is placed at position 6.</li>
+</ul>
+</div>
+
+<svg width="400" height="400" viewBox="0 0 400 400" style="width: 400px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L8 5L0 9" fill="none" stroke="#00c6bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#00c6bf" stroke-width="2.5"/>
+  <line x1="200" y1="50" x2="200" y2="85" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="200" y="36" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">S</text>
+  <line x1="310" y1="102" x2="282" y2="128" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="330" y="90" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">M</text>
+  <line x1="337" y1="231" x2="303" y2="223" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="360" y="242" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">P</text>
+  <line x1="260" y1="337" x2="243" y2="303" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="278" y="365" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">F</text>
+  <line x1="140" y1="337" x2="157" y2="303" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="122" y="365" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">C</text>
+  <line x1="63" y1="231" x2="97" y2="223" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="40" y="242" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">D</text>
+  <line x1="90" y1="102" x2="118" y2="128" stroke="#00c6bf" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="70" y="90" font-size="16" font-weight="bold" fill="#00c6bf" text-anchor="middle">T</text>
+</svg>
+
+<div class="conclusion">Counting from the <strong>right of D</strong> (anti-clockwise) to <strong>M</strong>, the persons sitting between them are <strong>C</strong> (pos 5), <strong>F</strong> (pos 4), and <strong>P</strong> (pos 3), which equals <strong>3</strong> people.</div>
+<div class="answer">Hence, the correct answer is <b>"Option 3"</b>.</div>
+<co_index>3</co_index>

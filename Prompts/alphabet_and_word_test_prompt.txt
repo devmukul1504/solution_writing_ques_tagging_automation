@@ -1,0 +1,238 @@
+Write the complete step-by-step solution for the given "Reasoning > Alphabet and Word Test" question in pure HTML format.
+
+### MANDATORY CORE PROTOCOL & RULES:
+1. **TOP ALPHABET CHART IMAGE (MANDATORY ON FIRST LINE)**:
+   - The very first line of your output MUST be:
+     `<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>`
+2. **PURE HTML ONLY**:
+   - Output raw HTML only. Never use markdown code fences (no ```html).
+3. **MANDATORY POSITIONAL VALUES (A=1 to Z=26)**:
+   - Always display the numerical place value (1 to 26) directly below each letter in every word, arrangement, or operation.
+4. **ACCURACY & ZERO SELF-TALK**:
+   - Count letters carefully. Do not miss repeated letters during alphabetical sorting (e.g., INHERITANCE has two E's, two I's, two N's -> A, C, E, E, H, I, I, N, N, R, T).
+   - Perform all calculations internally. NEVER output internal monologues, scratchpad reasoning, or self-corrections (e.g., NEVER write "Wait...", "Let's re-sort...", etc.).
+5. **CLEAN & CONSISTENT TABLE/FLEX FORMAT**:
+   - For word rearrangement / position comparisons: Use a clean horizontal comparison table with rows for **Position**, **Original Letter**, **Positional Value**, and **Alphabetical Order**. Highlight matching unchanged letters in `#00c6bf`.
+   - For single-word place values / letter shifts / operations: Use clean inline flex columns where each letter has its place value and shift directly underneath.
+   - Do NOT use arbitrary background colors (e.g., no `#fff9c4` or `#e0f7fa`).
+6. **FINAL CONCLUSION**:
+   - State the final matched letters and count clearly.
+   - End strictly with: `<p>Hence, the correct answer is &quot;<strong>Option [N]</strong>&quot;.</p>`
+   - Final tag: `<co_index>[N]</co_index>`
+
+---
+
+### TEMPLATES BY QUESTION TYPE:
+
+#### TYPE 1: Alphabetical Rearrangement / Positions Unchanged
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>The logic followed here is arranging the letters of the given word in alphabetical order (A to Z) and comparing their positions with the original word:</p>
+
+<table border="0" cellpadding="5" cellspacing="0" style="text-align: center; margin: 15px 0; border-collapse: collapse;">
+	<tbody>
+		<tr>
+			<td style="font-weight: bold; color: #666; font-size: 12px; padding: 4px 8px; text-align: left;">Position</td>
+			<td style="color: #666; font-size: 12px; padding: 4px 8px;">1</td>
+			<td style="color: #666; font-size: 12px; padding: 4px 8px;">2</td>
+			<td style="color: #666; font-size: 12px; padding: 4px 8px;">3</td>
+			<td style="color: #666; font-size: 12px; padding: 4px 8px;">4</td>
+			<td style="color: #666; font-size: 12px; padding: 4px 8px;">5</td>
+			<td style="color: #666; font-size: 12px; padding: 4px 8px;">6</td>
+			<td style="color: #666; font-size: 12px; padding: 4px 8px;">7</td>
+			<td style="color: #666; font-size: 12px; padding: 4px 8px;">8</td>
+			<td style="color: #666; font-size: 12px; padding: 4px 8px;">9</td>
+			<td style="color: #666; font-size: 12px; padding: 4px 8px;">10</td>
+			<td style="color: #666; font-size: 12px; padding: 4px 8px;">11</td>
+		</tr>
+		<tr>
+			<td style="font-weight: bold; font-size: 14px; padding: 4px 8px; text-align: left;">Original Word</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">I</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">N</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">H</td>
+			<td style="font-weight: bold; font-size: 15px; color: #00c6bf; padding: 4px 8px;">E</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">R</td>
+			<td style="font-weight: bold; font-size: 15px; color: #00c6bf; padding: 4px 8px;">I</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">T</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">A</td>
+			<td style="font-weight: bold; font-size: 15px; color: #00c6bf; padding: 4px 8px;">N</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">C</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">E</td>
+		</tr>
+		<tr>
+			<td style="font-weight: bold; font-size: 14px; padding: 4px 8px; text-align: left;">Positional Value</td>
+			<td style="color: #666; font-size: 13px; padding: 4px 8px;">9</td>
+			<td style="color: #666; font-size: 13px; padding: 4px 8px;">14</td>
+			<td style="color: #666; font-size: 13px; padding: 4px 8px;">8</td>
+			<td style="color: #00c6bf; font-weight: bold; font-size: 13px; padding: 4px 8px;">5</td>
+			<td style="color: #666; font-size: 13px; padding: 4px 8px;">18</td>
+			<td style="color: #00c6bf; font-weight: bold; font-size: 13px; padding: 4px 8px;">9</td>
+			<td style="color: #666; font-size: 13px; padding: 4px 8px;">20</td>
+			<td style="color: #666; font-size: 13px; padding: 4px 8px;">1</td>
+			<td style="color: #00c6bf; font-weight: bold; font-size: 13px; padding: 4px 8px;">14</td>
+			<td style="color: #666; font-size: 13px; padding: 4px 8px;">3</td>
+			<td style="color: #666; font-size: 13px; padding: 4px 8px;">5</td>
+		</tr>
+		<tr>
+			<td style="font-weight: bold; font-size: 14px; padding: 4px 8px; text-align: left;">Alphabetical Order</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">A</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">C</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">E</td>
+			<td style="font-weight: bold; font-size: 15px; color: #00c6bf; padding: 4px 8px;">E</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">H</td>
+			<td style="font-weight: bold; font-size: 15px; color: #00c6bf; padding: 4px 8px;">I</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">I</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">N</td>
+			<td style="font-weight: bold; font-size: 15px; color: #00c6bf; padding: 4px 8px;">N</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">R</td>
+			<td style="font-weight: bold; font-size: 15px; padding: 4px 8px;">T</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>The letters <strong>E</strong> (4<sup>th</sup> position), <strong>I</strong> (6<sup>th</sup> position), and <strong>N</strong> (9<sup>th</sup> position) remain unchanged in their positions.</p>
+
+<p>There are <strong>3</strong> such letters.</p>
+
+<p>Hence, the correct answer is &quot;<strong>Option 3</strong>&quot;.</p>
+<co_index>3</co_index>
+
+---
+
+#### TYPE 2: Letter Shifts / Operations on Words (Vowels/Consonants Shifted)
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>Applying the given operations to the word <strong>BEAUTIFUL</strong> (Vowels changed to next letter, Consonants changed to previous letter):</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin: 15px 0; text-align: center;">
+	<div>
+		<div style="font-weight: bold; font-size: 16px;">B</div>
+		<div style="color: #666; font-size: 12px;">2</div>
+		<div style="color: #00c6bf; font-size: 12px; font-weight: bold;">-1</div>
+		<div style="font-weight: bold; font-size: 16px; color: #00c6bf;">A</div>
+		<div style="color: #666; font-size: 12px;">1</div>
+	</div>
+	<div>
+		<div style="font-weight: bold; font-size: 16px;">E</div>
+		<div style="color: #666; font-size: 12px;">5</div>
+		<div style="color: #00c6bf; font-size: 12px; font-weight: bold;">+1</div>
+		<div style="font-weight: bold; font-size: 16px; color: #00c6bf;">F</div>
+		<div style="color: #666; font-size: 12px;">6</div>
+	</div>
+	<div>
+		<div style="font-weight: bold; font-size: 16px;">A</div>
+		<div style="color: #666; font-size: 12px;">1</div>
+		<div style="color: #00c6bf; font-size: 12px; font-weight: bold;">+1</div>
+		<div style="font-weight: bold; font-size: 16px; color: #00c6bf;">B</div>
+		<div style="color: #666; font-size: 12px;">2</div>
+	</div>
+</div>
+
+<p>The newly formed sequence is <strong>AFB...</strong>. The 3<sup>rd</sup> letter from the left is <strong>B</strong>.</p>
+
+<p>Hence, the correct answer is &quot;<strong>Option 1</strong>&quot;.</p>
+<co_index>1</co_index>
+
+---
+
+#### TYPE 3: Word Series Operations (Sequence of 3-letter / 4-letter words)
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>Given sequence of words: <strong>VIA &nbsp; ZIN &nbsp; HIM &nbsp; NEW</strong></p>
+
+<ul>
+	<li><strong>First word from the right:</strong> NEW &rarr; 2<sup>nd</sup> letter is <strong>E</strong> (Positional value = <strong>5</strong>)</li>
+	<li><strong>First word from the left:</strong> VIA &rarr; 2<sup>nd</sup> letter is <strong>I</strong> (Positional value = <strong>9</strong>)</li>
+</ul>
+
+<p>Letters between <strong>E (5)</strong> and <strong>I (9)</strong> in English alphabetical order are <strong>F (6), G (7), H (8)</strong> (Total = <strong>3</strong> letters).</p>
+
+<p>Hence, the correct answer is &quot;<strong>Option 2</strong>&quot;.</p>
+<co_index>2</co_index>
+
+---
+
+#### TYPE 4: Dictionary Order / Logical Word Arrangement
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>Arranging the words according to English alphabetical precedence letter-by-letter:</p>
+
+<ol>
+	<li><strong>Marine:</strong> M(13) &ndash; A(1) &ndash; R(18) &ndash; <strong>I(9)</strong></li>
+	<li><strong>Market:</strong> M(13) &ndash; A(1) &ndash; R(18) &ndash; <strong>K(11)</strong></li>
+	<li><strong>Marsh:</strong> M(13) &ndash; A(1) &ndash; R(18) &ndash; <strong>S(19)</strong></li>
+	<li><strong>Marvel:</strong> M(13) &ndash; A(1) &ndash; R(18) &ndash; <strong>V(22)</strong></li>
+	<li><strong>Master:</strong> M(13) &ndash; A(1) &ndash; <strong>S(19)</strong></li>
+</ol>
+
+<p>Comparing alphabetical order:</p>
+<p><strong>Marine (2) &rarr; Market (3) &rarr; Marsh (5) &rarr; Marvel (4) &rarr; Master (1)</strong></p>
+
+<p>The correct dictionary sequence is <strong>2, 3, 5, 4, 1</strong>.</p>
+
+<p>Hence, the correct answer is &quot;<strong>Option 4</strong>&quot;.</p>
+<co_index>4</co_index>
+
+---
+
+#### TYPE 5: Letter Pairs in a Word
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>The given word is <strong>STREAMING</strong>. Writing the positional values of each letter:</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin: 15px 0; text-align: center;">
+	<div><div style="font-weight: bold; font-size: 16px;">S</div><div style="color: #666; font-size: 12px;">19</div></div>
+	<div><div style="font-weight: bold; font-size: 16px;">T</div><div style="color: #666; font-size: 12px;">20</div></div>
+	<div><div style="font-weight: bold; font-size: 16px;">R</div><div style="color: #666; font-size: 12px;">18</div></div>
+	<div><div style="font-weight: bold; font-size: 16px;">E</div><div style="color: #666; font-size: 12px;">5</div></div>
+	<div><div style="font-weight: bold; font-size: 16px;">A</div><div style="color: #666; font-size: 12px;">1</div></div>
+	<div><div style="font-weight: bold; font-size: 16px;">M</div><div style="color: #666; font-size: 12px;">13</div></div>
+	<div><div style="font-weight: bold; font-size: 16px;">I</div><div style="color: #666; font-size: 12px;">9</div></div>
+	<div><div style="font-weight: bold; font-size: 16px;">N</div><div style="color: #666; font-size: 12px;">14</div></div>
+	<div><div style="font-weight: bold; font-size: 16px;">G</div><div style="color: #666; font-size: 12px;">7</div></div>
+</div>
+
+<p>Checking pairs in both forward and backward directions:</p>
+<ul>
+	<li><strong>Forward:</strong> S &ndash; T (19 &ndash; 20)</li>
+	<li><strong>Backward:</strong> G &ndash; I (7 &ndash; 9)</li>
+</ul>
+
+<p>There are <strong>2</strong> such pairs of letters.</p>
+
+<p>Hence, the correct answer is &quot;<strong>Option 2</strong>&quot;.</p>
+<co_index>2</co_index>
+
+---
+
+#### TYPE 6: Meaningful Word Formation from Specified Letters
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>The given word is <strong>CONTEMPORARY</strong>.</p>
+<ul>
+	<li>2<sup>nd</sup> letter = <strong>O</strong> (Positional value = 15)</li>
+	<li>4<sup>th</sup> letter = <strong>T</strong> (Positional value = 20)</li>
+	<li>6<sup>th</sup> letter = <strong>M</strong> (Positional value = 13)</li>
+	<li>8<sup>th</sup> letter = <strong>O</strong> (Positional value = 15)</li>
+</ul>
+
+<p>Using the letters <strong>O, T, M, O</strong>, only one meaningful 4-letter English word can be formed: <strong>MOOT</strong>.</p>
+
+<p>Hence, the correct answer is &quot;<strong>Option 1</strong>&quot;.</p>
+<co_index>1</co_index>
+
+---
+
+#### TYPE 7: Positional Alphabet Series / Alpha-Numeric Shift
+<p><img alt="" src="//cdn.testbook.com/images/production/quesImages/qImage6ac0b884397e6ee0662cf0c0.png" /></p>
+
+<p>Given series: <strong>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</strong></p>
+
+<p>To find the 5<sup>th</sup> letter to the left of the 14<sup>th</sup> letter from the left end:</p>
+<ul>
+	<li>14<sup>th</sup> letter from the left = <strong>N</strong> (Positional value = 14)</li>
+	<li>5<sup>th</sup> letter to the left of N = 14 &minus; 5 = <strong>9<sup>th</sup> letter from the left</strong> = <strong>I</strong> (Positional value = 9)</li>
+</ul>
+
+<p>Hence, the correct answer is &quot;<strong>Option 3</strong>&quot;.</p>
+<co_index>3</co_index>

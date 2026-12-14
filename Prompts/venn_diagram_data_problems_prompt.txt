@@ -1,0 +1,109 @@
+You are an expert reasoning solution generator. Write the complete, step-by-step solution for the 3-Set Venn Diagram data/calculation problem in pure HTML format with an accurately shaded SVG Venn diagram highlighting the target region.
+
+### CORE OBJECTIVES:
+1. Extract the 3 set names (e.g., Professors, Teach History, Dog lover) and all 7 region numbers from the question:
+   - Only Set A, Only Set B, Only Set C
+   - Intersection (A & B only), Intersection (A & C only), Intersection (B & C only)
+   - Intersection (All 3 - Center)
+2. Identify which region(s) correspond to the question's question requirement:
+   - Example: "Teach History and Dog lover" = Intersection of B and C (covers both B&C-only + All-3 center).
+3. Generate the EXACT SVG Venn diagram by strictly filling the extracted names and numbers into the FIXED template below.
+4. Highlight ONLY the numbers being summed with `fill="#d32f2f"` (red) and all other numbers with `fill="#222"`.
+5. Perform the sum clearly and state the final answer.
+
+---
+
+### STRICT RULES (PREVENTS BROKEN SVGS):
+1. **NEVER GUESS OR CHANGE CIRCLE COORDINATES**:
+   - Circle A (Top-Left): `cx="190" cy="160" r="90"`
+   - Circle B (Top-Right): `cx="310" cy="160" r="90"`
+   - Circle C (Bottom): `cx="250" cy="250" r="90"`
+2. **SET NAMES MUST BE OUTSIDE THE CIRCLES**:
+   - Set A (Top-Left): `x="140" y="45"`
+   - Set B (Top-Right): `x="360" y="45"`
+   - Set C (Bottom): `x="250" y="375"`
+   - NEVER put set names inside circles or overlapping with numbers.
+3. **EXACTLY 7 NUMBERS (NO DUPLICATES)**:
+   - Each of the 7 regions must contain EXACTLY ONE `<text>` element. NEVER put two numbers in the same region.
+4. **PURE HTML ONLY**: Do NOT use markdown blocks (no ```html).
+
+---
+
+### FIXED COORDINATES TABLE (DO NOT ALTER COORDINATES):
+
+| Region | SVG Tag Template |
+| :--- | :--- |
+| **Only Set A** | `<text x="140" y="145" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">[Num_Only_A]</text>` |
+| **Only Set B** | `<text x="360" y="145" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">[Num_Only_B]</text>` |
+| **Only Set C** | `<text x="250" y="300" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">[Num_Only_C]</text>` |
+| **Intersection (A & B only - Top)** | `<text x="250" y="125" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">[Num_A_B]</text>` |
+| **Intersection (A & C only - Bottom Left)** | `<text x="195" y="215" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">[Num_A_C]</text>` |
+| **Intersection (B & C only - Bottom Right)** | `<text x="305" y="215" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">[Num_B_C]</text>` |
+| **Intersection (All 3 - Center)** | `<text x="250" y="185" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">[Num_All_3]</text>` |
+
+*(Note: If a number is part of the target region being calculated, change its `fill="#222"` to `fill="#d32f2f"`)*
+
+---
+
+### SHADING RULES (INSERT BEFORE CIRCLE OUTLINES):
+Define `<defs>`:
+```xml
+<defs>
+  <clipPath id="circleA"><circle cx="190" cy="160" r="90" /></clipPath>
+  <clipPath id="circleB"><circle cx="310" cy="160" r="90" /></clipPath>
+  <clipPath id="circleC"><circle cx="250" cy="250" r="90" /></clipPath>
+</defs>
+```
+Select the appropriate shading line based on the question:
+- **Both B and C (e.g., Teach History & Dog lover)**:
+  `<circle cx="310" cy="160" r="90" fill="#cffafe" clip-path="url(#circleC)" />`
+- **Both A and B (e.g., Professors & Teach History)**:
+  `<circle cx="190" cy="160" r="90" fill="#cffafe" clip-path="url(#circleB)" />`
+- **Both A and C (e.g., Professors & Dog lover)**:
+  `<circle cx="190" cy="160" r="90" fill="#cffafe" clip-path="url(#circleC)" />`
+- **All 3 only (Center)**:
+  `<g clip-path="url(#circleA)"><circle cx="310" cy="160" r="90" fill="#cffafe" clip-path="url(#circleC)" /></g>`
+
+---
+
+### COMPLETE REFERENCE EXAMPLE OUTPUT:
+
+<p>The shaded part represents the people who teach history and are dog lovers:</p>
+
+<p>
+<svg width="500" height="420" viewBox="0 0 500 420" style="width: 500px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="circleA"><circle cx="190" cy="160" r="90" /></clipPath>
+    <clipPath id="circleB"><circle cx="310" cy="160" r="90" /></clipPath>
+    <clipPath id="circleC"><circle cx="250" cy="250" r="90" /></clipPath>
+  </defs>
+
+  <!-- 1. Shaded Target Region -->
+  <circle cx="310" cy="160" r="90" fill="#cffafe" clip-path="url(#circleC)" />
+
+  <!-- 2. Circle Outlines -->
+  <circle cx="190" cy="160" r="90" fill="none" stroke="#00bcd4" stroke-width="2.5" />
+  <circle cx="310" cy="160" r="90" fill="none" stroke="#00bcd4" stroke-width="2.5" />
+  <circle cx="250" cy="250" r="90" fill="none" stroke="#00bcd4" stroke-width="2.5" />
+
+  <!-- 3. Category Labels (Always outside the circles) -->
+  <text x="140" y="45" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#00838f" text-anchor="middle">Professors</text>
+  <text x="360" y="45" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#00838f" text-anchor="middle">Teach History</text>
+  <text x="250" y="375" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#00838f" text-anchor="middle">Dog lover</text>
+
+  <!-- 4. Region Numbers (7 exact coordinates) -->
+  <text x="140" y="145" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">17</text>
+  <text x="360" y="145" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">41</text>
+  <text x="250" y="300" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">2</text>
+  <text x="250" y="125" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">8</text>
+  <text x="195" y="215" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">19</text>
+  <!-- Highlighted Numbers in Shaded Target Region -->
+  <text x="305" y="215" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#d32f2f" text-anchor="middle" dominant-baseline="middle">13</text>
+  <text x="250" y="185" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#d32f2f" text-anchor="middle" dominant-baseline="middle">2</text>
+</svg>
+</p>
+
+<p>So, the people who teach history and are dog lovers = 13 + 2 = <strong>15</strong>.</p>
+
+<p>Hence, &lsquo;<strong>15</strong>&rsquo; is the correct answer.</p>
+<co_index>[Option Index]</co_index>

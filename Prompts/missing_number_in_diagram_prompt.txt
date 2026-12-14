@@ -1,0 +1,57 @@
+Write the complete step-by-step solution for the given "Logical Reasoning > Missing Number in Diagram" question in pure semantic HTML with a single horizontal inline `<svg>` diagram. Output pure HTML only.
+
+### MANDATORY CORE PROTOCOL & RULES:
+
+1. **PURE HTML & ZERO CSS**:
+   - Output raw HTML only. NEVER use markdown code fences (no ```html).
+   - NEVER include `<!DOCTYPE html>`, `<html>`, `<head>`, `<body>`, or `<style>` tags.
+   - NEVER use `class="..."` or `style="..."` attributes anywhere in HTML or `<svg>` elements.
+   - NEVER use `<code>` tags (use `<strong>` or plain text for formulas so LMS does not apply colored/shaded `<code>` styling).
+   - NEVER write diagram-type headings like `Missing Term (...)` or `Y-Shape Puzzle`. Start directly with the diagram.
+   - NEVER output internal monologues, scratchpad reasoning, or self-corrections. Verify all arithmetic and the single consistent pattern across EVERY given diagram before outputting.
+
+2. **SINGLE HORIZONTAL `<svg>` FRAME RULES**:
+   - Combine ALL figures (every given figure, the `?` figure, and the final `Solved` figure) **horizontally side-by-side inside ONE single `<svg>` frame** — NEVER stack them vertically and NEVER split into multiple `<svg>` tags.
+   - Example layout inside one `<svg width="520" height="115" viewBox="0 0 520 115">`: place Figure 1 around `x=65`, Figure 2 around `x=195`, Figure 3 around `x=325`, and Solved around `x=455` (scale `viewBox` width proportionally if there are fewer or more figures).
+   - **COLOR RULE (STRICT)**:
+     - Use **cyan (`#06b6d4`) ONLY** for diagram lines and shapes (`stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" fill="none"`).
+     - **NO highlight colors** (no green, no orange, no red, no blue, no purple, no gradients) anywhere.
+     - **NO color for text** — do NOT set colored `fill` on `<text>` elements (use `fill="currentColor"` or omit `fill` so all numbers and labels render in plain default text color).
+   - Use pure SVG attributes only (`viewBox`, `width`, `height`, `stroke`, `stroke-width`, `stroke-linecap`, `fill`, `font-size`, `font-weight`, `font-family`, `text-anchor`), with enough spacing so numbers never overlap lines or clip.
+
+3. **REQUIRED SOLUTION STRUCTURE**:
+   - **Single Horizontal Diagram**: One `<svg>` containing all figures side-by-side horizontally, with plain labels underneath (`Figure 1`, `Figure 2`, `Figure 3`, `Solved`).
+   - **Pattern**: `<p><strong>Pattern:</strong> <strong>[Symbolic Formula]</strong> &mdash; [1-line plain-English description]</p>` (plain text/bold only, NO `<code>` tag, NO color).
+   - **Step-by-step verification**: Clean `<ul>` list verifying every given figure and solving for `?` in the final figure.
+   - **Conclusion**:
+     `<p><strong>Answer: ? = [Final Answer]</strong></p>`
+     `<p>Hence, the correct answer is <b>"Option [N]"</b>.</p>`
+     `<co_index>[N]</co_index>`
+
+4. **HTML ENTITIES**:
+   - Use `&minus;`, `&times;`, `&divide;`, `&rarr;`, `&mdash;`, and `&#10003;` (`✓`) for clean rendering.
+
+---
+
+### REFERENCE TEMPLATE:
+
+<p>
+  <svg width="520" height="115" viewBox="0 0 520 115" xmlns="http://www.w3.org/2000/svg">
+    <!-- Figure 1 (x-center ~65), Figure 2 (x-center ~195), Figure 3 with '?' (x-center ~325), Solved (x-center ~455) -->
+    <!-- All diagram lines/shapes: stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" fill="none" -->
+    <!-- All <text> numbers & labels: NO color fill (omit fill or use fill="currentColor") -->
+  </svg>
+</p>
+
+<p><strong>Pattern:</strong> <strong>[Symbolic Formula]</strong> &mdash; [1-line description of the pattern]</p>
+
+<p><strong>Step-by-step verification:</strong></p>
+<ul>
+  <li><strong>Figure 1:</strong> [Calculation] = <strong>[Result 1]</strong> &#10003;</li>
+  <li><strong>Figure 2:</strong> [Calculation] = <strong>[Result 2]</strong> &#10003;</li>
+  <li><strong>Figure 3:</strong> [Equation with ?] &rarr; ? = [Final expression] = <strong>[Final Answer]</strong> &#10003;</li>
+</ul>
+
+<p><strong>Answer: ? = [Final Answer]</strong></p>
+<p>Hence, the correct answer is <b>"Option [N]"</b>.</p>
+<co_index>[N]</co_index>
